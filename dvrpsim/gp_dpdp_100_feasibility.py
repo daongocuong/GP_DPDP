@@ -24,7 +24,9 @@ from dpdp_contract import EXECUTION_CONTRACT
 from dpdp_dataset import rows, seconds, validate_instance
 from dpdp_gp import (FEATURES, Limits, breed, canonical, load_tree, random_tree,
                      save_tree, tree_hash, validate_tree)
+from dpdp_rollout_manifest import read_manifest
 from dpdp_v3_supervisor import supervise
+from dpdp_v3_trace import compress_decision_trace, decision_trace_path
 
 ROOT = Path(__file__).resolve().parent
 BENCHMARK = ROOT/'third_party/huawei-xingtian/simulator/dpdp_competition/benchmark'
@@ -42,6 +44,7 @@ SOURCE_FILES = (
     'dpdp_feasibility.py', 'dpdp_schedule.py', 'dpdp_insertion.py',
     'dpdp_v3_trace.py', 'dpdp_v3_supervisor.py',
     'dpdp_v3_independent_audit.py', 'run_dpdp_insertion.py',
+    'dpdp_rollout_manifest.py',
     'verify_dpdp_score.py', 'examples/case_studies/dpdp/dpdp_main.py',
     'examples/case_studies/dpdp/dpdp_problemdata.py',
     'examples/case_studies/dpdp/dpdp_routing.py',
@@ -416,7 +419,7 @@ def prepare(run_dir=RUN):
                 g0_unique_members=unique_members, protocol_sha256=protocol_sha)
 
 
-def verify_locked_run(run_dir):
+def verify_locked_run(run_dir, *, check_current_source=True):
     run_dir = Path(run_dir).resolve()
     config = read_json(run_dir/'experiment_config.json')
     manifest = read_json(run_dir/'temporal_split_manifest.json')
@@ -434,8 +437,7 @@ def verify_locked_run(run_dir):
         raise ValueError('temporal split manifest changed after lock')
     if sha(run_dir/'g0_population_manifest.json') != protocol['g0_population_manifest_sha256']:
         raise ValueError('G0 manifest changed after lock')
-    current_sources = {name: sha(ROOT/name) for name in SOURCE_FILES}
-    if current_sources != protocol['source_sha256']:
+    if check_current_source and {name: sha(ROOT/name) for name in SOURCE_FILES} != protocol['source_sha256']:
         raise ValueError('source version differs from the locked experiment')
     for split in SPLITS:
         info = manifest['partitions'][split]
@@ -588,6 +590,14 @@ def _tree_artifact_path(run_dir, tree):
     return None
 
 
+def archive_verified_train_trace(config, partition, summary, runner_dir):
+    if (config.get('artifact_storage') == 'gzip_verified_train' and partition == 'train'
+            and summary.get('status') == 'COMPLETED' and summary.get('valid') is True
+            and summary.get('feasibility_status') == 'PASS'
+            and summary.get('independent_score_matches_runner') is True):
+        compress_decision_trace(runner_dir)
+
+
 def run_rollout(run_dir, *, policy, partition, tree=None, run_id=None):
     run_dir = Path(run_dir).resolve()
     config, split_manifest, _, protocol = verify_locked_run(run_dir)
@@ -610,6 +620,7 @@ def run_rollout(run_dir, *, policy, partition, tree=None, run_id=None):
         if summary_path.is_file():
             summary = read_json(summary_path)
             if summary.get('protocol_sha256') == protocol['protocol_sha256']:
+                archive_verified_train_trace(config, partition, summary, output/'runner')
                 return summary
         raise FileExistsError(f'preserving existing incomplete rollout artifact: {output}')
     output.mkdir(parents=True, exist_ok=False)
@@ -631,6 +642,8 @@ def run_rollout(run_dir, *, policy, partition, tree=None, run_id=None):
         command += ['--tree', str(tree_path.resolve()), '--no-feasibility-profile', '--decision-progress']
     else:
         command += ['--vnsme-epoch-seconds', '600']
+    if config.get('artifact_storage') in ('compact', 'gzip_verified_train'):
+        command += ['--shared-git-diff']
     code_hashes = protocol['source_sha256']
     run_config = dict(run_id=run_id, policy=policy, partition=partition,
                       tree_sha256=tree_hash(tree) if tree else None,
@@ -686,6 +699,7 @@ def run_rollout(run_dir, *, policy, partition, tree=None, run_id=None):
     summary['supervision_path'] = str(supervisor_dir/'supervision.json')
     summary['stage_trace_path'] = str(stage_trace)
     write_new(output/'rollout_summary.json', summary)
+    archive_verified_train_trace(config, partition, summary, runner_dir)
     return summary
 
 
@@ -712,6 +726,175 @@ def evaluate_cached(run_dir, partition, tree, run_id):
                                     protocol_sha256=protocol['protocol_sha256'])
     write_replace(_cache_path(run_dir, partition), cache)
     return dict(summary, cache_hit=False)
+
+
+# Keep the manifest and its Git diff reference for provenance, even when
+# replay is no longer possible. Only remove known diagnostic outputs.
+TRAIN_REPLAY_FILES = (
+    'runner/decision_trace.jsonl', 'runner/commitments.json',
+    'runner/decisions.json', 'runner/simulation.log', 'stage_trace.jsonl',
+    'supervisor/heartbeats.jsonl', 'supervisor/supervision.json',
+    'supervisor/process.log',
+)
+TRAIN_CORE_FILES = (
+    'run_config.json', 'rollout_summary.json', 'runner/result.json', 'runner/manifest.json',
+)
+
+
+def train_replay_status(summary_path):
+    """Describe source evidence without changing it or running a simulation."""
+    path = Path(summary_path)
+    if not path.is_file():
+        return 'source_unavailable'
+    receipt = path.parent/'retention.json'
+    try:
+        if receipt.is_file() and read_json(receipt).get('status') in ('compacting', 'compacted'):
+            return 'source_compacted'
+        if (decision_trace_path(path.parent/'runner').is_file()
+                and all((path.parent/name).is_file() for name in (
+                    'runner/simulation.log', 'runner/manifest.json'))):
+            read_manifest(path.parent/'runner/manifest.json')
+            return 'replay_files_present'
+    except (ValueError, OSError):
+        pass
+    return 'replay_files_missing_or_invalid'
+
+
+def compact_train_rollouts(run_dir, protocol, candidates):
+    """Called under the run lock after the actual Validation list is persisted."""
+    run_dir = Path(run_dir).resolve()
+    config = read_json(run_dir/'experiment_config.json')
+    if config.get('artifact_storage') != 'compact':
+        return
+    protocol_sha = protocol['protocol_sha256']
+    locked_candidates = read_json(run_dir/'official_training/validation_candidates.json')
+    if (not candidates or locked_candidates['protocol_sha256'] != protocol_sha
+            or locked_candidates['candidates'] != candidates):
+        raise ValueError('Train compaction requires the locked Validation candidate list')
+
+    finalists = {row['tree_sha256'] for row in candidates}
+    imported = {row['tree_sha256']: row for row in
+                read_json(run_dir/'imported_cache_manifest.json')['entries']}
+    base = run_dir/'rollouts'/'train'
+    if base.resolve() != base or any(p.is_symlink() or getattr(p, 'is_junction', lambda: False)()
+                                    for p in (base.parent, base)):
+        raise ValueError('refusing to compact redirected Train directory')
+    outcomes = {}
+    for rollout in sorted(base.iterdir()) if base.is_dir() else ():
+        digest = rollout.name
+        try:
+            if len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
+                raise ValueError('not a tree hash directory')
+            if rollout.resolve() != rollout or not rollout.is_dir():
+                raise ValueError('not a local rollout directory')
+            if len(finalists) == 5:
+                outcomes[digest] = _compact_train_rollout(rollout, protocol, digest in finalists)
+            else:
+                outcomes[digest] = dict(status='detailed', reason='fewer than five Validation candidates')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            outcomes[digest] = dict(status='skipped', reason=str(exc))
+            print(f'Train retention: retained remaining files for {digest}: {exc}', flush=True)
+
+    finalist_evidence = {}
+    for digest in sorted(finalists):
+        source = imported.get(digest)
+        if source is None:
+            path = base/digest/'rollout_summary.json'
+        else:
+            path = Path(source['source_summary_path'])
+            # The imported summary may be a wrapper. Its runner result still
+            # points back to the original evaluation.
+            original = Path(source['source_runner_result_path']).parent.parent/'rollout_summary.json'
+            status = train_replay_status(original)
+            finalist_evidence[digest] = dict(origin='imported', status=status,
+                source_summary_path=str(path), original_summary_path=str(original))
+            continue
+        finalist_evidence[digest] = dict(origin='local', status=train_replay_status(path),
+                                         source_summary_path=str(path))
+    write_replace(run_dir/'official_training'/'train_retention.json',
+                  dict(protocol_sha256=protocol_sha, candidates=finalist_evidence, rollouts=outcomes))
+
+
+def _compact_train_rollout(rollout, protocol, finalist):
+    summary_path = rollout/'rollout_summary.json'
+    if not summary_path.is_file():
+        return dict(status='detailed', reason='missing completion summary')
+    summary = read_json(summary_path)
+    marker = rollout/'retention.json'
+    if marker.is_symlink() or marker.with_suffix('.json.tmp').is_symlink():
+        raise ValueError('redirected retention receipt')
+    prior = read_json(marker) if marker.exists() else None
+    if finalist or (rollout/'KEEP_FULL').exists() or summary.get('keep_for_investigation'):
+        reason = 'Validation candidate' if finalist else 'marked for investigation'
+        if prior and prior.get('status') in ('compacting', 'compacted'):
+            return dict(prior, reason=f'{reason}; original evidence already affected by compaction')
+        return dict(status='detailed', reason=reason)
+    if (summary.get('status') != 'COMPLETED' or summary.get('valid') is not True
+            or summary.get('timeout_status') is not None or summary.get('runner_error')
+            or summary.get('supervisor_error') or (rollout/'runner'/'failure.json').exists()
+            or summary.get('feasibility_status') != 'PASS'
+            or (summary.get('independent_audit') or {}).get('status') != 'PASS'
+            or summary.get('independent_score_matches_runner') is not True
+            or summary.get('J') is None or summary.get('supervision_status') != 'EXITED'
+            or summary.get('supervision_exit_code') != 0
+            or summary.get('remaining_job_processes') != []):
+        return dict(status='detailed', reason='unsuccessful, incomplete or flagged evaluation')
+
+    for subdir in ('runner', 'supervisor'):
+        path = rollout/subdir
+        if path.resolve() != path or not path.is_dir():
+            raise ValueError(f'unsafe evidence directory: {path}')
+    actual = {p.name for p in rollout.iterdir()}
+    actual -= {'runner', 'supervisor', 'retention.json', 'retention.json.tmp'}
+    for subdir in ('runner', 'supervisor'):
+        actual.update(f'{subdir}/{p.name}' for p in (rollout/subdir).iterdir())
+    interaction = rollout/'runner'/'interaction'
+    if (interaction.resolve() == interaction and interaction.is_dir()
+            and not any(interaction.iterdir())):
+        actual.discard('runner/interaction')
+    expected = set(TRAIN_CORE_FILES) | set(TRAIN_REPLAY_FILES)
+    if actual - expected:
+        raise ValueError(f'unrecognized files: {sorted(actual - expected)}')
+    for name in actual:
+        path = rollout/name
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError(f'unsafe evidence path: {path}')
+    if not set(TRAIN_CORE_FILES) <= actual:
+        raise ValueError('required result/provenance files missing')
+    if prior is None and actual != expected:
+        raise ValueError(f'incomplete evidence before compaction: {sorted(expected - actual)}')
+    run_config = read_json(rollout/'run_config.json')
+    runner = read_json(rollout/'runner/result.json')
+    manifest = read_manifest(rollout/'runner/manifest.json')
+    if (any(row.get('policy') != 'gp' or row.get('partition') != 'train'
+            or row.get('protocol_sha256') != protocol['protocol_sha256']
+            or row.get('tree_sha256') != rollout.name for row in (summary, run_config))
+            or '--shared-git-diff' not in run_config.get('command', [])
+            or run_config.get('source_sha256') != protocol['source_sha256']
+            or 'tracked_diff_ref' not in manifest
+            or Path(summary['runner_result_path']).resolve() != rollout/'runner/result.json'
+            or (manifest.get('gp_tree') or {}).get('tree_sha256') != rollout.name
+            or runner.get('status') != 'COMPLETED' or runner.get('valid') is not True
+            or runner.get('partial') is not False or runner.get('contract_complete') is not True
+            or str((runner.get('score') or {}).get('total_score')) != str(summary['J'])):
+        raise ValueError('Train result or provenance mismatch')
+    receipt = dict(status='compacting', original_audit_status='PASS',
+                   independent_replay_available=False, files_removed=list(TRAIN_REPLAY_FILES),
+                   retained_sha256={name: sha(rollout/name) for name in TRAIN_CORE_FILES})
+    if prior is not None:
+        if prior.get('status') not in ('compacting', 'compacted') or dict(prior, status='compacting') != receipt:
+            raise ValueError('retention receipt or retained files changed')
+        if prior['status'] == 'compacted':
+            if actual.intersection(TRAIN_REPLAY_FILES):
+                raise ValueError('detailed files reappeared after compaction')
+            return prior
+    else:
+        write_replace(marker, receipt)
+    for name in TRAIN_REPLAY_FILES:
+        (rollout/name).unlink(missing_ok=True)
+    receipt['status'] = 'compacted'
+    write_replace(marker, receipt)
+    return receipt
 
 
 def _gate_record(run_dir, member, tree, summary):

@@ -29,6 +29,7 @@ from dpdp_feasibility import Plan, Visit
 from dpdp_insertion import InsertionPolicy, Snapshot, FEATURE_UNITS
 from verify_dpdp_score import verify
 from dpdp_dataset import resolve_inputs
+from dpdp_rollout_manifest import store_git_metadata
 from dpdp_contract import (LEGACY_CONTRACT, EXECUTION_CONTRACT, CONTRACT_VERSIONS,
                            ExecutionCommitment, contract_metadata, plans_from_raw)
 
@@ -320,6 +321,8 @@ def main():
                         help='append sparse workload counters for supervised diagnostic pilots')
     parser.add_argument('--stage-trace', type=Path)
     parser.add_argument('--stage-partition', default='unspecified')
+    parser.add_argument('--shared-git-diff', action='store_true',
+                        help='store Git diff and status snapshots in the enclosing experiment')
     args = parser.parse_args()
     import math
     if not math.isfinite(args.wall_seconds) or args.wall_seconds <= 0:
@@ -364,7 +367,10 @@ def main():
         metadata.update(gp_tree=payload, tree_file_sha256=digest(args.tree))
     probdata = read_dpdp_problem(str(factories), str(routes), str(vehicles), str(orders))
     metadata['initial_locations'] = {v: d['initial_location'] for v, d in probdata['vehicles'].items()}
-    dump(directory/'manifest.json', metadata)
+    manifest_path = directory/'manifest.json'
+    if args.shared_git_diff:
+        store_git_metadata(manifest_path, metadata)
+    dump(manifest_path, metadata)
     # Reuse the actual builder, provider, updater, vehicles and benchmark settings.
     try:
         model = RunModel(args.policy, directory, args.tree, dict(factories=factories, routes=routes,

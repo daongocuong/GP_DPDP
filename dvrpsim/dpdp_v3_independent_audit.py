@@ -13,7 +13,8 @@ from pathlib import Path
 import re
 
 from dpdp_dataset import rows, seconds
-from dpdp_v3_trace import SCHEMA
+from dpdp_rollout_manifest import read_manifest
+from dpdp_v3_trace import SCHEMA, decision_trace_path, open_decision_trace
 
 class AuditFailure(ValueError): pass
 class MissingEvidence(ValueError): pass
@@ -133,14 +134,21 @@ def check_publication(event, epoch, previously_pending, items):
         need(actual==event['raw']['vehicles'][vehicle]['next_visits'],f'JAVA_PUBLICATION {vehicle}')
 
 def audit(run, paths, policy='vnsme'):
-    run=Path(run); trace=run/'decision_trace.jsonl'; log=run/'simulation.log'
-    if not trace.is_file() or not log.is_file(): return dict(status='UNVERIFIABLE',reason='missing decision trace or simulation log')
+    run=Path(run); trace=decision_trace_path(run); log=run/'simulation.log'
     try:
-        lines=[json.loads(line) for line in trace.read_text(encoding='utf-8').splitlines()]
+        receipt = run.parent/'retention.json'
+        if receipt.is_file():
+            retention = json.loads(receipt.read_text(encoding='utf-8'))
+            if retention.get('status') in ('compacting', 'compacted'):
+                return dict(status='UNVERIFIABLE', reason='Train evidence compacted or being compacted after the original audit')
+        if not trace.is_file() or not log.is_file():
+            return dict(status='UNVERIFIABLE',reason='missing decision trace or simulation log')
+        manifest=read_manifest(run/'manifest.json')
+        with open_decision_trace(trace) as handle:
+            lines = [json.loads(line) for line in handle]
         if not lines or lines[0] != dict(kind='header',schema=SCHEMA): raise MissingEvidence('unsupported or missing trace schema')
         events=lines[1:]; need(bool(events),'NO_DECISIONS')
         items,demands,vehicles,routes=parse_inputs(paths)
-        manifest=json.loads((run/'manifest.json').read_text(encoding='utf-8'))
         initial=manifest['initial_locations']; need(set(initial)==set(vehicles),'INITIAL_FLEET')
         stacks={v:[] for v in vehicles}; requested=set(); picked={}; delivered={}; locations=dict(initial); traveling={}
         # Initial simulator visits are already completed at time zero.

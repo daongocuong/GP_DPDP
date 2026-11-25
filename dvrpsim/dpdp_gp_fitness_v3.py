@@ -1,8 +1,9 @@
 """Strict offline v3 GP normalization. This module does not train GP."""
 import math
 from pathlib import Path
+from dpdp_rollout_manifest import read_manifest
 from dpdp_vnsme_reference_v3 import (EXECUTION_CONTRACT, FITNESS_VERSION, audit_run,
-                                     load_reference, read, runtime_fingerprint)
+                                     load_reference, runtime_fingerprint)
 
 # Ghi chú: Chuẩn hóa offline các rollout GP đã có theo VNSME V3; kiểm cùng cây và điều kiện chạy, không thực hiện huấn luyện.
 def evaluate(reference, gp_runs, train, validation, relocation=None):
@@ -25,7 +26,7 @@ def evaluate(reference, gp_runs, train, validation, relocation=None):
         if tree_identity is None: tree_identity = identity
         elif identity != tree_identity: raise ValueError('GP rollouts must use the same tree')
         reference_run = summary.get('resolved_run_directories', {}).get(str(instance), rows[instance]['run_directory'])
-        reference_manifest = read(Path(reference_run)/'manifest.json')
+        reference_manifest = read_manifest(Path(reference_run)/'manifest.json')
         for key in ('contract_version','contract_protocol_sha256','initial_locations','initial_location_seed',
                     'python_version','packages'):
             if gp.get(key) != reference_manifest.get(key): raise ValueError(f'GP/VNSME compatibility mismatch: {key}')

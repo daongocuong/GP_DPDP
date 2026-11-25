@@ -8,6 +8,7 @@ import sys
 import time
 
 from dpdp_contract import EXECUTION_CONTRACT, contract_metadata
+from dpdp_rollout_manifest import read_manifest
 from dpdp_gp import (FEATURES, PRIMITIVES, NUMERIC_POLICY, Limits, TreeError,
                      canonical, load_tree, save_tree, tree_hash)
 from dpdp_vnsme_reference_v3 import (FITNESS_VERSION, audit_run, read,
@@ -244,7 +245,7 @@ class V3RolloutEvaluator:
             raise ValueError('VNSME reference instance missing')
         reference_run = self.reference_summary.get('resolved_run_directories', {}).get(
             str(instance), reference_row['run_directory'])
-        reference_manifest = read(Path(reference_run)/'manifest.json')
+        reference_manifest = read_manifest(Path(reference_run)/'manifest.json')
         value = assess_rollout(score, manifest, tree, tree_file, reference_manifest)
         if value != float(score['total_score']):
             raise ValueError('audited J conversion mismatch')
