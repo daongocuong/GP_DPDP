@@ -1,6 +1,7 @@
 """Verified VNSME denominators for the locked development split; no test runs."""
 import argparse
 import json
+from dpdp_rollout_manifest import read_manifest
 import math
 import os
 from pathlib import Path
@@ -25,7 +26,7 @@ SIMULATION = dict(dispatch_step_seconds=600, docking_seconds=1800,
 def independent_score(run, dataset, instance):
     """Validate provenance and rescore trajectory, rather than trusting summary J."""
     run = Path(run)
-    manifest = json.loads((run/'manifest.json').read_text(encoding='utf-8'))
+    manifest = read_manifest(run/'manifest.json')
     result = json.loads((run/'result.json').read_text(encoding='utf-8'))
     if manifest['policy'] != 'vnsme' or manifest['instance'] != instance:
         raise ValueError('reference rollout must be VNSME for the requested instance')
@@ -152,7 +153,7 @@ def adopt(output, runs, protocol, dataset):
     by_instance = {}
     for directory in runs:
         run = Path(directory).resolve()
-        instance = json.loads((run/'manifest.json').read_text())['instance']
+        instance = read_manifest(run/'manifest.json')['instance']
         if instance not in expected or instance in by_instance:
             raise ValueError('adoption requires exactly one run for each train/validation instance')
         by_instance[instance] = run
@@ -162,7 +163,7 @@ def adopt(output, runs, protocol, dataset):
     for instance in expected:
         run = by_instance[instance]
         score = independent_score(run, dataset, instance)
-        manifest = json.loads((run/'manifest.json').read_text())
+        manifest = read_manifest(run/'manifest.json')
         records.append(dict(instance=instance, policy='vnsme', valid=True,
             run_directory=str(run), J=score['total_score'], D=score['total_distance_km'], T=score['total_tardiness_seconds'],
             wall_seconds=manifest['wall_limit_seconds'], epoch_seconds=manifest['vnsme_epoch_limit_seconds'],

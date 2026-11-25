@@ -17,19 +17,14 @@ def predict_fixed_routes(model):
     queue = []
     serial = 0
 
-    # Ghi chú: Tổng thời gian chiếm dock của một visit = docking + dỡ hàng + nạp hàng.
-    def duration(visit):
-        return (model.private_data['docking_time'] +
-                sum(o.quantity * model.private_data['unloading_time'] for o in visit.delivery_list) +
-                sum(o.quantity * model.private_data['loading_time'] for o in visit.pickup_list))
-
     # Ghi chú: Lưu giờ đến, bắt đầu phục vụ và rời đi; completion của item giao lấy giờ đến nhà máy.
     def record(vehicle, visit, arrival, start):
-        leave = start + duration(visit)
+        docking = model.private_data['docking_time']
+        unloading = sum(o.quantity * model.private_data['unloading_time'] for o in visit.delivery_list)
+        loading = sum(o.quantity * model.private_data['loading_time'] for o in visit.pickup_list)
+        leave = start + (docking + unloading + loading)
         rows[vehicle.id].append(dict(factory=visit.location.id, arrival=arrival, start=start,
-                                    waiting=start-arrival, docking=model.private_data['docking_time'],
-                                    unloading=sum(o.quantity * model.private_data['unloading_time'] for o in visit.delivery_list),
-                                    loading=sum(o.quantity * model.private_data['loading_time'] for o in visit.pickup_list),
+                                    waiting=start-arrival, docking=docking, unloading=unloading, loading=loading,
                                     leave=leave, completion={o.id: arrival for o in visit.delivery_list}))
         return leave
 

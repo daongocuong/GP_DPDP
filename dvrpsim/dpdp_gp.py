@@ -28,7 +28,7 @@ class NumericTreeError(TreeError):
 @dataclass(frozen=True)
 class Limits:
     max_depth: int = 4  # root is depth 0
-    max_nodes: int = 31
+    max_nodes: int | None = 31
 
 
 @dataclass(frozen=True)
@@ -50,16 +50,19 @@ class Node:
         return f'({self.args[0].text()} {self.op} {self.args[1].text()})'
 
 
-# Check terminal, primitive and finite constants against explicit run limits (hard cap 6/63).
+# Check terminals, primitives and finite constants against the explicit run limits.
 def validate_tree(tree, limits=Limits()):
-    if not (0 <= limits.max_depth <= 6 and 1 <= limits.max_nodes <= 63):
-        raise TreeError('limits exceed supported hard caps')
+    if not (0 <= limits.max_depth <= 8):
+        raise TreeError('max_depth exceeds supported hard cap 8')
+    if limits.max_nodes is not None and not (1 <= limits.max_nodes <= 63):
+        raise TreeError('max_nodes must be None or between 1 and 63')
     stack, count, deepest = [(tree, 0)], 0, 0
     while stack:
         node, depth = stack.pop()
         count += 1
         deepest = max(deepest, depth)
-        if count > limits.max_nodes or depth > limits.max_depth:
+        if ((limits.max_nodes is not None and count > limits.max_nodes)
+                or depth > limits.max_depth):
             raise TreeError('tree depth/node limit exceeded')
         if not isinstance(node, Node):
             raise TreeError('expected Node')
@@ -80,7 +83,7 @@ def validate_tree(tree, limits=Limits()):
 
 # Ghi chú: Dựng Node đệ quy từ JSON, từ chối schema sai hoặc cây quá sâu.
 def parse_node(data, depth=0):
-    if depth > 6 or not isinstance(data, dict):
+    if depth > 8 or not isinstance(data, dict):
         raise TreeError('invalid node/depth')
     if set(data) == {'feature'}:
         return Node('feature', data['feature'])
@@ -93,7 +96,7 @@ def parse_node(data, depth=0):
 
 # Ghi chú: Chuẩn hóa cây thành JSON có thứ tự ổn định để so sánh, phá hòa và tạo hash.
 def canonical(tree):
-    validate_tree(tree, Limits(6, 63))
+    validate_tree(tree, Limits(8, None))
     return json.dumps(tree.data(), sort_keys=True, separators=(',', ':'), allow_nan=False)
 
 
@@ -135,7 +138,7 @@ def load_tree(path):
 class TreeRanker:
     # Ghi chú: Kiểm cây và khởi tạo bộ đếm cho các lần chấm điểm candidate.
     def __init__(self, tree):
-        validate_tree(tree, Limits(6, 63))
+        validate_tree(tree, Limits(8, None))
         self.tree = tree
         self.stats = dict(evaluations=0, protected_divisions=0, saturations=0, numeric_errors=0)
 

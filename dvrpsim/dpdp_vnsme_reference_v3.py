@@ -5,6 +5,7 @@ neither this module nor its loader accepts an historical v2 denominator.
 """
 import argparse
 import json
+from dpdp_rollout_manifest import read_manifest
 import math
 import os
 from pathlib import Path
@@ -82,7 +83,8 @@ def metadata(instance):
 def audit_run(run, instance, policy='vnsme', relocation=None):
     """Rescore and independently replay a complete, evidenced v3 rollout."""
     run = Path(run).resolve(); meta = metadata(instance)
-    manifest, result, ledger = (read(run/x) for x in ('manifest.json', 'result.json', 'commitments.json'))
+    manifest = read_manifest(run/'manifest.json')
+    result, ledger = (read(run/x) for x in ('result.json', 'commitments.json'))
     if manifest.get('policy') != policy or manifest.get('instance') != instance: raise ValueError('policy/instance mismatch')
     for obj in (manifest, result, ledger):
         if obj.get('contract_version') != EXECUTION_CONTRACT: raise ValueError('contract-version mismatch')

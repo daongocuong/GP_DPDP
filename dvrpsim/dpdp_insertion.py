@@ -5,14 +5,14 @@ No visit merging: every inserted visit incurs the simulator's full docking time.
 Old visits/operations/assignments and the first announced destination stay fixed.
 """
 from collections import Counter, defaultdict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from decimal import Decimal
 from time import perf_counter
 from types import SimpleNamespace
 import math
 
 from dvrpsim import Visit as SimulatorVisit
-from dpdp_feasibility import Item, Visit, VehicleState, Plan, Infeasible, validate
+from dpdp_feasibility import Item, Visit, VehicleState, Plan, Infeasible, ValidationBatch, validate
 from dpdp_schedule import predict_fixed_routes
 
 FEATURE_UNITS = dict(delta_distance_km='km, all vehicles',
@@ -78,6 +78,9 @@ class Snapshot:
     plans: dict
     view: object
     origin: dict
+    _candidate_ids: frozenset | None = field(default=None, init=False, repr=False, compare=False)
+    _candidate_validation: ValidationBatch | None = field(
+        default=None, init=False, repr=False, compare=False)
 
     # Ghi chú: Chụp các đơn đã release, tải xe và tuyến hiện tại; giữ destination/ETA đã công bố để thử phương án an toàn.
     @classmethod
@@ -141,6 +144,15 @@ class Snapshot:
 
     # Ghi chú: Kiểm tra toàn đội xe đối với tập item admitted; dùng tổng nhu cầu đơn gốc để kiểm quy tắc chia lô.
     def check(self, plans, admitted, profile=None):
+        # Candidate enumeration reuses one immutable item set for a whole batch.
+        # Mutable sets used for the baseline and final guard get fresh checks.
+        if isinstance(admitted, frozenset):
+            if admitted is not self._candidate_ids:
+                self._candidate_validation = ValidationBatch(
+                    {i: self.items[i] for i in admitted}, self.fleet,
+                    self.delivered & admitted, self.demands)
+                self._candidate_ids = admitted
+            return self._candidate_validation.check(plans, profile)
         validate({i: self.items[i] for i in admitted}, self.fleet, plans,
                  self.delivered & admitted, order_demands=self.demands, profile=profile)
 
@@ -243,10 +255,12 @@ def candidates(snapshot, plans, group, admitted, before, stats, profile_feasibil
               progress_callback=None):
     """Enumerate every pair of separate pickup/delivery visits in mutable suffix.
 
-    Every enumerated candidate is checked BEFORE forecast/scoring or enforcement.
+    Only feasible plans reach forecast/scoring. A witnessed prefix violation
+    also rejects later deliveries with exactly the same failing prefix.
     Rejection counters/examples refer to whole-fleet feasibility, not soft lateness.
     """
-    new_ids = admitted | set(group.items)
+    # Freeze the item set so candidate checks can share its metadata.
+    new_ids = frozenset(admitted | set(group.items))
     pickup = Visit(group.pickup, pickups=group.items)
     # Ghi chú: Đảo thứ tự dỡ so với nạp để nhóm hàng mới tuân thủ LIFO.
     delivery = Visit(group.delivery, deliveries=group.items[::-1])
@@ -256,10 +270,15 @@ def candidates(snapshot, plans, group, admitted, before, stats, profile_feasibil
         start = 1 if snapshot.fleet[vehicle].destination is not None else 0
         for p in range(start, len(old)+1):
             with_pickup = old[:p] + (pickup,) + old[p:]
+            prefix_violation = None
             for d in range(p+1, len(old)+2):
                 stats['examined'] += 1
                 if progress_callback is not None and stats['examined'] % 5000 == 0:
                     progress_callback(stats)
+                if prefix_violation is not None:
+                    stats['rejected'] += 1
+                    stats['reasons'][prefix_violation] += 1
+                    continue
                 started = perf_counter()
                 new = replace(plans[vehicle], future=with_pickup[:d]+(delivery,)+with_pickup[d:])
                 trial = {**plans, vehicle: new}
@@ -272,6 +291,11 @@ def candidates(snapshot, plans, group, admitted, before, stats, profile_feasibil
                     stats['rejected'] += 1
                     stats['reasons'][exc.rule] += 1
                     stats['examples'].setdefault(exc.rule, str(exc))
+                    # Only d moves. All vehicles scanned earlier and visits
+                    # strictly before d on this vehicle stay identical. A
+                    # failure AT delivery may disappear when delivery moves.
+                    if exc.vehicle == vehicle and exc.future_index is not None and exc.future_index < d:
+                        prefix_violation = exc.rule
                     continue
                 finally:
                     stats['feasibility_wall_seconds'] = stats.get('feasibility_wall_seconds', 0) + perf_counter()-started

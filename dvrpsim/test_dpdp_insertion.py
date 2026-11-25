@@ -104,6 +104,46 @@ class InsertionTests(unittest.TestCase):
                 self.assertEqual(stats['forecasted'], len(found))
                 self.assertEqual(stats['examined'], stats['forecasted']+stats['rejected'])
 
+    def test_prefix_rejection_matches_checking_every_delivery_position(self):
+        # The locked pickup of a is followed by a nested pickup/delivery of b.
+        # Delivering c while b is on top fails, but delivering it later can work.
+        for quantity in (1, 15):
+            with self.subTest(quantity=quantity):
+                model = make(2)
+                order(model, 'a', quantity=quantity)
+                order(model, 'b', pickup='R', delivery='S')
+                order(model, 'c', pickup='X', delivery='Y')
+                vehicle = next(iter(model.vehicles))
+                # For a full load, b must be served after unloading a.
+                route = [visit(model, 'P', ['a']), visit(model, 'Q', deliveries=['a'])]
+                offset = 1 if quantity == 1 else 2
+                route[offset:offset] = [visit(model, 'R', ['b']), visit(model, 'S', deliveries=['b'])]
+                vehicle.next_visits = route
+                group = Group('c', 0, ('c',), 'X', 'Y', 10000, 0)
+                original_check = Snapshot.check
+
+                def exhaustive_check(snapshot, plans, admitted, profile=None):
+                    try:
+                        original_check(snapshot, plans, admitted, profile=profile)
+                    except Infeasible as exc:
+                        # Without a prefix witness the enumerator must check the next pair.
+                        exc.future_index = None
+                        raise
+
+                with patch.object(Snapshot, 'check', autospec=True, side_effect=exhaustive_check) as slow:
+                    expected, counts = enumerate_for(model, group)
+                with patch.object(Snapshot, 'check', autospec=True, side_effect=original_check) as fast:
+                    actual, observed = enumerate_for(model, group)
+                self.assertEqual(actual, expected)  # ordered candidates, routes, features and forecasts
+                for key in ('examined', 'rejected', 'forecasted', 'reasons', 'examples'):
+                    self.assertEqual(observed[key], counts[key])
+                self.assertEqual(slow.call_count, counts['examined'])
+                self.assertLess(fast.call_count, slow.call_count)
+                if quantity == 1:
+                    keys = [candidate.tie_key for candidate in actual]
+                    self.assertNotIn((vehicle.id, 1, 3), keys)
+                    self.assertIn((vehicle.id, 1, 4), keys)
+
     def test_single_fit_order_all_items_one_vehicle(self):
         m = make(2)
         order(m, 'a-1', original='a', quantity=7.5)

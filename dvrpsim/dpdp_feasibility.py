@@ -47,21 +47,24 @@ class Plan:
 
 class Infeasible(ValueError):
     # Ghi chú: Tạo lỗi có tên quy tắc, xe, item và bước tuyến để giải thích vì sao phương án bị loại.
-    def __init__(self, rule, vehicle='-', item='-', step='-', detail=''):
+    def __init__(self, rule, vehicle='-', item='-', step='-', detail='', *, future_index=None):
         self.rule, self.vehicle, self.item, self.step = rule, vehicle, item, step
+        # Set only for capacity/LIFO failures witnessed at a specific future visit.
+        self.future_index = future_index
         super().__init__(f'{rule}: vehicle={vehicle}, item={item}, step={step}: {detail}')
 
 
 # Ghi chú: Kiểm toàn bộ kế hoạch còn lại: sức chứa, LIFO, quyền sở hữu hàng, thứ tự phục vụ và các phần việc bị khóa.
-def validate(items, fleet, plans, delivered=frozenset(), order_demands=None, profile=None):
+def validate(items, fleet, plans, delivered=frozenset(), order_demands=None, profile=None,
+             *, prepare=None):
     """Validate a plan and optionally accumulate inclusive timing diagnostics."""
     if profile is None:
-        return _validate(items, fleet, plans, delivered, order_demands, None)
+        return _validate(items, fleet, plans, delivered, order_demands, None, prepare)
     started = perf_counter()
     initial_before = profile.get('feasibility_initial_vehicle_scan_seconds', 0.0)
     route_before = profile.get('feasibility_vehicle_route_scan_seconds', 0.0)
     try:
-        return _validate(items, fleet, plans, delivered, order_demands, profile)
+        return _validate(items, fleet, plans, delivered, order_demands, profile, prepare)
     finally:
         elapsed = perf_counter()-started
         initial = profile.get('feasibility_initial_vehicle_scan_seconds', 0.0)-initial_before
@@ -70,7 +73,51 @@ def validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pro
         profile['feasibility_global_checks_seconds'] = profile.get('feasibility_global_checks_seconds', 0.0) + max(0.0, elapsed-initial-route)
 
 
-def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, profile=None):
+def _item_quantities(items, delivered, order_demands):
+    quantities, totals = {}, {}
+    for item, spec in items.items():
+        q = Decimal(str(spec.quantity))
+        if not q.is_finite() or q <= 0:
+            raise Infeasible('ITEM_QUANTITY', item=item)
+        quantities[item] = q
+        totals[spec.order] = totals.get(spec.order, Decimal(0)) + q
+    if not set(delivered) <= set(items):
+        raise Infeasible('UNKNOWN_DELIVERED')
+    # Use full observed demand to decide whether an oversized order can split.
+    if order_demands is not None:
+        for order, subtotal in totals.items():
+            if order not in order_demands:
+                raise Infeasible('ORDER_DEMAND', detail=f'missing full demand for {order}')
+            full = Decimal(str(order_demands[order]))
+            if not full.is_finite() or full < subtotal:
+                raise Infeasible('ORDER_DEMAND', detail=f'inconsistent full demand for {order}')
+            totals[order] = full
+    return quantities, totals
+
+
+class ValidationBatch:
+    """Reuse item metadata across plans for one fixed fleet and item set."""
+
+    def __init__(self, items, fleet, delivered, order_demands):
+        self.items = items
+        self.fleet = fleet
+        self.delivered = delivered
+        self.order_demands = order_demands
+        self.quantities_and_totals = None
+
+    def _prepare(self):
+        if self.quantities_and_totals is None:
+            self.quantities_and_totals = _item_quantities(
+                self.items, self.delivered, self.order_demands)
+        return self.quantities_and_totals
+
+    def check(self, plans, profile=None):
+        return validate(self.items, self.fleet, plans, self.delivered,
+                        self.order_demands, profile, prepare=self._prepare)
+
+
+def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None,
+              profile=None, prepare=None):
     """Return True or raise Infeasible with rule/vehicle/item/route step.
 
     Destination identity and arrival are locked, not its operation lists.
@@ -89,12 +136,12 @@ def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pr
             profile[key] = profile.get(key, 0.0) + perf_counter()-started
         active[name] = None
 
-    def fail(rule, vehicle='-', item='-', step='-', detail=''):
+    def fail(rule, vehicle='-', item='-', step='-', detail='', *, future_index=None):
         if profile is not None:
             finish_phase('operation', 'feasibility_pickup_delivery_seconds')
             finish_phase('route', 'feasibility_vehicle_route_scan_seconds')
             finish_phase('initial', 'feasibility_initial_vehicle_scan_seconds')
-        raise Infeasible(rule, vehicle, item, step, detail)
+        raise Infeasible(rule, vehicle, item, step, detail, future_index=future_index)
 
     if set(fleet) != set(plans) or not fleet:
         fail('FLEET', detail='one plan per known vehicle required')
@@ -102,26 +149,8 @@ def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pr
     if len(capacities) != 1 or any(not c.is_finite() or c <= 0 for c in capacities):
         fail('CAPACITY_SCHEMA', detail='positive homogeneous capacity required')
     capacity = next(iter(capacities))
-    quantities, totals = {}, {}
-    for item, spec in items.items():
-        q = Decimal(str(spec.quantity))
-        if not q.is_finite() or q <= 0:
-            fail('ITEM_QUANTITY', item=item)
-        quantities[item] = q
-        totals[spec.order] = totals.get(spec.order, Decimal(0)) + q
-    if not set(delivered) <= set(items):
-        fail('UNKNOWN_DELIVERED')
-    # An incremental insertion may include only some groups of an oversized
-    # order. Use its full OBSERVED original demand, never the partial subtotal,
-    # for the splitting rule. Existing complete-plan callers are unchanged.
-    if order_demands is not None:
-        for order, subtotal in totals.items():
-            if order not in order_demands:
-                fail('ORDER_DEMAND', detail=f'missing full demand for {order}')
-            full = Decimal(str(order_demands[order]))
-            if not full.is_finite() or full < subtotal:
-                fail('ORDER_DEMAND', detail=f'inconsistent full demand for {order}')
-            totals[order] = full
+    quantities, totals = (prepare() if prepare is not None
+                          else _item_quantities(items, delivered, order_demands))
     owner, picked, done, batches = {}, set(), set(delivered), {}
 
     # Ghi chú: Chỉ cho phép thao tác trên ID item nguyên khối đã đăng ký.
@@ -173,9 +202,10 @@ def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pr
                 fail('DESTINATION_LOCK', vehicle, step='future[0]', detail='factory and committed arrival fixed')
         # Ghi chú: Mô phỏng tải trên bản sao stack: phần tử cuối là hàng được dỡ trước theo LIFO.
         stack = list(state.carrying)
-        visits = ([('current', plan.current)] if plan.current is not None else [])
-        visits += [(f'future[{i}]', v) for i, v in enumerate(plan.future)]
-        for step, visit in visits:
+        visits = ([(None, plan.current)] if plan.current is not None else [])
+        visits.extend(enumerate(plan.future))
+        for future_index, visit in visits:
+            step = 'current' if future_index is None else f'future[{future_index}]'
             # Simulator unloads every item first, in list order, then loads.
             for operation, sequence in [('delivery', visit.deliveries), ('pickup', visit.pickups)]:
                 local_seen = set()
@@ -207,7 +237,8 @@ def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pr
                         lifo_started = perf_counter() if profile is not None else None
                         try:
                             if not stack or stack[-1] != item:
-                                fail('LIFO', vehicle, item, pos, f'top={stack[-1] if stack else None}')
+                                fail('LIFO', vehicle, item, pos, f'top={stack[-1] if stack else None}',
+                                     future_index=future_index)
                         finally:
                             if profile is not None:
                                 profile['feasibility_lifo_check_seconds'] = profile.get('feasibility_lifo_check_seconds', 0.0) + perf_counter()-lifo_started
@@ -229,7 +260,8 @@ def _validate(items, fleet, plans, delivered=frozenset(), order_demands=None, pr
                         try:
                             load = sum((quantities[i] for i in stack), Decimal(0))
                             if load > capacity:
-                                fail('CAPACITY', vehicle, item, pos, f'load={load}, capacity={capacity}')
+                                fail('CAPACITY', vehicle, item, pos, f'load={load}, capacity={capacity}',
+                                     future_index=future_index)
                         finally:
                             if profile is not None:
                                 profile['feasibility_capacity_check_seconds'] = profile.get('feasibility_capacity_check_seconds', 0.0) + perf_counter()-capacity_started
