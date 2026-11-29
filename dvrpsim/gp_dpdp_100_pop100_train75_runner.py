@@ -646,12 +646,12 @@ def initial_checkpoint(run_dir, protocol=None, g0=None, *, final_directory=None)
     return state
 
 
-def verify_run(run_dir, check_namespace=True):
+def verify_run(run_dir, check_namespace=True, *, check_orchestration=True):
     run_dir = Path(run_dir).resolve()
     config, manifest, g0, protocol = exp.verify_locked_run(run_dir)
     if protocol.get('schema') != PROTOCOL_SCHEMA:
         raise ValueError('wrong Train75/NoValidation/Depth8 protocol schema')
-    if protocol.get('orchestration_source_sha256') != sha(__file__):
+    if check_orchestration and protocol.get('orchestration_source_sha256') != sha(__file__):
         raise ValueError('specialized Pop100 runner changed after protocol lock')
     if check_namespace and config.get('run_namespace') != os.path.relpath(run_dir, ROOT):
         raise ValueError('protocol run namespace mismatch')
@@ -833,22 +833,52 @@ def write_final_result(run_dir, state):
     return result
 
 
-def run_main(run_dir, *, max_train_members=None):
+def collect_train_rollout(run_dir, protocol_sha, tree, digest, futures, member, cache_entry, run_id):
+    future = futures.get(member)
+    if future is not None:
+        future.result()
+    marker = latest.parallel_train_marker(run_dir, digest)
+    if cache_entry or not marker.is_file():
+        return
+    summary_path = run_dir/'rollouts'/'train'/digest/'rollout_summary.json'
+    expected = dict(protocol_sha256=protocol_sha, tree_sha256=digest)
+    summary = exp.read_json(summary_path) if summary_path.is_file() else None
+    if exp.read_json(marker) != expected or (summary is not None and any(
+            summary.get(key) != value for key, value in expected.items())):
+        raise ValueError(f'parallel Train artifact provenance mismatch: {summary_path}')
+    if summary is not None and summary.get('supervision_status') != 'MONITORING_GAP':
+        return
+
+    # The monitor can miss its heartbeat under contention. Drain the workers,
+    # archive the failed attempt, and use a solo evaluation for fitness.
+    latest.prepare_prefetched_train_result(run_dir, protocol_sha, digest,
+                                           futures, member, cache_entry)
+    retry_reason = 'MONITORING_GAP' if summary is not None else 'interrupted rollout'
+    print(f'{run_id}: retrying in isolation after {retry_reason}', flush=True)
+    summary = latest.prefetch_train_rollout(run_dir, protocol_sha, tree, run_id)
+    if summary.get('supervision_status') == 'MONITORING_GAP':
+        raise RuntimeError(f'{run_id}: monitoring gap during isolated evaluation')
+
+
+def run_main(run_dir, *, train_workers=1, max_train_members=None):
     run_dir = Path(run_dir).resolve()
     checkpoint = run_dir/'official_training'/'resume_checkpoint.json'
-    with latest.active_lock(run_dir):
-        checked = verify_run(run_dir)
+    with latest.active_lock(run_dir), latest.train_worker_pool(train_workers) as pool:
         state = exp.read_json(checkpoint)
+        complete = state.get('phase') == 'COMPLETE'
+        checked = verify_run(run_dir, check_orchestration=not complete)
         if state.get('schema') != CHECKPOINT_SCHEMA or state.get('protocol_sha256') != checked['protocol']['protocol_sha256']:
             raise ValueError('checkpoint schema or protocol mismatch')
-        if state.get('orchestration_source_sha256') != sha(__file__):
+        if state.get('orchestration_source_sha256') != checked['protocol']['orchestration_source_sha256']:
             raise ValueError('checkpoint runner source mismatch')
-        if state.get('phase') == 'COMPLETE':
+        if complete:
             return exp.read_json(run_dir/'official_training'/'training_result.json')
         latest.maybe_reconcile_cache(run_dir, state)
         session_start = time.monotonic()
         elapsed_base = float(state.get('elapsed_wall_seconds', 0.0))
         members_evaluated = 0
+        if state['phase'] == 'TRAIN':
+            print(f'Train rollout workers: {train_workers}', flush=True)
 
         while state['phase'] == 'TRAIN':
             generation = int(state['generation'])
@@ -858,18 +888,27 @@ def run_main(run_dir, *, max_train_members=None):
             member_start = int(state['next_member'])
             generation_start = time.monotonic()
             generation_base = float(state.get('generation_elapsed_seconds', 0.0))
-            for member in range(member_start, POPULATION_SIZE):
+            stop = POPULATION_SIZE
+            if max_train_members is not None:
+                stop = min(stop, member_start+max_train_members-members_evaluated)
+            futures = (latest.prefetch_train_members(pool, run_dir, state, population, member_start, stop)
+                       if train_workers > 1 else {})
+            for member in range(member_start, stop):
                 tree = population[member]
                 saved = latest.save_tree_artifact(run_dir, generation, member, tree)
                 digest = tree_hash(tree)
                 cache = exp._load_cache(run_dir, 'train', state['protocol_sha256'])['entries']
                 entry = cache.get(digest)
                 local_summary = run_dir/'rollouts'/'train'/digest/'rollout_summary.json'
-                origin = latest.cache_origin_for(state, digest, entry, local_summary.is_file())
+                run_id = f'official_g{generation}_m{member:02d}_train'
                 call_start = time.monotonic()
-                summary = exp.evaluate_cached(run_dir, 'train', tree,
-                    f'official_g{generation}_m{member:02d}_train')
+                collect_train_rollout(run_dir, state['protocol_sha256'], tree, digest,
+                                      futures, member, entry, run_id)
+                origin = ('new_rollout' if member in futures else
+                          latest.cache_origin_for(state, digest, entry, local_summary.is_file()))
+                summary = exp.evaluate_cached(run_dir, 'train', tree, run_id)
                 call_wall = time.monotonic()-call_start
+                latest.parallel_train_marker(run_dir, digest).unlink(missing_ok=True)
                 row = exp._member_record(generation, member, tree, summary)
                 row.update(valid=summary.get('valid'), expression=tree.text(), tree_path=saved['tree_path'],
                     cache_origin=origin, evaluation_call_wall_seconds=call_wall,
@@ -1039,9 +1078,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare', 'resume'))
     parser.add_argument('--run-dir', default=None)
+    parser.add_argument('--train-workers', type=int, default=1,
+                        help='maximum simultaneous Train rollouts on resume')
     parser.add_argument('--max-train-members', type=int,
                         help='pause after this many Train members are checkpointed')
     args = parser.parse_args()
+    if args.train_workers < 1 or (args.action == 'prepare' and args.train_workers != 1):
+        parser.error('--train-workers requires resume and a positive count')
     if args.max_train_members is not None and (
             args.action != 'resume' or args.max_train_members < 1):
         parser.error('--max-train-members requires resume and a positive count')
@@ -1051,10 +1094,14 @@ def main():
     else:
         if not args.run_dir:
             parser.error('--run-dir is required for resume')
-        result = run_main(args.run_dir, max_train_members=args.max_train_members)
+        result = run_main(args.run_dir, train_workers=args.train_workers,
+                          max_train_members=args.max_train_members)
         print(json.dumps(result, ensure_ascii=False, indent=2, allow_nan=False, default=str))
     return 0
 
 
 if __name__ == '__main__':
+    if os.name == 'nt':
+        from gp_dpdp_100_pop100_windows import write_replace
+        exp.write_replace = write_replace
     raise SystemExit(main())
