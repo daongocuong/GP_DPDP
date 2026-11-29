@@ -1,5 +1,34 @@
 # TIẾN ĐỘ DỰ ÁN GP–DPDP VỚI BASELINE VNSME
 
+## Cập nhật trạng thái hiện tại — 29/11/2026
+
+**Tình trạng thực nghiệm:** Đã hoàn tất các run GP trên Instance 9 và Instance 10; hiện chưa có run huấn luyện nào đang chạy. Các số liệu dưới đây được đọc từ kết quả đã hoàn tất trên máy nghiên cứu. Thư mục rollout/checkpoint lớn không được đẩy lên GitHub.
+
+### Kết quả Instance 9
+
+| Run | Cấu hình và chọn mô hình | GP Test J | VNSME Test J | Thời gian GP |
+|---|---|---:|---:|---:|
+| R06 | Pop100 × 10 thế hệ; depth 5, tối đa 63 node; Train 55 / Validation 20 / Test 25; chọn qua Validation | **72,72** | 32,82 | 3 giờ 4 phút 56 giây |
+| R05 | Pop100 × 10 thế hệ; depth 8, không giới hạn node; Train 75 / Test 25, không Validation; 16 worker | 14.151,76 | 32,82 | 31 phút 15 giây |
+
+Cả hai GP Test đều hoàn thành và qua audit khả thi. R06 là GP có J thấp nhất trong các run đã kiểm tra, nhưng cả R06 và R05 đều kém VNSME trên Test. R06 và R05 dùng cách chia Train/chọn cây khác nhau, vì vậy không thể quy chênh lệch điểm cho riêng giới hạn depth. Chạy lại cây R06 bằng bộ mã hiện tại trên cùng Test vẫn cho J = 72,72.
+
+R05 khớp kết quả R04 và không có lượt chạy bù; R04 có 83 lượt retry/archive. Trên benchmark 32 cây G0, dispatcher 16 worker ưu tiên cây chạy lâu mất 111,43 giây so với 149,79 giây của cách điều phối cũ (giảm 25,6%). Đây là benchmark nhóm cây, không phải dự báo thời gian toàn run.
+
+### Kết quả Instance 10
+
+R02 dùng pop100 × 10 thế hệ, depth 8, Train 75 / Test 25, không Validation và 16 worker. Run hoàn tất với GP Test J = **77.292,49**; VNSME cùng Test đạt **48,4**. GP mất 37 phút 25 giây; VNSME Test mất 29,83 giây. Kết quả hợp lệ và qua feasibility audit. Trong lúc resume đã gặp lỗi kiểm tra đường dẫn archive sau MONITORING_GAP; launcher phục hồi riêng đã xử lý lỗi và giữ checkpoint, run sau đó hoàn tất. Có 22 thư mục attempt được archive.
+
+### Nhận định và việc tiếp theo
+
+- Mục tiêu benchmark hiện tại là kiểm tra GP trên các instance và cấu hình đã chạy; kết quả hiện có chưa cho thấy GP thắng VNSME trên Test.
+- Cần một so sánh có kiểm soát nếu muốn kết luận tác động riêng của depth, kích thước Train/Validation hoặc phiên bản insertion/feasibility.
+- Tiếp tục phân tích MONITORING_GAP trên Instance 10; lỗi archive đã được khắc phục cho lần resume, nhưng nguyên nhân gây gap vẫn cần đo riêng.
+- Kết quả và checkpoint chi tiết vẫn nằm trong các thư mục local `dvrpsim/gp_runs`; GitHub hiện lưu bản tóm tắt trạng thái này, không lưu toàn bộ artifact thí nghiệm.
+
+**Lưu ý về phần lịch sử bên dưới:** Các trạng thái A–F và cấu hình multi-instance ban đầu phản ánh kế hoạch tại ngày 09/11/2026. Khi khác với mục cập nhật này, mục cập nhật ngày 29/11 là trạng thái mới hơn.
+
+
 - **Thời gian khởi tạo**: 2026-11-09
 - **Nhánh Git**: `complete-gp-dpdp`
 - **Mục tiêu**: Hoàn thiện dự án nghiên cứu GP cho DPDP, đánh giá khách quan và khoa học trước baseline VNSME theo quy trình 6 giai đoạn (A → F).
