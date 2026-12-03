@@ -1,0 +1,43 @@
+{
+  "visual_files_found": 221,
+  "raster_files_found": 88,
+  "format_breakdown_found": {
+    "pdf": 46,
+    "png": 88,
+    "svg": 83,
+    "dot": 4
+  },
+  "visual_families_found": 98,
+  "research_figure_families_found": 94,
+  "tree_visual_files_found": 50,
+  "tree_visual_families_found": 22,
+  "byte_duplicate_files_found": 8,
+  "grouped_exports_and_duplicates_found": 123,
+  "unverified_visual_files": 3,
+  "catalog_visual_provenance": {
+    "HIGH": 213,
+    "MEDIUM": 9,
+    "UNKNOWN": 3
+  },
+  "campaign_member_positions": 6000,
+  "verified_campaign_unique_AST": 2770,
+  "historical_archive_member_positions": 2000,
+  "historical_archive_unique_AST": 1437,
+  "verified_visual_unique_AST": 20,
+  "ast_files": 11361,
+  "ast_files_hash_matched": 11361,
+  "unique_catalog_AST_with_matched_hash": 3839,
+  "selected_by_origin": {
+    "STAGE1": 7,
+    "PRE_STAGE1": 7,
+    "NEW_20261203": 2
+  },
+  "historical_slide_records": 99,
+  "resource_records": {
+    "ANALYSIS_TABLE": 740,
+    "METADATA_INDEX": 1031,
+    "ANALYSIS_OR_FIGURE_SOURCE": 44,
+    "GP_AST_JSON": 11361
+  },
+  "copied_png_bytes": 3022959
+}

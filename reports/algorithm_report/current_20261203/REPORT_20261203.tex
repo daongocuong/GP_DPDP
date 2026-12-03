@@ -1,0 +1,510 @@
+% Biên dịch hai lượt bằng XeLaTeX từ thư mục chứa tệp này.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,tabularx}
+\setsansfont{DejaVu Sans}[
+  ItalicFont={DejaVu Sans},ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont={DejaVu Sans Bold},BoldItalicFeatures={FakeSlant=0.18}
+]
+\setmonofont{DejaVu Sans Mono}
+\usefonttheme{professionalfonts}
+\definecolor{ink}{HTML}{182D41}
+\definecolor{teal}{HTML}{126D6C}
+\definecolor{muted}{HTML}{526476}
+\definecolor{pale}{HTML}{E8F2F0}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{highlight}{fg=ink,bg=pale}
+\setbeamercolor{footer}{fg=muted,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{%
+  \vspace*{1.8mm}\nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=8mm,rightskip=8mm,sep=0pt]{frametitle}
+    \usebeamerfont{frametitle}\insertframetitle\par
+    \vspace{1.6mm}{\color{pale}\rule{\dimexpr\paperwidth-16mm\relax}{0.55pt}}\par
+  \end{beamercolorbox}
+}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=8mm,rightskip=8mm]{footer}
+    \scriptsize GP--DPDP \kern .55em \textbullet \kern .55em \insertsectionhead
+    \hfill\insertframenumber\,/\,\inserttotalframenumber
+  \end{beamercolorbox}
+}
+\setbeamertemplate{itemize item}{\raisebox{.25ex}{\scriptsize\(\blacktriangleright\)}}
+\setbeamertemplate{itemize subitem}{\scriptsize\(\circ\)}
+\setbeamertemplate{note page}[plain]
+\title{GP--DPDP · Báo cáo nghiên cứu ngày 03/12/2026}
+\hypersetup{
+  colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={GP–DPDP · Báo cáo nghiên cứu ngày 03/12/2026},
+  pdfsubject={Instance 9 · Từ cây GP tới quyết định và fitness}
+}
+\newcommand{\htpaper}{\href{https://doi.org/10.1016/j.ejtl.2025.100159}{Horváth--Tamási (2025)}}
+\newcommand{\haopaper}{\href{https://arxiv.org/abs/2202.01256v1}{Hao et al. (2022)}}
+\newcommand{\pdiv}{\operatorname{pdiv}}
+\newcommand{\veh}[1]{\ensuremath{\mathrm{V}_{#1}}}
+\newcommand{\cand}[3]{\ensuremath{\mathrm{V}_{#1}\,{:}\,#2\,{:}\,#3}}
+\newcommand{\src}[1]{\par\vspace{1.4mm}{\scriptsize\color{muted}#1\par}}
+\newcommand{\takeaway}[1]{%
+  \par\vspace{1.8mm}
+  \begin{beamercolorbox}[wd=\linewidth,sep=1.5mm]{highlight}
+    \small #1
+  \end{beamercolorbox}
+}
+\newcommand{\art}[2]{%
+  \IfFileExists{assets/tex/#1.pdf}{%
+    \includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/tex/#1.pdf}%
+  }{\includegraphics[width=\linewidth,height=#2,keepaspectratio]{assets/#1.png}}%
+}
+\newcommand{\visual}[3]{%
+  \begin{center}\art{#1}{#2}\end{center}\vspace{-2mm}
+  {\small #3\par}
+}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\evidence}{\href{run:SOURCE_EVIDENCE.csv}{SOURCE\_EVIDENCE.csv}}
+\newcommand{\figures}{\href{run:FIGURE_SELECTION.csv}{FIGURE\_SELECTION.csv}}
+
+\begin{document}
+
+\begin{frame}[plain,c]
+  \noindent
+  {\small\bfseries\color{teal} Báo cáo nghiên cứu \hspace{.5em}\textbullet\hspace{.5em} 03/12/2026\par}
+  \vspace{6mm}
+  {\fontsize{28}{32}\selectfont\bfseries GP--DPDP\par}
+  \vspace{2mm}
+  {\fontsize{20}{25}\selectfont\bfseries Một lá trên cây GP\\làm đổi tuyến thế nào?\par}
+  \vspace{4mm}
+  {\color{teal}\rule{23mm}{0.8pt}}\par
+  \vspace{3mm}
+  {\small\color{muted} Instance 9 \enspace·\enspace A1, A2, C1, C2 \enspace·\enspace Evaluator NEW}
+\end{frame}
+
+\section*{Câu hỏi nghiên cứu}
+\begin{frame}{Cùng một trạng thái, hai cây chọn hai xe}
+  \begin{columns}[T,onlytextwidth]
+  \column{.53\textwidth}
+  \textbf{16:50 · Nhóm 1, đơn 1648150066}
+  \begin{itemize}
+    \item Có 12 phương án chèn khả thi cho cùng ba item.
+    \item Cây cha chọn \cand{2}{3}{4}. Cây con chọn \cand{1}{1}{2}.
+    \item Hai cây có 23 nút, sâu 5 và khác đúng một lá.
+  \end{itemize}
+  \column{.42\textwidth}
+  \textbf{Ba câu hỏi}
+  \begin{enumerate}
+    \item Cây nhìn thấy gì ở mỗi phương án?
+    \item Vì sao thay một lá làm đổi xe và vị trí chèn?
+    \item Khi thực thi, chi phí đổi ở đâu?
+  \end{enumerate}
+  \end{columns}
+  \src{Instance 9 · A1 · Validation20 · T1, E2.5 · \evidence}
+  \note{Nguồn: E2.5/FIRST_ACTION_DIVERGENCE.json và COMMON_STATE_CANDIDATE_SCORES.csv.gz.}
+\end{frame}
+
+\section{1 · Lược đồ tổng quát}
+\begin{frame}{Simulator đặt bài toán, GP học cách chấm}
+  \visual{overall}{.60\paperheight}{
+    Một AST được giữ cố định qua các kỳ của một rollout. Fitness của toàn lịch
+    thực thi quay lại bước chọn và sinh cây trong vòng huấn luyện.}
+  \src{Hình 1 · Giai đoạn 1 · A1, A2, C1, C2 · \figures}
+  \note{Nguồn: research_stage1_20261203/FIGURE_MANIFEST.csv, id overall; E2/RUN_INVENTORY.csv.}
+\end{frame}
+
+\begin{frame}{Trạng thái và quyết định theo Horváth--Tamási}
+  \[
+    s=(t_s,\Phi_s,\Psi_s), \qquad
+    \Phi_{s,v}=(\mathcal C_{s,v},\theta_{s,v}), \qquad
+    x=(\widetilde\Phi_x,\widetilde\Psi_x).
+  \]
+  \begin{itemize}
+    \item \(s\) ghi thời gian, đội xe và đơn hàng. Mỗi xe có tải \(\mathcal C_{s,v}\) và tuyến \(\theta_{s,v}\).
+    \item \(x\) ghi tuyến cập nhật và quyết định đối với đơn hàng. Simulator áp dụng \(x\), rồi xử lý sự kiện kế tiếp.
+    \item Instance 9 đặt kỳ quyết định mỗi \(\Delta=600\) giây. Xe vẫn có thể đến, chờ dock và phục vụ giữa hai kỳ.
+  \end{itemize}
+  \takeaway{GP cung cấp điểm để chọn phương án chèn ở mỗi quyết định. Simulator đặt trạng thái kế tiếp.}
+  \src{\htpaper, §2.4.1, §4.2, §4.4 và §5.2.1 · Case study DPDP}
+\end{frame}
+
+\begin{frame}{Bốn cấu hình còn sử dụng}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lYl@{}}
+  \toprule
+  \textbf{Cấu hình} & \textbf{Dữ liệu học và chọn cây} & \textbf{Dữ liệu đánh giá đã lưu}\\
+  \midrule
+  A1, C1 & Train55 · 55 đơn, 91 item & Validation20 chẩn đoán\\
+  A2, C2 & Train75 · 75 đơn, 141 item & Validation20 nằm trong Train75\\
+  Bốn cấu hình & 100 cá thể mỗi thế hệ, G0--G9. Chọn theo Train J. & Test25 · 25 đơn, 34 item\\
+  \bottomrule
+  \end{tabularx}
+  \medskip
+  \begin{itemize}
+    \item GP seed 42, simulator seed 0. C2 dùng lại run r05 lịch sử.
+    \item Test25 đã được quan sát qua nhiều đợt phân tích của Instance 9.
+  \end{itemize}
+  \src{E2 · RUN\_INVENTORY.csv · Temporal split manifest của từng run}
+\end{frame}
+
+\section{2 · Lời giải và terminal}
+\begin{frame}{Một tuyến là chuỗi visit có thứ tự}
+  \[
+    \theta_{s,v}=(\theta^j_{s,v}:j=0,\ldots,\ell_{s,v}),\qquad
+    \theta^j_{s,v}=(l^j_{s,v},\mathcal P^j_{s,v},\mathcal D^j_{s,v};est^j_{s,v})
+    \quad (j\geq1).
+  \]
+  \begin{itemize}
+    \item \(\theta^0_{s,v}\) là visit gốc. \(l^j_{s,v}\) là địa điểm visit kế tiếp.
+    \item \(\mathcal P^j_{s,v},\mathcal D^j_{s,v}\) là danh sách lấy và giao. Trong Instance 9, danh sách chứa item và độ trễ tổng hợp theo đơn gốc.
+    \item \(est^j_{s,v}\) ghi thời điểm khởi hành sớm nhất trong mô hình tổng quát. Bộ dự báo DPDP đang xét dùng lịch tuyến cố định và hàng đợi dock FCFS.
+  \end{itemize}
+  \src{\htpaper, §3.4.1 và §4.2.1 · NEW/dpdp\_schedule.py}
+\end{frame}
+
+\begin{frame}{Ở T1, xe đang đi giữ đích đã công bố}
+  \visual{t1_before}{.57\paperheight}{
+    Nhóm hàng lấy ở F05, giao ở F01. Ba item có tổng tải 3 pallet chuẩn.
+    Các ô xanh đánh dấu đích đã khóa tại snapshot T1.}
+  \src{Hình 2 · E2.5 / T1\_FOCAL\_STATE.json · \(t_s=60\,600\) s, Validation20}
+\end{frame}
+
+\begin{frame}{Năm terminal đo hệ quả của một phép chèn}
+  \small Gọi \(b\) là kế hoạch trước nhóm, \(b'\) là kế hoạch thử. Dấu mũ chỉ dự báo.
+  \medskip
+  \begin{tabularx}{\linewidth}{@{}clY@{}}
+    \toprule
+    & \textbf{Công thức} & \textbf{Ý nghĩa}\\
+    \midrule
+    \(D\) & \(\widehat D(b')-\widehat D(b)\) & Chênh quãng đường còn lại của đội xe (km).\\
+    \(T\) & \(\widehat f_1(b')-\widehat f_1(b)\) & Chênh tổng trễ theo đơn gốc (giây).\\
+    \(W\) & \(\widehat W(b')-\widehat W(b)\) & Chênh thời gian chờ dock của đội xe (xe·giây).\\
+    \(S\) & \(t_i^l-\widehat a_i^d(b')\) & Slack của đơn đang chèn (giây).\\
+    \(C\) & \(\min_h[Q_v-L_v(h)]\) & Dung lượng trống nhỏ nhất của xe thử qua các bước dỡ/nạp, kể cả tải ban đầu (pallet).\\
+    \bottomrule
+  \end{tabularx}
+  \src{NEW/dpdp\_insertion.py · extract\_features · \evidence}
+\end{frame}
+
+\section{3 · Routing và sequencing}
+\begin{frame}{Một phương án ghi xe, vị trí lấy và vị trí giao}
+  \visual{t1_pair_insertion}{.60\paperheight}{
+    Phương án \cand{1}{1}{2} giữ F04, thêm F05 rồi F01 trước F06.
+    Lấy item 7--8--9 và giao 9--8--7 theo LIFO.}
+  \src{Hình 3 · Giai đoạn 1 từ E2.5 / T1\_FOCAL\_STATE.json}
+\end{frame}
+
+\begin{frame}{Bộ chèn lọc khả thi trước khi cây chấm}
+  \small
+  \begin{enumerate}
+    \item Nhóm item nguyên khối bằng next-fit và xử lý theo hạn giao.
+    \item Duyệt \(c=(v,p,d)\) trong hậu tố sửa được. Chỉ số future bắt đầu từ 0,
+      \(d>p\) và \(d\) tính sau khi chèn pickup.
+    \item Giữ visit gốc đã phục vụ và đích đã khóa. Kiểm tra sở hữu item, sức chứa, precedence, cùng xe và LIFO.
+  \end{enumerate}
+  \[
+    c^\star=\arg\min_{c\in\mathcal A(s,g)}
+       \bigl(\rho_\tau(\mathbf z(c)),\operatorname{id}(v),p,d\bigr),
+    \qquad
+    \mathbf z(c)=(D,T,W,S,C).
+  \]
+  \takeaway{T1 xét 25 phương án. Cây chỉ chấm 12 phương án đã qua kiểm tra. Khóa từ điển chọn một phương án rồi cập nhật tuyến cho nhóm kế tiếp.}
+  \src{\htpaper, §4.4.2 · NEW/dpdp\_insertion.py · T1 candidate trace}
+\end{frame}
+
+\begin{frame}{Hai lựa chọn T1 có đánh đổi khác nhau}
+  \begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+    \toprule
+    \textbf{Phương án} & \(D\) (km) & \(T\) (s) & \(W\) (xe·s) & \(S\) (s) & \(C\) (pallet)\\
+    \midrule
+    \cand{2}{3}{4} & 0,8 & 6.657 & 0 & \(-1.821\) & 0\\
+    \cand{1}{1}{2} & 3,0 & 0 & 0 & 7.599 & 11,25\\
+    \bottomrule
+  \end{tabularx}
+  \medskip
+  \begin{itemize}
+    \item \veh{2} thêm ít quãng đường nhưng làm tổng trễ dự báo tăng 6.657 s.
+    \item \veh{1} thêm 3 km và giữ tổng trễ dự báo.
+  \end{itemize}
+  \takeaway{\(T\) đo chênh trễ của đội xe. \(S\) chỉ xét hạn giao của đơn đang chèn.}
+  \src{E2.5 / COMMON\_STATE\_CANDIDATE\_SCORES.csv.gz · Validation20 · T1}
+\end{frame}
+
+\section{4 · Cá thể GP}
+\begin{frame}{Hai cá thể thật: Full và Grow cùng độ sâu 2}
+  \visual{g0_full_grow}{.48\paperheight}{
+    Nút trong là phép toán, lá là terminal hoặc hằng ERC.
+    Full G0/M12 có 7 nút. Grow G0/M21 có 5 nút.
+    Cả hai thuộc quần thể Ramped Half-and-Half gồm 50 Full và 50 Grow.}
+  \src{Hình 5 · A1 / g0\_population\_manifest.json · Method, target depth và hash đã kiểm}
+\end{frame}
+
+\begin{frame}{Đọc cây từ lá lên gốc để lấy điểm ưu tiên}
+  \begin{itemize}
+    \item Một cá thể là AST nhị phân có thứ tự. Subtree gồm một nút và các hậu duệ.
+    \item \(d(\tau)\) đếm số cạnh dài nhất từ gốc tới lá. \(n(\tau)\) đếm toàn bộ nút.
+    \item Phép \(+,-,\times,\pdiv\) nhận giá trị hai cây con. Lá nhận một terminal hoặc ERC.
+  \end{itemize}
+  \[
+    \pdiv(a,b)=
+    \begin{cases}
+      a & |b|\leq 10^{-9},\\
+      a/b & |b|>10^{-9}.
+    \end{cases}
+  \]
+  \takeaway{Evaluator chặn giá trị hữu hạn vào \([-10^{12},10^{12}]\) ở từng nút. Giá trị không hữu hạn làm rollout không hợp lệ. Điểm \(\rho_\tau\) là giá trị tại gốc.}
+  \src{NEW/dpdp\_gp.py · Numeric policy · Canonical AST trong GP\_TREE\_INVENTORY.csv}
+\end{frame}
+
+\begin{frame}{Cây tốt nhất thay đổi ngay cả khi J đứng yên}
+  \begin{columns}[c,onlytextwidth]
+    \column{.51\textwidth}
+    \centering\art{a1_generation_trees}{.68\paperheight}
+    \column{.46\textwidth}
+    \small
+    \begin{tabularx}{\linewidth}{@{}Yrr@{}}
+    \toprule Thế hệ & Nút & Train J\\ \midrule
+    G0 & 31 & 80.939,26\\
+    G1 & 29 & 60.678,70\\
+    G4--G5 & 23 & 60.678,70\\
+    G6--G7 & 21 & 60.678,70\\
+    G8--G9 & 23 & 42.994,75\\
+    \bottomrule
+    \end{tabularx}
+    \medskip
+    Cùng ô trong hình nghĩa là cùng AST. G7/M0 tốt nhất ở G7. Cha trực tiếp của G8/M5 là G7/M74.
+  \end{columns}
+  \src{Hình 6 · E2.2 / BEST\_TREE\_HISTORY.csv · E2.3 / RECONSTRUCTED\_LINEAGE.csv}
+\end{frame}
+
+\section{5 · Đánh giá lời giải}
+\begin{frame}{Lịch dự báo xác định giờ đến và chờ dock}
+  \small
+  Giữ ký hiệu của paper cho bốn mốc tại visit \(j\): đến \(at^j\), bắt đầu phục vụ \(st^j\),
+  kết thúc \(ft^j\), rời đi \(dt^j\). Các chỉ số \(s,v\) được lược để dễ đọc.
+  \[
+    st^j=\max(at^j,b^j),\qquad
+    ft^j=st^j+t_{\text{tiếp cận}}^j+t_{\text{dỡ}}^j+t_{\text{nạp}}^j .
+  \]
+  \begin{itemize}
+    \item \(b^j\) là thời điểm rảnh sớm nhất của dock khả dụng trong hàng đợi FCFS.
+    \item Trong phần tuyến tương lai được forecast, bộ dự báo nối tiếp từ \(ft^j\). Paper biểu diễn thêm khoảng idle đến \(dt^j\) khi có.
+    \item Giờ giao của đơn gốc được tính theo giờ đến của item đến muộn nhất.
+  \end{itemize}
+  \src{\htpaper, §3.4.2 · NEW/dpdp\_schedule.py · NEW/verify\_dpdp\_score.py}
+\end{frame}
+
+\begin{frame}{Fitness dùng cả lịch thực thi}
+  \[
+    \begin{aligned}
+    f_1 &= \sum_{i=1}^{N}\max(0,a_i^d-t_i^l),\\
+    f_2 &= \frac{1}{K}\sum_{v\in\mathcal V}\operatorname{dist}(\text{tuyến thực thi của }v),\\
+    f &= \frac{10\,000}{3\,600}f_1+f_2 .
+    \end{aligned}
+  \]
+  \begin{itemize}
+    \item \(a_i^d\) là giờ đến giao muộn nhất của các item thuộc đơn \(i\), \(t_i^l\) là hạn giao và \(K\) là số xe.
+    \item Scorer ghi \(f\) vào trường J sau khi giao đủ và qua kiểm tra khả thi.
+    \item Điểm \(\rho_\tau\) dùng ở cấp phương án. Fitness J dùng ở cấp rollout.
+  \end{itemize}
+  \src{\haopaper, §2.2 · NEW/verify\_dpdp\_score.py, dòng 83--109}
+\end{frame}
+
+\begin{frame}{Ở Test25, phần trễ tạo ra chênh lệch lớn}
+  \visual{a1_test25_routes}{.535\paperheight}{
+    A1 giao đủ 34 item, đi 363,6 km và trễ 0 s, nên J = 72,72.
+    C2 đi 369,9 km và trễ 5.068 s, nên J = 14.151,76.
+    Hai kết quả này thuộc Test25. Ca T1 thuộc Validation20.}
+  \src{Hình 7 · Log A1 Test25, 50 visit · E2 / RUN\_INVENTORY.csv}
+\end{frame}
+
+\section{6 · Toán tử di chuyển và tiến hóa}
+\begin{frame}{Crossover thay một nhánh của cây nhận}
+  \visual{crossover}{.57\paperheight}{
+    G0/M96 nhận lá \(S\) từ G0/M23, thay \(C\) tại đường 1.0.
+    Con G1/M1 được chấp nhận ngay, vẫn có 7 nút.}
+  \src{Hình 8 · A1 · E2.3 / OPERATOR\_ATTEMPTS.jsonl.gz}
+\end{frame}
+
+% Retired auxiliary node-cap slide removed by scope decision.
+
+
+\begin{frame}{Mutation chỉ đổi lá \(C\) thành \(T\)}
+  \begin{center}
+    \art{A1_PARENT_CHILD_AST}{.59\paperheight}
+  \end{center}\vspace{-2mm}
+  {\small G7/M74 \(\to\) G8/M5 · đường 0.0.1 · 23 nút, sâu 5.
+  Lineage ghi mutation-only. Hai cây dùng cùng các nhánh còn lại.\par}
+  \src{Hình 9 · E2.3 / RECONSTRUCTED\_LINEAGE.csv · E2.5 / A1\_MUTATION\_BEHAVIOR\_ANALYSIS.md}
+\end{frame}
+
+\begin{frame}{Ở \veh{2}, nhánh đổi từ 0 lên 44.315.649}
+  \small Đặt \(A_{\rm cha}=T\times C\), \(A_{\rm con}=T\times T\). Hai cây còn lại cùng biểu thức
+  \[
+    \rho_\tau(\mathbf z)
+    = \bigl(A_\tau-(S+C)\bigr)
+      -\pdiv\bigl(S+(0{,}783-(T+T)),((T-W)\times C)-D\bigr).
+  \]
+  \begin{tabularx}{\linewidth}{@{}lYrr@{}}
+    \toprule \textbf{Phương án} & \textbf{Terminal ở nhánh đổi} & \(A_{\rm cha}\) & \(A_{\rm con}\)\\
+    \midrule
+    \cand{2}{3}{4} & \(T=6\,657,\ C=0\) & 0 & 44.315.649\\
+    \cand{1}{1}{2} & \(T=0,\ C=11{,}25\) & 0 & 0\\
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Điểm của \veh{1} giữ nguyên. Điểm của \veh{2} tăng mạnh và làm hai phương án đổi thứ tự.}
+  \src{T1 · AST cha 53867fdab042… · AST con 47747697604f… · \evidence}
+\end{frame}
+
+\begin{frame}{Phương án của \veh{2} rơi từ hạng 1 xuống 12}
+  \visual{T1_FOCAL_RANKING}{.52\paperheight}{
+    Trên cùng 12 phương án, hai cây đảo thứ tự 29 trong 66 cặp.
+    \cand{1}{1}{2} lên từ hạng 4 đến hạng 1 dù điểm giữ ở \(-5.076{,}989\).}
+  \src{Hình 4 · E2.5 / COMMON\_STATE\_CANDIDATE\_SCORES.csv.gz · Validation20}
+\end{frame}
+
+\begin{frame}{Hai lịch thực thi bắt đầu khác nhau ở T1}
+  \visual{T1_ROUTE_TIMELINE}{.56\paperheight}{
+    Vạch đứt đánh dấu quyết định đầu tiên khác nhau.
+    J Validation20 của cha là 225.859,54, của con là 14.190,62.
+    Hai quỹ đạo còn có nhiều quyết định sau T1.}
+  \src{Hình 10 · E2.5 / ROUTE\_BEHAVIOR\_COMPARISON.csv · Rollout V001 và V002}
+\end{frame}
+
+\begin{frame}{Thay riêng hành động T1 cũng làm J đổi}
+  \small Hai continuation xuất phát từ cùng trạng thái. Mỗi nhánh giữ cây gốc cho phần tiếp theo.
+  \medskip
+  \begin{tabularx}{\linewidth}{@{}lclYr@{}}
+    \toprule
+    \textbf{Receipt} & \textbf{Hành động ép} & \textbf{Cây dùng tiếp} & \textbf{J gốc} & \textbf{J sau can thiệp}\\
+    \midrule
+    V001 \(\to\) I001 & \cand{1}{1}{2} & Cha & 225.859,54 & 136.200,10\\
+    V002 \(\to\) I002 & \cand{2}{3}{4} & Con & 14.190,62 & 32.680,38\\
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Cả hai phép thử cùng cho thấy lợi thế của \cand{1}{1}{2} tại T1 trong các phần tiếp diễn đã đo.}
+  \src{E2.5 / COUNTERFACTUAL\_RESULTS.csv · Validation20 · V001, V002, I001, I002}
+\end{frame}
+
+\begin{frame}{Các mutation khác cho kết quả khác nhau}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lY@{}}
+    \toprule \textbf{Cha \(\to\) con} & \textbf{Điều quan sát được}\\ \midrule
+    G0/M16 \(\to\) G1/M13 & J Train55 tăng 18.238.521,54 lên 22.393.037,98.
+    Validation20 của cặp này chưa xác minh.\\
+    G3/M73 \(\to\) G4/M21 & Hash đổi. Điểm đổi ở cả 289 candidate đã kiểm,
+    vẫn giữ thứ hạng, top-1 và trace Validation20.\\
+    G5/M22 \(\to\) G6/M67 & Cùng J Train55 85.900,30, nhưng J Validation20
+    giảm từ 80.821,42 xuống 57.087,88 và có quyết định khác.\\
+    \bottomrule
+  \end{tabularx}
+  \takeaway{Để giải thích mutation cần nhìn cả cấu trúc, thứ hạng và hành vi trong rollout.}
+  \src{E2.3 / RECONSTRUCTED\_LINEAGE.csv · E2.5 / FITNESS\_TIE\_BEHAVIOR\_ANALYSIS.md}
+\end{frame}
+
+\section{7 · Mức độ lai ghép}
+\begin{frame}{Thống kê operator của bốn cấu hình}
+\begin{itemize}
+\item 36 transitions, 3.600 vị trí con, trong đó 36 elite.
+\item Crossover 2.866 lần, 2.702 đổi hash, 164 giữ hash.
+\item 3.148 lượt thử crossover, 282 lượt bị loại do depth, không fallback.
+\item Mutation 1.090 lần, 1.055 đổi hash, 35 giữ hash.
+\end{itemize}
+\src{E2.3 / OPERATOR\_CURRENT.csv · A1, A2, C1 và C2 · C2 là historical reuse.}
+\end{frame}
+
+\begin{frame}{Giới hạn cây trong phạm vi còn lại}
+\[
+n(\tau)\leq \sum_{j=0}^{d_{\max}}2^j=2^{d_{\max}+1}-1.
+\]
+\begin{itemize}
+\item A1/A2 có depth 5 và cap 63. Depth 5 đã giới hạn tối đa 63 nút.
+\item C1/C2 có depth 8 và không đặt cap nút riêng, tối đa 511 nút theo cấu trúc nhị phân.
+\item Hai nhóm thay đổi đồng thời depth và cap nút. Dữ liệu còn lại chưa cô lập ảnh hưởng riêng của từng yếu tố.
+\end{itemize}
+\src{RUN\_INVENTORY.csv · Gốc độ sâu 0}
+\end{frame}
+
+% Retired auxiliary node-cap slide removed by scope decision.
+
+
+% Retired auxiliary node-cap slide removed by scope decision.
+
+
+
+
+
+
+\section{8 · Đặc trưng bài toán}
+
+
+\begin{frame}{Giá trị terminal có thang đo rất khác nhau}
+  \visual{terminal_magnitude}{.54\paperheight}{
+    Trong 292 candidate khả thi của R001, median \(D=14{,}55\) km,
+    \(T=2\,179\) s, \(S=3\,719\) s, \(C=13\) pallet và \(W=0\).
+    Tương quan Spearman với \(W\) không xác định trên mẫu này.}
+  \src{Hình 15 · E2.5 / R001 · Validation20 cây cha · 21 nhóm hàng trong một rollout}
+\end{frame}
+
+\section{9 · Đổi đơn vị đo}
+\begin{frame}{Đổi giây sang giờ làm thay đổi các nhánh khác nhau}
+  \[
+    \mathbf z'=(D,T/3600,W/3600,S/3600,C).
+  \]
+  \begin{itemize}
+    \item \(T^2\) giảm theo \(3600^{-2}\), còn \(S\) giảm theo \(3600^{-1}\). \(D,C\) và ERC giữ nguyên.
+    \item Đổi đơn vị có thể làm mẫu số đi qua ngưỡng \(\pdiv\). Clip cũng có thể tạo hòa điểm.
+    \item Thứ hạng được giữ nếu điểm mới là biến đổi tăng nghiêm ngặt của điểm gốc trên cùng tập phương án.
+  \end{itemize}
+  \takeaway{Phép thử này chỉ đổi vector đưa vào cây. Giá trị mục tiêu vẫn tính bằng giây và km theo scorer.}
+  \src{E3.1 pilot · AST A1 G8/M5 · \evidence}
+\end{frame}
+
+\begin{frame}{Cùng A1 G8/M5, top-1 đổi từ \veh{1} sang \veh{4}}
+  \visual{t1_scale_rank}{.59\paperheight}{
+    Trong cùng 12 candidate, \cand{1}{1}{2} rơi từ hạng 1 xuống 3.
+    \cand{4}{1}{2} lên từ hạng 2 lên 1.
+    Đây là chấm lại offline trên snapshot T1.}
+  \src{Hình 16 · Giai đoạn 1 từ dữ liệu E2.5 / T1 · Giữ AST, feasibility và khóa phá hòa}
+\end{frame}
+
+\begin{frame}{Diễn biến fitness và đa dạng trong bốn run}
+\begin{columns}
+\column{.5\textwidth}\art{current_best_J}{.52\paperheight}
+\column{.5\textwidth}\art{current_unique_genotype_count}{.52\paperheight}
+\end{columns}
+\src{GENERATION\_METRICS\_CURRENT.csv · Mỗi panel một split · C2 historical reuse.}
+\end{frame}
+\begin{frame}{Kích thước cây của bốn run còn lại}
+\visual{current_mean_nodes}{.54\paperheight}{A1/C1 dùng Train55, A2/C2 dùng Train75.}
+\src{GENERATION\_METRICS\_CURRENT.csv · C2 historical reuse.}
+\end{frame}
+
+\section{10 · Kết luận và nghiên cứu tiếp}
+\begin{frame}{Năm thí nghiệm và phần bằng chứng đã có}
+  \small
+  \begin{tabularx}{\linewidth}{@{}lY>{\raggedright\arraybackslash}p{.37\linewidth}@{}}
+    \toprule \textbf{Thí nghiệm} & \textbf{Bằng chứng hiện có} & \textbf{Kết quả cần bổ sung}\\ \midrule
+    E1 · Tỷ lệ crossover & Replay ở \(p_c=0{,}8\) & So mức \(p_c\), ghép seed/G0 và budget.\\
+    E2 · Năm terminal & 292 candidate R001 & Panel nhiều state/split, có chờ dock.\\
+    E3.1 · Chấm candidate & T1 giây \(\to\) giờ & Top-1, số đảo hạng, ties và guard ở nhiều state.\\
+    E3.2 · Full rollout & Pilot hiện chỉ chấm offline & Validity, J, \(f_1,f_2\) và điểm phân kỳ.\\
+    E3.3 · Train lại & AST và Train ở đơn vị gốc & So ghép seed, G0, budget và Test độc lập.\\
+    \bottomrule
+  \end{tabularx}
+  \src{Các kết quả mới đang để mở. E1 Top-K trong lịch sử nghiên cứu chọn cây, khác câu hỏi E1 ở đây.}
+\end{frame}
+
+\begin{frame}{Một lá có thể làm đổi cả quỹ đạo}
+  \begin{itemize}
+    \item \textbf{Tại T1}, thay \(T\times C\) bằng \(T\times T\) làm đảo thứ hạng và đổi xe được giao.
+    \item \textbf{Ở cấp rollout}, hai can thiệp giữ policy của từng nhánh và xác nhận hướng ảnh hưởng cục bộ của hành động T1.
+    \item \textbf{Khi đổi đơn vị}, cùng cây và cùng state vẫn có thể chọn candidate khác. Khả năng thích nghi sau huấn luyện lại cần E3.3.
+  \end{itemize}
+  \medskip
+  \small\bfseries Nguồn mô hình và cách kiểm lại
+  \src{\htpaper, §3.4, §4, §5.2.1 · \haopaper, §2.2 · \evidence{} và \figures}
+\end{frame}
+
+
+\end{document}

@@ -1,0 +1,10 @@
+\beamer@sectionintoc {2}{1 · Lược đồ tổng quát}{3}{0}{1}
+\beamer@sectionintoc {3}{2 · Lời giải và terminal}{6}{0}{2}
+\beamer@sectionintoc {4}{3 · Routing và sequencing}{9}{0}{3}
+\beamer@sectionintoc {5}{4 · Cá thể GP}{12}{0}{4}
+\beamer@sectionintoc {6}{5 · Đánh giá lời giải}{15}{0}{5}
+\beamer@sectionintoc {7}{6 · Toán tử di chuyển và tiến hóa}{18}{0}{6}
+\beamer@sectionintoc {8}{7 · Mức độ lai ghép}{25}{0}{7}
+\beamer@sectionintoc {9}{8 · Đặc trưng bài toán}{29}{0}{8}
+\beamer@sectionintoc {10}{9 · Đổi đơn vị đo}{31}{0}{9}
+\beamer@sectionintoc {11}{10 · Kết luận và nghiên cứu tiếp}{33}{0}{10}
