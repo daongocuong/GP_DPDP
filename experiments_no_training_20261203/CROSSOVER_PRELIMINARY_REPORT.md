@@ -1,0 +1,3 @@
+# E1 sơ bộ
+
+36 generation transitions, bốn run A1/A2/C1/C2. Xem `FINAL_REPORT.md`, `OPERATOR_STATISTICS.csv`, `OPERATOR_FITNESS_COMPARISON.csv`, `POPULATION_DIVERSITY.csv`, `TREE_COMPLEXITY.csv`.

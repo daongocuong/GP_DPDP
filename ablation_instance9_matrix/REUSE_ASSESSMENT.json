@@ -1,0 +1,24 @@
+{
+  "A1": {
+    "decision": "NOT_ACCEPTED",
+    "data_G0_hyperparameters": "matched where specified",
+    "source_difference": [
+      "dpdp_feasibility.py",
+      "dpdp_gp.py",
+      "dpdp_insertion.py",
+      "dpdp_schedule.py",
+      "dpdp_v3_independent_audit.py",
+      "dpdp_v3_trace.py",
+      "gp_dpdp_100_feasibility.py",
+      "run_dpdp_insertion.py"
+    ],
+    "evolution": "OLD orchestrator hash not recovered; no full equivalence proof",
+    "selection": "historical validation policy differs; actual selected hash equals Best Train but does not prove training equivalence"
+  },
+  "C2": {
+    "decision": "CONDITIONALLY_ELIGIBLE_NOT_ACCEPTED",
+    "source_candidate": "matches NEW r05 pinned map",
+    "data_G0_hyperparameters_selection": "matches intended C2 in historical metadata",
+    "remaining": "runtime/execution policy and full evolution/resume provenance must match frozen campaign protocol; no reuse accepted before gates"
+  }
+}

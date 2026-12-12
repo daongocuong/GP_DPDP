@@ -1,0 +1,58 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "const": -0.055
+              },
+              {
+                "feature": "delta_tardiness_seconds"
+              }
+            ],
+            "op": "*"
+          },
+          {
+            "feature": "delta_distance_km"
+          }
+        ],
+        "op": "-"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "feature": "delta_tardiness_seconds"
+              },
+              {
+                "feature": "min_residual_capacity"
+              }
+            ],
+            "op": "-"
+          },
+          {
+            "args": [
+              {
+                "feature": "delta_distance_km"
+              },
+              {
+                "feature": "delta_tardiness_seconds"
+              }
+            ],
+            "op": "-"
+          }
+        ],
+        "op": "+"
+      }
+    ],
+    "op": "+"
+  },
+  "tree_hash": "7507472c969deb23d7ec78cd2e025db2771f10c8c98ecb537308d21787c81121",
+  "request": 50,
+  "origin": "shared G0",
+  "nodes": 13,
+  "depth": 3
+}

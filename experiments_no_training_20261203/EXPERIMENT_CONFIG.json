@@ -1,0 +1,35 @@
+{
+  "scope": [
+    "E2",
+    "E3.1",
+    "E3.2",
+    "E1_preliminary"
+  ],
+  "instance": 9,
+  "split": "Validation20",
+  "seed": 0,
+  "runs": [
+    "A1",
+    "A2",
+    "C1",
+    "C2"
+  ],
+  "treatments": [
+    "RAW",
+    "TIME_MIN",
+    "TIME_HOUR",
+    "DISTANCE_M",
+    "CAP_RATIO"
+  ],
+  "no_training": true,
+  "no_rollout_in_this_script": true,
+  "elapsed_s": 91.80650149995927,
+  "rollout_tree_panel": [
+    "A1_G8_M5",
+    "A1_G7_M74",
+    "A1_G0_M26"
+  ],
+  "rollout_count": 15,
+  "raw_equivalence_count": 252,
+  "independent_audits_pass": 15
+}

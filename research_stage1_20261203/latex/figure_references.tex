@@ -1,0 +1,44 @@
+% Register 36 figure IDs. Requires graphicx.
+\providecommand{\GPDPDPFigureRoot}{.}
+\newcommand{\GPDPDPFigureRegister}[3]{%
+  \expandafter\def\csname GPDPDPpath@#1\endcsname{#2}%
+  \expandafter\def\csname GPDPDPcaption@#1\endcsname{#3}}
+\newcommand{\GPDPDPfigure}[2][.72\textheight]{%
+  \includegraphics[width=\linewidth,height=#1,keepaspectratio]{\GPDPDPFigureRoot/\csname GPDPDPpath@#2\endcsname}}
+\newcommand{\GPDPDPfigurecaption}[1]{\csname GPDPDPcaption@#1\endcsname}
+\GPDPDPFigureRegister{overall}{figures/framework/overall.pdf}{Overall Framework}
+\GPDPDPFigureRegister{fitness_loop}{figures/framework/fitness_loop.pdf}{Fitness Evaluation Framework}
+\GPDPDPFigureRegister{gp_evolution}{figures/framework/gp_evolution.pdf}{GP Evolution Framework}
+\GPDPDPFigureRegister{search_spaces}{figures/framework/search_spaces.pdf}{Quan hệ GP search space và DPDP solution space}
+\GPDPDPFigureRegister{a1_g0_m26}{figures/trees/a1_g0_m26.pdf}{AST đầy đủ của A1 G0/M26}
+\GPDPDPFigureRegister{a1_g7_m74}{figures/trees/a1_g7_m74.pdf}{AST đầy đủ của A1 G7/M74}
+\GPDPDPFigureRegister{a1_g8_m5}{figures/trees/a1_g8_m5.pdf}{AST đầy đủ của A1 G8/M5}
+\GPDPDPFigureRegister{b2_g7_m75}{figures/trees/b2_g7_m75.pdf}{AST đầy đủ của B2 G7/M75}
+\GPDPDPFigureRegister{a1_mutation_compare}{figures/trees/a1_mutation_compare.pdf}{So sánh hai AST và terminal mutation}
+\GPDPDPFigureRegister{t1_before}{figures/routing/t1_before.pdf}{T1: trạng thái đội xe và tuyến tương lai}
+\GPDPDPFigureRegister{t1_candidates}{figures/routing/t1_candidates.pdf}{T1: ba phương án chèn đã kiểm hash}
+\GPDPDPFigureRegister{t1_scores}{figures/routing/t1_scores.pdf}{T1: five terminals và scores của cả hai cây}
+\GPDPDPFigureRegister{t1_pair_insertion}{figures/routing/t1_pair_insertion.pdf}{Pair Insertion trên tuyến thật trước và sau}
+\GPDPDPFigureRegister{a1_test25_routes}{figures/routing/a1_test25_routes.pdf}{Lời giải Test25 thực hiện của 5 xe}
+\GPDPDPFigureRegister{a1_test25_timeline}{figures/routing/a1_test25_timeline.pdf}{Timeline travel, chờ dock và service của A1 Test25}
+\GPDPDPFigureRegister{capacity}{figures/constraints/capacity.pdf}{Capacity theo stack từng bước}
+\GPDPDPFigureRegister{lifo}{figures/constraints/lifo.pdf}{LIFO khi nạp và dỡ}
+\GPDPDPFigureRegister{precedence}{figures/constraints/precedence.pdf}{Precedence và same-vehicle}
+\GPDPDPFigureRegister{dock}{figures/constraints/dock.pdf}{Dock contention và FCFS forecast}
+\GPDPDPFigureRegister{locked_destination}{figures/constraints/locked_destination.pdf}{V\_1 giữ destination đã công bố}
+\GPDPDPFigureRegister{crossover}{figures/operators/crossover.pdf}{Crossover thực tế A1 G1/M1}
+\GPDPDPFigureRegister{mutation}{figures/operators/mutation.pdf}{Mutation thật tại path 0.0.1}
+\GPDPDPFigureRegister{terminal_histograms}{figures/features/terminal_histograms.pdf}{Histogram năm terminal trên R001}
+\GPDPDPFigureRegister{terminal_boxplots}{figures/features/terminal_boxplots.pdf}{Boxplot năm terminal trên R001}
+\GPDPDPFigureRegister{terminal_magnitude}{figures/features/terminal_magnitude.pdf}{Độ lớn trên thang log theo số raw}
+\GPDPDPFigureRegister{terminal_correlation}{figures/features/terminal_correlation.pdf}{Heatmap Spearman của 5 terminal}
+\GPDPDPFigureRegister{t1_scale_rank}{figures/features/t1_scale_rank.pdf}{Đổi thời gian giây sang giờ tại T1}
+\GPDPDPFigureRegister{operator_calls}{figures/evolution/operator_calls.pdf}{Tỷ lệ sử dụng operator theo 5.346 slot}
+\GPDPDPFigureRegister{crossover_changed}{figures/evolution/crossover_changed.pdf}{Tỷ lệ crossover đổi genotype theo cấu hình}
+\GPDPDPFigureRegister{best_j}{figures/evolution/best_j.pdf}{Best Train J theo generation}
+\GPDPDPFigureRegister{mean_median_j}{figures/evolution/mean_median_j.pdf}{Mean và median Train J theo generation}
+\GPDPDPFigureRegister{unique}{figures/evolution/unique.pdf}{Unique genotype theo generation}
+\GPDPDPFigureRegister{depth}{figures/evolution/depth.pdf}{Mean và max depth theo generation}
+\GPDPDPFigureRegister{nodes}{figures/evolution/nodes.pdf}{Mean và max nodes theo generation}
+\GPDPDPFigureRegister{crossover_rejected}{figures/evolution/crossover_rejected.pdf}{Crossover attempts bị loại theo cấu hình}
+\GPDPDPFigureRegister{a1_lineage}{figures/evolution/a1_lineage.pdf}{DAG đầy đủ của cây tốt nhất A1}

@@ -1,0 +1,16 @@
+﻿tree_id,scaling_id,audit_status,independent_score_match,tree_hash_match,scaling_trace_match,score_calls,complete,pass_all
+A1_G8_M5,RAW,PASS,True,True,True,284,True,True
+A1_G8_M5,TIME_HOUR,PASS,True,True,True,270,True,True
+A1_G8_M5,TIME_MIN,PASS,True,True,True,288,True,True
+A1_G8_M5,DISTANCE_M,PASS,True,True,True,278,True,True
+A1_G8_M5,CAP_RATIO,PASS,True,True,True,284,True,True
+A1_G7_M74,RAW,PASS,True,True,True,292,True,True
+A1_G7_M74,TIME_HOUR,PASS,True,True,True,284,True,True
+A1_G7_M74,TIME_MIN,PASS,True,True,True,290,True,True
+A1_G7_M74,DISTANCE_M,PASS,True,True,True,278,True,True
+A1_G7_M74,CAP_RATIO,PASS,True,True,True,296,True,True
+A1_G0_M26,RAW,PASS,True,True,True,363,True,True
+A1_G0_M26,TIME_HOUR,PASS,True,True,True,293,True,True
+A1_G0_M26,TIME_MIN,PASS,True,True,True,251,True,True
+A1_G0_M26,DISTANCE_M,PASS,True,True,True,363,True,True
+A1_G0_M26,CAP_RATIO,PASS,True,True,True,341,True,True

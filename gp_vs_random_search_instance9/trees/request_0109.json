@@ -1,0 +1,13 @@
+{
+  "tree": {
+    "const": -0.295
+  },
+  "tree_hash": "f2f00c15ac5cfa85d5b6b8221e4f5bf99d1de00372f831ffedc3a9955f150ac2",
+  "request": 109,
+  "origin": "independent RS",
+  "target_depth": 0,
+  "method": "Grow",
+  "nodes": 1,
+  "depth": 0,
+  "seed": 42
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "synthetic orchestration plus real spawn/import only; zero simulation rollouts",
+  "tests_run": 17,
+  "failures": [],
+  "errors": [],
+  "status": "PASS",
+  "real_parallel_rollout": "NOT_RUN",
+  "real_crash_recovery": "NOT_RUN",
+  "tests": [
+    "test_counts_and_namespace",
+    "test_all_configurations_g0_and_breed",
+    "test_duplicate_cache_and_request_bound",
+    "test_out_of_order_completion_and_ordered_collect",
+    "test_timeout_and_worker_crash_propagate",
+    "test_cached_collect_does_not_evaluate",
+    "test_pool_shutdown_and_exception_termination",
+    "test_windows_replace_transient_and_fatal",
+    "test_live_stale_and_malformed_lock",
+    "test_initialization_failure_blocks_commit",
+    "test_real_spawn_import_only",
+    "test_monitoring_gap_retry_ownership",
+    "test_retry_exhaustion_preserves_uncommitted_evidence",
+    "test_wrong_inflight_owner_and_invalid_receipt",
+    "test_partial_generation_resume_actual_coordinator_synthetic_fitness",
+    "test_source_configuration_dataset_cache_drift",
+    "test_paired_coordinator_reverse_completion_resume"
+  ],
+  "offline_namespace_checks": 10,
+  "simulation_rollouts": 0,
+  "full_training_ready": false,
+  "remaining_gates": [
+    "real paired rollout/scorer equality",
+    "second-process real parallel resume",
+    "real in-flight crash/orphan recovery",
+    "resource benchmark and worker sizing"
+  ]
+}

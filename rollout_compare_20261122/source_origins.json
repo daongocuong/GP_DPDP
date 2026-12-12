@@ -1,0 +1,22 @@
+{
+  "build_vnsme.py": "029ea03",
+  "dpdp_contract.py": "029ea03",
+  "dpdp_dataset.py": "029ea03",
+  "dpdp_feasibility.py": "029ea03",
+  "dpdp_gp.py": "029ea03",
+  "dpdp_insertion.py": "029ea03",
+  "dpdp_schedule.py": "029ea03",
+  "dpdp_v3_independent_audit.py": "029ea03",
+  "dpdp_v3_supervisor.py": "029ea03",
+  "dpdp_v3_trace.py": "029ea03",
+  "examples/case_studies/dpdp/dpdp_main.py": "workspace",
+  "examples/case_studies/dpdp/dpdp_problemdata.py": "workspace",
+  "examples/case_studies/dpdp/dpdp_routing.py": "workspace",
+  "gp_dpdp_100_feasibility.py": "029ea03",
+  "protocols/dpdp_execution_commitment_v3.json": "029ea03",
+  "run_dpdp_insertion.py": "029ea03",
+  "src/baselines/vnsme.py": "029ea03",
+  "third_party/vnsme/build_manifest.json": "workspace",
+  "third_party/vnsme/original/main_algorithm.java": "workspace",
+  "verify_dpdp_score.py": "029ea03"
+}

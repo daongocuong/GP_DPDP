@@ -1,0 +1,106 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ],
+                "op": "*"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "feature": "delta_waiting_seconds"
+                  }
+                ],
+                "op": "+"
+              }
+            ],
+            "op": "-"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "feature": "min_residual_capacity"
+                  }
+                ],
+                "op": "*"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "const": -0.972
+                  }
+                ],
+                "op": "*"
+              }
+            ],
+            "op": "+"
+          }
+        ],
+        "op": "*"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "const": -0.127
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ],
+                "op": "*"
+              },
+              {
+                "args": [
+                  {
+                    "const": 1.218
+                  },
+                  {
+                    "feature": "new_order_slack_seconds"
+                  }
+                ],
+                "op": "/"
+              }
+            ],
+            "op": "*"
+          },
+          {
+            "feature": "new_order_slack_seconds"
+          }
+        ],
+        "op": "/"
+      }
+    ],
+    "op": "/"
+  },
+  "tree_hash": "234ee83c75b95ca98e1ba87b25a7d118c1524787ed88b33399e3457b7db04c9b",
+  "request": 36,
+  "origin": "shared G0",
+  "nodes": 25,
+  "depth": 4
+}

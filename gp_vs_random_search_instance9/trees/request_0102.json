@@ -1,0 +1,13 @@
+{
+  "tree": {
+    "feature": "delta_tardiness_seconds"
+  },
+  "tree_hash": "c29a01cfca5d5c3e1855783c82dc84175ec186ff5c3720b07edff1a65b39e519",
+  "request": 102,
+  "origin": "independent RS",
+  "target_depth": 1,
+  "method": "Grow",
+  "nodes": 1,
+  "depth": 0,
+  "seed": 42
+}

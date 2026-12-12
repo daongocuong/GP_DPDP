@@ -1,0 +1,21 @@
+{
+  "tree": {
+    "op": "*",
+    "args": [
+      {
+        "feature": "delta_tardiness_seconds"
+      },
+      {
+        "feature": "min_residual_capacity"
+      }
+    ]
+  },
+  "tree_hash": "9b95061db3770160521eb6aae34a4a795c543f52b469c4067c48fca49c72b497",
+  "request": 101,
+  "origin": "independent RS",
+  "target_depth": 1,
+  "method": "Full",
+  "nodes": 3,
+  "depth": 1,
+  "seed": 42
+}

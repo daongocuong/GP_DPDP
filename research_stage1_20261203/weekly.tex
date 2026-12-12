@@ -1,0 +1,27 @@
+\documentclass[aspectratio=169]{beamer}
+
+\usepackage{fontspec,amsmath,amssymb,graphicx,algpseudocode}
+\setsansfont{DejaVu Sans}[
+  ItalicFont={DejaVu Sans},
+  ItalicFeatures={FakeSlant=0.2}
+]
+\algrenewcommand\textproc{\textsf}
+
+\input{latex/notation.tex}
+\input{latex/methodology.tex}
+\input{latex/algorithms.tex}
+\input{latex/examples.tex}
+\input{latex/figure_references.tex}
+
+\begin{document}
+
+\begin{frame}{Khung phương pháp GP–DPDP}
+  \GPDPDPFramework
+\end{frame}
+
+\begin{frame}{Pair Insertion tại T1}
+  \centering
+  \GPDPDPfigure{t1_pair_insertion}
+\end{frame}
+
+\end{document}

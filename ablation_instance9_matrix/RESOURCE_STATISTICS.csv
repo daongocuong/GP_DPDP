@@ -1,0 +1,6 @@
+﻿run,scope,sampled_at,cpu_load_percent,ram_total_KiB,ram_free_KiB,D_total_bytes,D_free_bytes,peak_ram_bytes,runtime_seconds,rollout_wall_seconds,cache_hits,status
+ALL,environment_snapshot,2026-11-30T10:07:05.8381000+07:00,23,16388972,2213252,270164553728,87119568896,,,,,TRAINING_STATE_UNVERIFIED
+A1,ablation,,,,,,,,,,,NOT_RUN
+A2,ablation,,,,,,,,,,,NOT_RUN
+C1,ablation,,,,,,,,,,,NOT_RUN
+C2,ablation,,,,,,,,,,,NOT_RUN

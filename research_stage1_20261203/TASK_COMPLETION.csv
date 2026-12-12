@@ -1,0 +1,9 @@
+﻿task,description,status,evidence,scope
+1,Lược đồ tổng quát,COMPLETED,Bốn framework có source và SVG/PDF/PNG,Campaign NEW của Instance 9.
+2,Biểu diễn cá thể GP,COMPLETED,"Bốn AST, hash, biểu thức, count, J theo receipt và hình mutation",Không điền điểm thiếu receipt phù hợp.
+3,Biểu diễn lời giải DPDP,COMPLETED,"Trace T1, 12 ranking, 5 tuyến và timeline Test25",T1 chỉ có tổng 13 rejected. Test25 ghi nhận chờ dock 0 s.
+4,Routing và sequencing,COMPLETED,"Mô hình trạng thái/candidate/tie, pseudocode và hình vị trí chèn",EDD và thứ tự visit cũ được giữ.
+5,Đánh giá một lời giải,COMPLETED,"Công thức J, tính lại Test25, mô hình constraints và 5 hình riêng",Earliest-start tổng quát ngoài scope builder DPDP.
+6,Toán tử di chuyển,COMPLETED,"Pair insertion thật, crossover/mutation có AST và lineage đã đối chiếu",Toán tử thuộc lĩnh vực tương ứng.
+7,Function/Terminal Set,COMPLETED,"Ngữ nghĩa, 292 vector, histogram/boxplot/log/heatmap và đổi đơn vị",W hằng trên R001; không có feature rejected.
+8,Mức độ lai ghép,COMPLETED,"9 hình evolution, 60 generation rows và 54 replay transitions",Một seed và một mức xác suất crossover.

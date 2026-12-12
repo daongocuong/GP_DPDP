@@ -1,0 +1,81 @@
+﻿{
+  "config_sha256": "e82463b60f8dcb2ea4f314f8a0a19f56ee1354cae6b1ef9d2864a4f75422f98d",
+  "driver_identity": {
+    "driver_sha256": "f23da2c9368d30793af6550948d7279e14ebc1d0cec48031f4c17883dd446d33",
+    "executable": "D:\\LA\\ablation_instance9_e1\\e0_isolated\\NEW\\.venv\\Scripts\\python.exe",
+    "executable_sha256": "4b8c3912806b3c1591ba3cb403bff77ad309c3fe5756f87c20b7a6f8f0174262",
+    "helper_sha256": "c64e721a90262f71bca9c61646eefedf180d557f8d1b3f5f944a415522943958",
+    "orchestration_sha256": "1be1854e4680e48c66238fd59181f2288a6ebcee65e4f2a33b51f38ca6ad3619",
+    "packages": {
+      "dvrpsim": "0.0.1",
+      "simpy": "4.1.2"
+    },
+    "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+    "runtime_manifest_sha256": "9b9a2d0faa0de06f88b7ea44eb3f3511f6afa09e03ad01f9adf29d77352ff5f8",
+    "source_sha256": {
+      "build_vnsme.py": "6dcda62fcb55fbcdf7ab2536ca9d4de9fdcdf10097bc2fa97e6b3bbe254b7a9c",
+      "dpdp_contract.py": "ae8981bb0d09dcaf5428927744107d4dda1bebe9ffbdbed8f30ceea5aba79d8e",
+      "dpdp_dataset.py": "9abe18878db9aae7180793bb521f7947984b5fd77887b40278bba9a7fb11f6ea",
+      "dpdp_feasibility.py": "8b7b2214daf66abff226b4e2f5fa86df4579bbb4c17bf4f2250c3b83c04786c0",
+      "dpdp_gp.py": "44dc031eb6cbff01b5688dcc0c6d6b14bb7eb2486e8bc1e3c13b2f6b6d3a7384",
+      "dpdp_insertion.py": "17009553b9e49c50e7b95f46f6bee118a8c7a3b18615003ec6fda30d0ef4f259",
+      "dpdp_rollout_manifest.py": "4d1944e2dd7662d938b1416c0b2fb65bf22be214d54ecec87be81aaf54a33dd1",
+      "dpdp_schedule.py": "42e9ded04c694861512935cc3f57edc2f1035ad6d7c4d0d096ff7026976bdfca",
+      "dpdp_v3_independent_audit.py": "e1ce9d9a56cd7bf8a53eecc58357ffaf8e5ee7ccc233e919dc910b4149d5ff28",
+      "dpdp_v3_supervisor.py": "641c341783f124a6fb5d740045e096e14fa287b126b65c93bf1866bf92ca2832",
+      "dpdp_v3_trace.py": "b861787dd48e7792a5dfb167071fd295d44e4e028834a79fc054d5cbd9acace5",
+      "examples/case_studies/dpdp/dpdp_main.py": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+      "examples/case_studies/dpdp/dpdp_problemdata.py": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+      "examples/case_studies/dpdp/dpdp_routing.py": "b123daaac095499451ed82acf3c7ed1818f9af08304ba593f7a3cbeefb26690d",
+      "gp_dpdp_100_feasibility.py": "dde11d8478760d9b8a8f6f08151b92ae445b7bb9b628689cc2fada185dd30656",
+      "protocols/dpdp_execution_commitment_v3.json": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed",
+      "run_dpdp_insertion.py": "cadcf464d589f285b8072b675ff854d9ef1f2ced50dcb2c6eaeb4f302d54d41b",
+      "src/baselines/vnsme.py": "c425733757257c2b8b8a5fe6059938156b8e6cc4e402d98a40314d699e2164de",
+      "third_party/vnsme/build_manifest.json": "ea3d63a351b80d97674f0dc5d246eeab93d1daedc9f271c69350e1c2eb638237",
+      "third_party/vnsme/original/main_algorithm.java": "dd0703f4cb384dbd5e06b2228b3f2dbba49ca3b525d5e6c072ef2b67bfc241d5",
+      "verify_dpdp_score.py": "a62f0f07e63726aab0b2fcf4ae3ee97b8f232f0b95d2e1ec72cceae3df1e8e2a"
+    },
+    "transitive_import_sha256": "d5d95fab779a7bb8e7554fc0775b7eac5ed75d14ace1542ff6f1d904dd1de9d7"
+  },
+  "evaluation_fingerprints": {
+    "gp:test": "01403d50453b7c408c9154bedeef940cf54b9ff65af52f73099fbb07f197c488",
+    "gp:train": "b421cdb83a94a5d9c8c8984aed1dbc55259354f1d53f48ff8c4da397c9a2cd94",
+    "vnsme:test": "f49ae03a53e43f697cbd3300186fd7320b1f6a1ce6bc228d570b95bdc34215d2"
+  },
+  "evolution_fingerprint": "7b83c177ebd038b7fd5cfc0c2a188f91e90595975044817edafd0cf945da97ba",
+  "execution": {
+    "cache": "run-local",
+    "retention": "full; no compaction or gzip",
+    "retry": "no parallel monitoring-gap retry",
+    "workers": 1
+  },
+  "g0_population_manifest_sha256": "cd525d683963910a450f86258dfbf1cd2efe3fa1c7c8512fe3fd11accb58a3c9",
+  "orchestration_source_sha256": "1be1854e4680e48c66238fd59181f2288a6ebcee65e4f2a33b51f38ca6ad3619",
+  "protocol_sha256": "b3fece879fd79388875084330219584fd31f6c845e474a369db87b86f6752336",
+  "schema": "instance9-matrix-executable-v1",
+  "source_sha256": {
+    "build_vnsme.py": "6dcda62fcb55fbcdf7ab2536ca9d4de9fdcdf10097bc2fa97e6b3bbe254b7a9c",
+    "dpdp_contract.py": "ae8981bb0d09dcaf5428927744107d4dda1bebe9ffbdbed8f30ceea5aba79d8e",
+    "dpdp_dataset.py": "9abe18878db9aae7180793bb521f7947984b5fd77887b40278bba9a7fb11f6ea",
+    "dpdp_feasibility.py": "8b7b2214daf66abff226b4e2f5fa86df4579bbb4c17bf4f2250c3b83c04786c0",
+    "dpdp_gp.py": "44dc031eb6cbff01b5688dcc0c6d6b14bb7eb2486e8bc1e3c13b2f6b6d3a7384",
+    "dpdp_insertion.py": "17009553b9e49c50e7b95f46f6bee118a8c7a3b18615003ec6fda30d0ef4f259",
+    "dpdp_rollout_manifest.py": "4d1944e2dd7662d938b1416c0b2fb65bf22be214d54ecec87be81aaf54a33dd1",
+    "dpdp_schedule.py": "42e9ded04c694861512935cc3f57edc2f1035ad6d7c4d0d096ff7026976bdfca",
+    "dpdp_v3_independent_audit.py": "e1ce9d9a56cd7bf8a53eecc58357ffaf8e5ee7ccc233e919dc910b4149d5ff28",
+    "dpdp_v3_supervisor.py": "641c341783f124a6fb5d740045e096e14fa287b126b65c93bf1866bf92ca2832",
+    "dpdp_v3_trace.py": "b861787dd48e7792a5dfb167071fd295d44e4e028834a79fc054d5cbd9acace5",
+    "examples/case_studies/dpdp/dpdp_main.py": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+    "examples/case_studies/dpdp/dpdp_problemdata.py": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+    "examples/case_studies/dpdp/dpdp_routing.py": "b123daaac095499451ed82acf3c7ed1818f9af08304ba593f7a3cbeefb26690d",
+    "gp_dpdp_100_feasibility.py": "dde11d8478760d9b8a8f6f08151b92ae445b7bb9b628689cc2fada185dd30656",
+    "protocols/dpdp_execution_commitment_v3.json": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed",
+    "run_dpdp_insertion.py": "cadcf464d589f285b8072b675ff854d9ef1f2ced50dcb2c6eaeb4f302d54d41b",
+    "src/baselines/vnsme.py": "c425733757257c2b8b8a5fe6059938156b8e6cc4e402d98a40314d699e2164de",
+    "third_party/vnsme/build_manifest.json": "ea3d63a351b80d97674f0dc5d246eeab93d1daedc9f271c69350e1c2eb638237",
+    "third_party/vnsme/original/main_algorithm.java": "dd0703f4cb384dbd5e06b2228b3f2dbba49ca3b525d5e6c072ef2b67bfc241d5",
+    "verify_dpdp_score.py": "a62f0f07e63726aab0b2fcf4ae3ee97b8f232f0b95d2e1ec72cceae3df1e8e2a"
+  },
+  "spec_sha256": "f3812bf02be5ef5342d5d7f6e9bb2a19c45b6464677011f76819542f8185043a",
+  "temporal_split_manifest_sha256": "e43e5cc883700db117e045f9d1e44b76a4829eda3ac0fa389fd6082d50a3c6ed"
+}

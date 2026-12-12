@@ -1,0 +1,83 @@
+[
+  {
+    "allowed": false,
+    "checked_at": 1796023453.5360663,
+    "free_disk_bytes": 84888502272,
+    "free_ram_bytes": 3566718976,
+    "memory_forecast_factor": 1.25,
+    "other_python": [
+      {
+        "CommandLine": "\"D:\\LA\\ablation_instance9_e1\\e0_isolated\\NEW\\.venv\\Scripts\\python.exe\" -B D:\\LA\\ablation_instance9_matrix_parallel\\benchmark_resource_gate.py --workers 2",
+        "ParentProcessId": 25468,
+        "ProcessId": 19092
+      }
+    ],
+    "pilot_peak_bytes": 204546048.0,
+    "reason": "other Python process requires investigation",
+    "remaining_attempt_budget": 64,
+    "required_disk_bytes": 4299852233,
+    "required_ram_bytes": 1585106944,
+    "workers": 2,
+    "wsl": "There are no running distributions."
+  },
+  {
+    "allowed": true,
+    "checked_at": 1796023466.6603,
+    "free_disk_bytes": 84888498176,
+    "free_ram_bytes": 3213541376,
+    "memory_forecast_factor": 1.25,
+    "other_python": [],
+    "pilot_peak_bytes": 204546048.0,
+    "reason": "",
+    "remaining_attempt_budget": 64,
+    "required_disk_bytes": 4299852233,
+    "required_ram_bytes": 1585106944,
+    "workers": 2,
+    "wsl": "There are no running distributions."
+  },
+  {
+    "allowed": true,
+    "checked_at": 1796023610.7422585,
+    "free_disk_bytes": 107991494656,
+    "free_ram_bytes": 2801549312,
+    "memory_forecast_factor": 1.25,
+    "other_python": [],
+    "pilot_peak_bytes": 204546048.0,
+    "reason": "",
+    "remaining_attempt_budget": 48,
+    "required_disk_bytes": 4299852233,
+    "required_ram_bytes": 2096472064,
+    "workers": 4,
+    "wsl": "There are no running distributions."
+  },
+  {
+    "allowed": false,
+    "checked_at": 1796023678.790751,
+    "free_disk_bytes": 107559698432,
+    "free_ram_bytes": 2873688064,
+    "memory_forecast_factor": 1.25,
+    "other_python": [],
+    "pilot_peak_bytes": 204546048.0,
+    "reason": "RAM below locked conservative forecast: 1GiB reserve + workers * pilot peak * 1.25",
+    "remaining_attempt_budget": 32,
+    "required_disk_bytes": 4299852233,
+    "required_ram_bytes": 3119202304,
+    "workers": 8,
+    "wsl": "There are no running distributions."
+  },
+  {
+    "allowed": false,
+    "checked_at": 1796023713.8234992,
+    "free_disk_bytes": 107559698432,
+    "free_ram_bytes": 3042619392,
+    "memory_forecast_factor": 1.25,
+    "other_python": [],
+    "pilot_peak_bytes": 204546048.0,
+    "reason": "RAM below locked conservative forecast: 1GiB reserve + workers * pilot peak * 1.25",
+    "remaining_attempt_budget": 32,
+    "required_disk_bytes": 4299852233,
+    "required_ram_bytes": 5164662784,
+    "workers": 16,
+    "wsl": "There are no running distributions."
+  }
+]

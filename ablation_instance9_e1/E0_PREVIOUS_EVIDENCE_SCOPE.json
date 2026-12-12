@@ -1,0 +1,54 @@
+[
+  {
+    "version": "old",
+    "differ_from_run_source_map": []
+  },
+  {
+    "version": "new",
+    "differ_from_run_source_map": [
+      "dpdp_feasibility.py",
+      "dpdp_gp.py",
+      "dpdp_insertion.py",
+      "dpdp_v3_independent_audit.py",
+      "dpdp_v3_trace.py",
+      "gp_dpdp_100_feasibility.py",
+      "run_dpdp_insertion.py"
+    ]
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\slow_r1_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 549,
+    "J": "28392962.24888888888888888889"
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\slow_r2_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 549,
+    "J": "28392962.24888888888888888889"
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\slow_r3_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 549,
+    "J": "28392962.24888888888888888889"
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\median_r1_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 129,
+    "J": "167255.74"
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\median_r2_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 129,
+    "J": "167255.74"
+  },
+  {
+    "path": "D:\\LA\\rollout_compare_20261122\\measurements\\median_r3_equivalence.json",
+    "status": "PASS",
+    "paired_decisions": 129,
+    "J": "167255.74"
+  }
+]

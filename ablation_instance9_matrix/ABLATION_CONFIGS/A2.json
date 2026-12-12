@@ -1,0 +1,243 @@
+{
+  "schema": "instance9-ablation-adapter-v1",
+  "run": "A2",
+  "status": "PREPARE_SUPPORTED_EXECUTION_GATES_PENDING",
+  "ready_to_execute": false,
+  "driver": "D:\\LA\\ablation_instance9_matrix\\ablation_driver.py",
+  "train_orders": 75,
+  "dataset": {
+    "orders.csv": {
+      "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05\\data\\train\\orders.csv",
+      "sha256": "193c5cd8a4cd42ef062b10966b803161f123709a9f3aba11af78250207d1901d"
+    },
+    "vehicle_info_5.csv": {
+      "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05\\data\\train\\vehicle_info_5.csv",
+      "sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430"
+    },
+    "orders": 75
+  },
+  "test": {
+    "orders.csv": {
+      "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\data\\test\\orders.csv",
+      "sha256": "4beee3bf6b097c433d791feb9cb13cedb842c0b5051a3f18c9bdcac49bc3f4eb"
+    },
+    "vehicle_info_5.csv": {
+      "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\data\\test\\vehicle_info_5.csv",
+      "sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430"
+    },
+    "orders": 25
+  },
+  "common": {
+    "factory_info.csv": {
+      "path": "D:\\LA\\dvrpsim\\third_party\\huawei-xingtian\\simulator\\dpdp_competition\\benchmark\\factory_info.csv",
+      "sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4"
+    },
+    "route_info.csv": {
+      "path": "D:\\LA\\dvrpsim\\third_party\\huawei-xingtian\\simulator\\dpdp_competition\\benchmark\\route_info.csv",
+      "sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550"
+    }
+  },
+  "gp": {
+    "breeding_transitions": 9,
+    "crossover_probability": 0.8,
+    "elitism": 1,
+    "evaluated_generations": 10,
+    "features": [
+      "delta_distance_km",
+      "delta_tardiness_seconds",
+      "delta_waiting_seconds",
+      "new_order_slack_seconds",
+      "min_residual_capacity"
+    ],
+    "fitness": "raw independently verified Train total_score J; minimize",
+    "generation_labels": [
+      "G0",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G5",
+      "G6",
+      "G7",
+      "G8",
+      "G9"
+    ],
+    "initial_depths": [
+      2,
+      3,
+      4
+    ],
+    "initialization": "ramped half-and-half; 50 Full and 50 Grow; fixed historical G0",
+    "invalid_timeout_policy": "J=null; exclude from parent and candidate pools; no retry by tree hash",
+    "maximum_depth": 5,
+    "mutation_probability": 0.3,
+    "population_size": 100,
+    "primitives": [
+      "+",
+      "-",
+      "*",
+      "/"
+    ],
+    "seed": 42,
+    "selection": "Best Train across valid unique G0-G9; Decimal J, nodes, canonical AST",
+    "tournament_size": 3,
+    "maximum_nodes": 63
+  },
+  "g0_reference": {
+    "path": "D:\\LA\\ablation_instance9_matrix\\G0_REFERENCE.json",
+    "sha256": "941c0bdbf24229d8f24a724c74579f844fc79350c0607afc2a41baecfa6f41f8"
+  },
+  "simulator_seed": 0,
+  "time_slot_seconds": 600,
+  "objective": "total distance km/5 + total tardiness seconds*10000/3600",
+  "selection": "Best Train only; Test after final selection",
+  "validation_enabled": false,
+  "evaluator_candidate": "NEW exact r05 source map adopted by user; E0 scoped PASS",
+  "source_files": [
+    {
+      "file": "build_vnsme.py",
+      "sha256": "6dcda62fcb55fbcdf7ab2536ca9d4de9fdcdf10097bc2fa97e6b3bbe254b7a9c",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\build_vnsme.py"
+    },
+    {
+      "file": "dpdp_contract.py",
+      "sha256": "ae8981bb0d09dcaf5428927744107d4dda1bebe9ffbdbed8f30ceea5aba79d8e",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_contract.py"
+    },
+    {
+      "file": "dpdp_dataset.py",
+      "sha256": "9abe18878db9aae7180793bb521f7947984b5fd77887b40278bba9a7fb11f6ea",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_dataset.py"
+    },
+    {
+      "file": "dpdp_feasibility.py",
+      "sha256": "8b7b2214daf66abff226b4e2f5fa86df4579bbb4c17bf4f2250c3b83c04786c0",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_feasibility.py"
+    },
+    {
+      "file": "dpdp_gp.py",
+      "sha256": "44dc031eb6cbff01b5688dcc0c6d6b14bb7eb2486e8bc1e3c13b2f6b6d3a7384",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_gp.py"
+    },
+    {
+      "file": "dpdp_insertion.py",
+      "sha256": "17009553b9e49c50e7b95f46f6bee118a8c7a3b18615003ec6fda30d0ef4f259",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_insertion.py"
+    },
+    {
+      "file": "dpdp_rollout_manifest.py",
+      "sha256": "4d1944e2dd7662d938b1416c0b2fb65bf22be214d54ecec87be81aaf54a33dd1",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_rollout_manifest.py"
+    },
+    {
+      "file": "dpdp_schedule.py",
+      "sha256": "42e9ded04c694861512935cc3f57edc2f1035ad6d7c4d0d096ff7026976bdfca",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_schedule.py"
+    },
+    {
+      "file": "dpdp_v3_independent_audit.py",
+      "sha256": "e1ce9d9a56cd7bf8a53eecc58357ffaf8e5ee7ccc233e919dc910b4149d5ff28",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_v3_independent_audit.py"
+    },
+    {
+      "file": "dpdp_v3_supervisor.py",
+      "sha256": "641c341783f124a6fb5d740045e096e14fa287b126b65c93bf1866bf92ca2832",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_v3_supervisor.py"
+    },
+    {
+      "file": "dpdp_v3_trace.py",
+      "sha256": "b861787dd48e7792a5dfb167071fd295d44e4e028834a79fc054d5cbd9acace5",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\dpdp_v3_trace.py"
+    },
+    {
+      "file": "examples/case_studies/dpdp/dpdp_main.py",
+      "sha256": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\examples\\case_studies\\dpdp\\dpdp_main.py"
+    },
+    {
+      "file": "examples/case_studies/dpdp/dpdp_problemdata.py",
+      "sha256": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\examples\\case_studies\\dpdp\\dpdp_problemdata.py"
+    },
+    {
+      "file": "examples/case_studies/dpdp/dpdp_routing.py",
+      "sha256": "b123daaac095499451ed82acf3c7ed1818f9af08304ba593f7a3cbeefb26690d",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\examples\\case_studies\\dpdp\\dpdp_routing.py"
+    },
+    {
+      "file": "gp_dpdp_100_feasibility.py",
+      "sha256": "dde11d8478760d9b8a8f6f08151b92ae445b7bb9b628689cc2fada185dd30656",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\gp_dpdp_100_feasibility.py"
+    },
+    {
+      "file": "protocols/dpdp_execution_commitment_v3.json",
+      "sha256": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\protocols\\dpdp_execution_commitment_v3.json"
+    },
+    {
+      "file": "run_dpdp_insertion.py",
+      "sha256": "cadcf464d589f285b8072b675ff854d9ef1f2ced50dcb2c6eaeb4f302d54d41b",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\run_dpdp_insertion.py"
+    },
+    {
+      "file": "src/baselines/vnsme.py",
+      "sha256": "c425733757257c2b8b8a5fe6059938156b8e6cc4e402d98a40314d699e2164de",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\src\\baselines\\vnsme.py"
+    },
+    {
+      "file": "third_party/vnsme/build_manifest.json",
+      "sha256": "ea3d63a351b80d97674f0dc5d246eeab93d1daedc9f271c69350e1c2eb638237",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\third_party\\vnsme\\build_manifest.json"
+    },
+    {
+      "file": "third_party/vnsme/original/main_algorithm.java",
+      "sha256": "dd0703f4cb384dbd5e06b2228b3f2dbba49ca3b525d5e6c072ef2b67bfc241d5",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\third_party\\vnsme\\original\\main_algorithm.java"
+    },
+    {
+      "file": "verify_dpdp_score.py",
+      "sha256": "a62f0f07e63726aab0b2fcf4ae3ee97b8f232f0b95d2e1ec72cceae3df1e8e2a",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\verify_dpdp_score.py"
+    },
+    {
+      "file": "gp_dpdp_100_pop100_fast_runner.py",
+      "sha256": "21594b6c8236042c527a445b68ff8d7301d84f04de37673676404405cfffe194",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\gp_dpdp_100_pop100_fast_runner.py"
+    },
+    {
+      "file": "gp_dpdp_100_pop100_runner.py",
+      "sha256": "c64e721a90262f71bca9c61646eefedf180d557f8d1b3f5f944a415522943958",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\gp_dpdp_100_pop100_runner.py"
+    },
+    {
+      "file": "gp_dpdp_100_pop100_windows.py",
+      "sha256": "46a581165285f20e5ef5ac38e6b728ffaec6656eefbb046a0a05177d4d29767c",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\gp_dpdp_100_pop100_windows.py"
+    },
+    {
+      "file": "gp_dpdp_100_pop100_train75_runner.py",
+      "sha256": "1be1854e4680e48c66238fd59181f2288a6ebcee65e4f2a33b51f38ca6ad3619",
+      "path": "D:\\LA\\ablation_instance9_e1\\source_versions\\NEW\\gp_dpdp_100_pop100_train75_runner.py"
+    }
+  ],
+  "evaluation_timeouts": {
+    "decision_timeout_seconds": 600,
+    "rollout_timeout_seconds": 3600,
+    "runner_wall_guard_seconds": 3660,
+    "simulation_horizon_seconds": 604800
+  },
+  "execution_order": [
+    "A1",
+    "A2",
+    "C1",
+    "C2",
+    "B1",
+    "B2"
+  ],
+  "pilot_workers_proposed": 1,
+  "workers_locked": 1,
+  "cache_policy": "run-local; exact full fingerprint and tree hash only; no cross-version/limit reuse without evidence",
+  "checkpoint_policy": "pending driver validation: atomic coordinator writes, full RNG and member cursor, protocol/data/source/G0 hashes, cache and in-flight ownership, exclusive lock",
+  "retention_policy": "full evidence; no compression or compaction",
+  "output_directory": "D:\\LA\\ablation_instance9_matrix\\runs\\A2"
+}

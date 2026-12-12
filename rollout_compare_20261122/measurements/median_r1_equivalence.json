@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "decisions": 129,
+  "candidates": 3027,
+  "distance": "778.7",
+  "tardiness": "60156.0",
+  "J": "167255.74",
+  "decision_trace_sha256": "9ef8075c7ff5ea0edd022eb80264c840d1f917139de3efebe049cfb0362be3a8",
+  "stage_trace_sha256": "e9efc19fe73d24064f9790f090727a318fbda84f934b97d7923ab665a83ccd1b"
+}

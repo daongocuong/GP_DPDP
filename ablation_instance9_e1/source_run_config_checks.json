@@ -1,0 +1,52 @@
+[
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\train\\47747697604f5e583cdb8455bd46f83d98f581f31761b7b1cb8abe1220980aef\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\test\\47747697604f5e583cdb8455bd46f83d98f581f31761b7b1cb8abe1220980aef\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\validation\\47747697604f5e583cdb8455bd46f83d98f581f31761b7b1cb8abe1220980aef\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\validation\\5344a6512207de6252efa8e62ecea42775983f1d1d073da492fcf03c3effeba5\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\validation\\7c186b264fed5d76814d3a49e713ffd340db8365e3a3d0982eb08efb4b28531b\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\validation\\8502fb8a385d7abca18a98a48807a3166994b0bd553e8cf5c737d683b004a6df\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "OLD",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_g10_seed42_r06\\rollouts\\validation\\ea934038faaeb8432905060c86dc62e3a88ea1ecbe9bf2deed4c90b9595443fc\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "NEW",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05\\rollouts\\train\\9cc61c31f89b7b777ad4c19d2953599c8d07d5973f4ef3f7446e82d76ad89795\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "NEW",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05\\rollouts\\train\\0e70bd75e9d508bbeae3d9cfa464f2b5ab284ab3542511cde89480fd1935903e\\run_config.json",
+    "mismatches": {}
+  },
+  {
+    "side": "NEW",
+    "path": "D:\\LA\\dvrpsim\\gp_runs\\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05\\rollouts\\test\\0e70bd75e9d508bbeae3d9cfa464f2b5ab284ab3542511cde89480fd1935903e\\run_config.json",
+    "mismatches": {}
+  }
+]

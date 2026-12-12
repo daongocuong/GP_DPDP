@@ -1,0 +1,419 @@
+﻿scope,generation,metric,value,unit,source,certainty,notes
+TRAIN,G0,population_size,100,individuals,official_training/g0.json,measured/recorded,
+TRAIN,G0,valid_count,100,individuals,official_training/g0.json,measured/recorded,
+TRAIN,G0,invalid_count,0,individuals,official_training/g0.json,measured/recorded,
+TRAIN,G0,timeout_count,0,individuals,official_training/g0.json,measured/recorded,
+TRAIN,G0,distinct_genotype_count,100,trees,official_training/g0.json,measured/recorded,
+TRAIN,G0,duplicate_tree_count,0,trees,official_training/g0.json,measured/recorded,
+TRAIN,G0,cache_hit_count,50,requests,official_training/g0.json,measured/recorded,
+TRAIN,G0,cache_miss_count,50,requests,official_training/g0.json,measured/recorded,
+TRAIN,G0,cross_run_cache_hits,50,requests,official_training/g0.json,measured/recorded,
+TRAIN,G0,within_run_cache_hits,0,requests,official_training/g0.json,measured/recorded,
+TRAIN,G0,new_rollout_count,50,rollouts,official_training/g0.json,measured/recorded,
+TRAIN,G0,best_J,80939.26222222222222222222222,raw J,official_training/g0.json,measured/recorded,
+TRAIN,G0,mean_J,15589381.44875555555555555554,raw J,official_training/g0.json,measured/recorded,
+TRAIN,G0,median_J,18826776.57333333333333333334,raw J,official_training/g0.json,measured/recorded,
+TRAIN,G0,worst_J,29580229.67555555555555555556,raw J,official_training/g0.json,measured/recorded,
+TRAIN,G0,actual_rollout_wall_seconds,1032.0964094000083,seconds,official_training/g0.json,measured/recorded,
+TRAIN,G0,generation_elapsed_wall_seconds,1076.352536899998,seconds,official_training/g0.json,measured/recorded,
+TRAIN,G0,cumulative_wall_seconds,1076.925998599996,seconds,official_training/g0.json,measured/recorded,
+TRAIN,G0,nodes_min,5,nodes,generation member rows,measured/recorded,
+TRAIN,G0,nodes_median,13.0,nodes,generation member rows,measured/recorded,
+TRAIN,G0,nodes_max,31,nodes,generation member rows,measured/recorded,
+TRAIN,G0,depth_min,2,levels,generation member rows,measured/recorded,
+TRAIN,G0,depth_median,3.0,levels,generation member rows,measured/recorded,
+TRAIN,G0,depth_max,4,levels,generation member rows,measured/recorded,
+TRAIN,G1,population_size,100,individuals,official_training/g1.json,measured/recorded,
+TRAIN,G1,valid_count,100,individuals,official_training/g1.json,measured/recorded,
+TRAIN,G1,invalid_count,0,individuals,official_training/g1.json,measured/recorded,
+TRAIN,G1,timeout_count,0,individuals,official_training/g1.json,measured/recorded,
+TRAIN,G1,distinct_genotype_count,98,trees,official_training/g1.json,measured/recorded,
+TRAIN,G1,duplicate_tree_count,2,trees,official_training/g1.json,measured/recorded,
+TRAIN,G1,cache_hit_count,18,requests,official_training/g1.json,measured/recorded,
+TRAIN,G1,cache_miss_count,82,requests,official_training/g1.json,measured/recorded,
+TRAIN,G1,cross_run_cache_hits,4,requests,official_training/g1.json,measured/recorded,
+TRAIN,G1,within_run_cache_hits,14,requests,official_training/g1.json,measured/recorded,
+TRAIN,G1,new_rollout_count,82,rollouts,official_training/g1.json,measured/recorded,
+TRAIN,G1,best_J,60678.7,raw J,official_training/g1.json,measured/recorded,
+TRAIN,G1,mean_J,12080698.97704444444444444444,raw J,official_training/g1.json,measured/recorded,
+TRAIN,G1,median_J,15033946.34222222222222222222,raw J,official_training/g1.json,measured/recorded,
+TRAIN,G1,worst_J,28866051.61777777777777777778,raw J,official_training/g1.json,measured/recorded,
+TRAIN,G1,actual_rollout_wall_seconds,1984.7129956999997,seconds,official_training/g1.json,measured/recorded,
+TRAIN,G1,generation_elapsed_wall_seconds,2081.2643392000173,seconds,official_training/g1.json,measured/recorded,
+TRAIN,G1,cumulative_wall_seconds,3163.577795899997,seconds,official_training/g1.json,measured/recorded,
+TRAIN,G1,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G1,nodes_median,15.0,nodes,generation member rows,measured/recorded,
+TRAIN,G1,nodes_max,35,nodes,generation member rows,measured/recorded,
+TRAIN,G1,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G1,depth_median,4.0,levels,generation member rows,measured/recorded,
+TRAIN,G1,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G2,population_size,100,individuals,official_training/g2.json,measured/recorded,
+TRAIN,G2,valid_count,100,individuals,official_training/g2.json,measured/recorded,
+TRAIN,G2,invalid_count,0,individuals,official_training/g2.json,measured/recorded,
+TRAIN,G2,timeout_count,0,individuals,official_training/g2.json,measured/recorded,
+TRAIN,G2,distinct_genotype_count,97,trees,official_training/g2.json,measured/recorded,
+TRAIN,G2,duplicate_tree_count,3,trees,official_training/g2.json,measured/recorded,
+TRAIN,G2,cache_hit_count,19,requests,official_training/g2.json,measured/recorded,
+TRAIN,G2,cache_miss_count,81,requests,official_training/g2.json,measured/recorded,
+TRAIN,G2,cross_run_cache_hits,1,requests,official_training/g2.json,measured/recorded,
+TRAIN,G2,within_run_cache_hits,18,requests,official_training/g2.json,measured/recorded,
+TRAIN,G2,new_rollout_count,81,rollouts,official_training/g2.json,measured/recorded,
+TRAIN,G2,best_J,60678.7,raw J,official_training/g2.json,measured/recorded,
+TRAIN,G2,mean_J,9786752.927911111111111111107,raw J,official_training/g2.json,measured/recorded,
+TRAIN,G2,median_J,3099096.393333333333333333334,raw J,official_training/g2.json,measured/recorded,
+TRAIN,G2,worst_J,28910010.21111111111111111111,raw J,official_training/g2.json,measured/recorded,
+TRAIN,G2,actual_rollout_wall_seconds,1446.5973054001224,seconds,official_training/g2.json,measured/recorded,
+TRAIN,G2,generation_elapsed_wall_seconds,1525.17789479997,seconds,official_training/g2.json,measured/recorded,
+TRAIN,G2,cumulative_wall_seconds,4701.080514199988,seconds,official_training/g2.json,measured/recorded,
+TRAIN,G2,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G2,nodes_median,19.0,nodes,generation member rows,measured/recorded,
+TRAIN,G2,nodes_max,39,nodes,generation member rows,measured/recorded,
+TRAIN,G2,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G2,depth_median,4.0,levels,generation member rows,measured/recorded,
+TRAIN,G2,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G3,population_size,100,individuals,official_training/g3.json,measured/recorded,
+TRAIN,G3,valid_count,100,individuals,official_training/g3.json,measured/recorded,
+TRAIN,G3,invalid_count,0,individuals,official_training/g3.json,measured/recorded,
+TRAIN,G3,timeout_count,0,individuals,official_training/g3.json,measured/recorded,
+TRAIN,G3,distinct_genotype_count,97,trees,official_training/g3.json,measured/recorded,
+TRAIN,G3,duplicate_tree_count,3,trees,official_training/g3.json,measured/recorded,
+TRAIN,G3,cache_hit_count,19,requests,official_training/g3.json,measured/recorded,
+TRAIN,G3,cache_miss_count,81,requests,official_training/g3.json,measured/recorded,
+TRAIN,G3,cross_run_cache_hits,1,requests,official_training/g3.json,measured/recorded,
+TRAIN,G3,within_run_cache_hits,18,requests,official_training/g3.json,measured/recorded,
+TRAIN,G3,new_rollout_count,81,rollouts,official_training/g3.json,measured/recorded,
+TRAIN,G3,best_J,60678.7,raw J,official_training/g3.json,measured/recorded,
+TRAIN,G3,mean_J,8641018.454777777777777777774,raw J,official_training/g3.json,measured/recorded,
+TRAIN,G3,median_J,1842083.408888888888888888889,raw J,official_training/g3.json,measured/recorded,
+TRAIN,G3,worst_J,28383089.58222222222222222222,raw J,official_training/g3.json,measured/recorded,
+TRAIN,G3,actual_rollout_wall_seconds,1191.004280200039,seconds,official_training/g3.json,measured/recorded,
+TRAIN,G3,generation_elapsed_wall_seconds,1270.2368909999786,seconds,official_training/g3.json,measured/recorded,
+TRAIN,G3,cumulative_wall_seconds,5985.317488799992,seconds,official_training/g3.json,measured/recorded,
+TRAIN,G3,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G3,nodes_median,26.0,nodes,generation member rows,measured/recorded,
+TRAIN,G3,nodes_max,35,nodes,generation member rows,measured/recorded,
+TRAIN,G3,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G3,depth_median,4.0,levels,generation member rows,measured/recorded,
+TRAIN,G3,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G4,population_size,100,individuals,official_training/g4.json,measured/recorded,
+TRAIN,G4,valid_count,100,individuals,official_training/g4.json,measured/recorded,
+TRAIN,G4,invalid_count,0,individuals,official_training/g4.json,measured/recorded,
+TRAIN,G4,timeout_count,0,individuals,official_training/g4.json,measured/recorded,
+TRAIN,G4,distinct_genotype_count,96,trees,official_training/g4.json,measured/recorded,
+TRAIN,G4,duplicate_tree_count,4,trees,official_training/g4.json,measured/recorded,
+TRAIN,G4,cache_hit_count,20,requests,official_training/g4.json,measured/recorded,
+TRAIN,G4,cache_miss_count,80,requests,official_training/g4.json,measured/recorded,
+TRAIN,G4,cross_run_cache_hits,0,requests,official_training/g4.json,measured/recorded,
+TRAIN,G4,within_run_cache_hits,20,requests,official_training/g4.json,measured/recorded,
+TRAIN,G4,new_rollout_count,80,rollouts,official_training/g4.json,measured/recorded,
+TRAIN,G4,best_J,60678.7,raw J,official_training/g4.json,measured/recorded,
+TRAIN,G4,mean_J,6152797.979644444444444444438,raw J,official_training/g4.json,measured/recorded,
+TRAIN,G4,median_J,207132.3933333333333333333334,raw J,official_training/g4.json,measured/recorded,
+TRAIN,G4,worst_J,28866051.61777777777777777778,raw J,official_training/g4.json,measured/recorded,
+TRAIN,G4,actual_rollout_wall_seconds,1021.0468974999822,seconds,official_training/g4.json,measured/recorded,
+TRAIN,G4,generation_elapsed_wall_seconds,1097.2046752998867,seconds,official_training/g4.json,measured/recorded,
+TRAIN,G4,cumulative_wall_seconds,7098.653296699995,seconds,official_training/g4.json,measured/recorded,
+TRAIN,G4,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G4,nodes_median,27.0,nodes,generation member rows,measured/recorded,
+TRAIN,G4,nodes_max,35,nodes,generation member rows,measured/recorded,
+TRAIN,G4,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G4,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G4,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G5,population_size,100,individuals,official_training/g5.json,measured/recorded,
+TRAIN,G5,valid_count,100,individuals,official_training/g5.json,measured/recorded,
+TRAIN,G5,invalid_count,0,individuals,official_training/g5.json,measured/recorded,
+TRAIN,G5,timeout_count,0,individuals,official_training/g5.json,measured/recorded,
+TRAIN,G5,distinct_genotype_count,95,trees,official_training/g5.json,measured/recorded,
+TRAIN,G5,duplicate_tree_count,5,trees,official_training/g5.json,measured/recorded,
+TRAIN,G5,cache_hit_count,27,requests,official_training/g5.json,measured/recorded,
+TRAIN,G5,cache_miss_count,73,requests,official_training/g5.json,measured/recorded,
+TRAIN,G5,cross_run_cache_hits,1,requests,official_training/g5.json,measured/recorded,
+TRAIN,G5,within_run_cache_hits,26,requests,official_training/g5.json,measured/recorded,
+TRAIN,G5,new_rollout_count,73,rollouts,official_training/g5.json,measured/recorded,
+TRAIN,G5,best_J,60678.7,raw J,official_training/g5.json,measured/recorded,
+TRAIN,G5,mean_J,5421733.209799999999999999995,raw J,official_training/g5.json,measured/recorded,
+TRAIN,G5,median_J,150008.5400000000000000000000,raw J,official_training/g5.json,measured/recorded,
+TRAIN,G5,worst_J,28866051.61777777777777777778,raw J,official_training/g5.json,measured/recorded,
+TRAIN,G5,actual_rollout_wall_seconds,884.1749124000635,seconds,official_training/g5.json,measured/recorded,
+TRAIN,G5,generation_elapsed_wall_seconds,959.1266220000543,seconds,official_training/g5.json,measured/recorded,
+TRAIN,G5,cumulative_wall_seconds,8077.777635099992,seconds,official_training/g5.json,measured/recorded,
+TRAIN,G5,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G5,nodes_median,27.0,nodes,generation member rows,measured/recorded,
+TRAIN,G5,nodes_max,37,nodes,generation member rows,measured/recorded,
+TRAIN,G5,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G5,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G5,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G6,population_size,100,individuals,official_training/g6.json,measured/recorded,
+TRAIN,G6,valid_count,100,individuals,official_training/g6.json,measured/recorded,
+TRAIN,G6,invalid_count,0,individuals,official_training/g6.json,measured/recorded,
+TRAIN,G6,timeout_count,0,individuals,official_training/g6.json,measured/recorded,
+TRAIN,G6,distinct_genotype_count,96,trees,official_training/g6.json,measured/recorded,
+TRAIN,G6,duplicate_tree_count,4,trees,official_training/g6.json,measured/recorded,
+TRAIN,G6,cache_hit_count,17,requests,official_training/g6.json,measured/recorded,
+TRAIN,G6,cache_miss_count,83,requests,official_training/g6.json,measured/recorded,
+TRAIN,G6,cross_run_cache_hits,0,requests,official_training/g6.json,measured/recorded,
+TRAIN,G6,within_run_cache_hits,17,requests,official_training/g6.json,measured/recorded,
+TRAIN,G6,new_rollout_count,83,rollouts,official_training/g6.json,measured/recorded,
+TRAIN,G6,best_J,60678.7,raw J,official_training/g6.json,measured/recorded,
+TRAIN,G6,mean_J,4699176.080955555555555555547,raw J,official_training/g6.json,measured/recorded,
+TRAIN,G6,median_J,97374.5711111111111111111111,raw J,official_training/g6.json,measured/recorded,
+TRAIN,G6,worst_J,28866051.61777777777777777778,raw J,official_training/g6.json,measured/recorded,
+TRAIN,G6,actual_rollout_wall_seconds,711.7294575999113,seconds,official_training/g6.json,measured/recorded,
+TRAIN,G6,generation_elapsed_wall_seconds,790.0722763000085,seconds,official_training/g6.json,measured/recorded,
+TRAIN,G6,cumulative_wall_seconds,8892.31632079999,seconds,official_training/g6.json,measured/recorded,
+TRAIN,G6,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G6,nodes_median,27.0,nodes,generation member rows,measured/recorded,
+TRAIN,G6,nodes_max,37,nodes,generation member rows,measured/recorded,
+TRAIN,G6,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G6,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G6,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G7,population_size,100,individuals,official_training/g7.json,measured/recorded,
+TRAIN,G7,valid_count,100,individuals,official_training/g7.json,measured/recorded,
+TRAIN,G7,invalid_count,0,individuals,official_training/g7.json,measured/recorded,
+TRAIN,G7,timeout_count,0,individuals,official_training/g7.json,measured/recorded,
+TRAIN,G7,distinct_genotype_count,98,trees,official_training/g7.json,measured/recorded,
+TRAIN,G7,duplicate_tree_count,2,trees,official_training/g7.json,measured/recorded,
+TRAIN,G7,cache_hit_count,24,requests,official_training/g7.json,measured/recorded,
+TRAIN,G7,cache_miss_count,76,requests,official_training/g7.json,measured/recorded,
+TRAIN,G7,cross_run_cache_hits,0,requests,official_training/g7.json,measured/recorded,
+TRAIN,G7,within_run_cache_hits,24,requests,official_training/g7.json,measured/recorded,
+TRAIN,G7,new_rollout_count,76,rollouts,official_training/g7.json,measured/recorded,
+TRAIN,G7,best_J,60678.7,raw J,official_training/g7.json,measured/recorded,
+TRAIN,G7,mean_J,3688938.863999999999999999994,raw J,official_training/g7.json,measured/recorded,
+TRAIN,G7,median_J,87261.01333333333333333333335,raw J,official_training/g7.json,measured/recorded,
+TRAIN,G7,worst_J,27683182.13333333333333333333,raw J,official_training/g7.json,measured/recorded,
+TRAIN,G7,actual_rollout_wall_seconds,666.0071269000036,seconds,official_training/g7.json,measured/recorded,
+TRAIN,G7,generation_elapsed_wall_seconds,756.1895120999834,seconds,official_training/g7.json,measured/recorded,
+TRAIN,G7,cumulative_wall_seconds,9681.9526817,seconds,official_training/g7.json,measured/recorded,
+TRAIN,G7,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G7,nodes_median,25.0,nodes,generation member rows,measured/recorded,
+TRAIN,G7,nodes_max,37,nodes,generation member rows,measured/recorded,
+TRAIN,G7,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G7,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G7,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G8,population_size,100,individuals,official_training/g8.json,measured/recorded,
+TRAIN,G8,valid_count,100,individuals,official_training/g8.json,measured/recorded,
+TRAIN,G8,invalid_count,0,individuals,official_training/g8.json,measured/recorded,
+TRAIN,G8,timeout_count,0,individuals,official_training/g8.json,measured/recorded,
+TRAIN,G8,distinct_genotype_count,94,trees,official_training/g8.json,measured/recorded,
+TRAIN,G8,duplicate_tree_count,6,trees,official_training/g8.json,measured/recorded,
+TRAIN,G8,cache_hit_count,24,requests,official_training/g8.json,measured/recorded,
+TRAIN,G8,cache_miss_count,76,requests,official_training/g8.json,measured/recorded,
+TRAIN,G8,cross_run_cache_hits,0,requests,official_training/g8.json,measured/recorded,
+TRAIN,G8,within_run_cache_hits,24,requests,official_training/g8.json,measured/recorded,
+TRAIN,G8,new_rollout_count,76,rollouts,official_training/g8.json,measured/recorded,
+TRAIN,G8,best_J,42994.74888888888888888888889,raw J,official_training/g8.json,measured/recorded,
+TRAIN,G8,mean_J,2821235.925044444444444444441,raw J,official_training/g8.json,measured/recorded,
+TRAIN,G8,median_J,85900.30444444444444444444445,raw J,official_training/g8.json,measured/recorded,
+TRAIN,G8,worst_J,25492304.9,raw J,official_training/g8.json,measured/recorded,
+TRAIN,G8,actual_rollout_wall_seconds,507.5455217999697,seconds,official_training/g8.json,measured/recorded,
+TRAIN,G8,generation_elapsed_wall_seconds,604.9657820999564,seconds,official_training/g8.json,measured/recorded,
+TRAIN,G8,cumulative_wall_seconds,10321.494779399989,seconds,official_training/g8.json,measured/recorded,
+TRAIN,G8,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G8,nodes_median,26.0,nodes,generation member rows,measured/recorded,
+TRAIN,G8,nodes_max,39,nodes,generation member rows,measured/recorded,
+TRAIN,G8,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G8,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G8,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,G9,population_size,100,individuals,official_training/g9.json,measured/recorded,
+TRAIN,G9,valid_count,100,individuals,official_training/g9.json,measured/recorded,
+TRAIN,G9,invalid_count,0,individuals,official_training/g9.json,measured/recorded,
+TRAIN,G9,timeout_count,0,individuals,official_training/g9.json,measured/recorded,
+TRAIN,G9,distinct_genotype_count,95,trees,official_training/g9.json,measured/recorded,
+TRAIN,G9,duplicate_tree_count,5,trees,official_training/g9.json,measured/recorded,
+TRAIN,G9,cache_hit_count,24,requests,official_training/g9.json,measured/recorded,
+TRAIN,G9,cache_miss_count,76,requests,official_training/g9.json,measured/recorded,
+TRAIN,G9,cross_run_cache_hits,0,requests,official_training/g9.json,measured/recorded,
+TRAIN,G9,within_run_cache_hits,24,requests,official_training/g9.json,measured/recorded,
+TRAIN,G9,new_rollout_count,76,rollouts,official_training/g9.json,measured/recorded,
+TRAIN,G9,best_J,42994.74888888888888888888889,raw J,official_training/g9.json,measured/recorded,
+TRAIN,G9,mean_J,3397021.662444444444444444436,raw J,official_training/g9.json,measured/recorded,
+TRAIN,G9,median_J,85900.30444444444444444444445,raw J,official_training/g9.json,measured/recorded,
+TRAIN,G9,worst_J,25818931.96444444444444444444,raw J,official_training/g9.json,measured/recorded,
+TRAIN,G9,actual_rollout_wall_seconds,636.8073436999694,seconds,official_training/g9.json,measured/recorded,
+TRAIN,G9,generation_elapsed_wall_seconds,719.2278673999681,seconds,official_training/g9.json,measured/recorded,
+TRAIN,G9,cumulative_wall_seconds,11077.833719599992,seconds,official_training/g9.json,measured/recorded,
+TRAIN,G9,nodes_min,1,nodes,generation member rows,measured/recorded,
+TRAIN,G9,nodes_median,23.0,nodes,generation member rows,measured/recorded,
+TRAIN,G9,nodes_max,37,nodes,generation member rows,measured/recorded,
+TRAIN,G9,depth_min,0,levels,generation member rows,measured/recorded,
+TRAIN,G9,depth_median,5.0,levels,generation member rows,measured/recorded,
+TRAIN,G9,depth_max,5,levels,generation member rows,measured/recorded,
+TRAIN,ALL,actual_wall_seconds_n,758.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,actual_wall_seconds_sum,10081.722251,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,actual_wall_seconds_mean,13.300425,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,actual_wall_seconds_median,4.028274,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,actual_wall_seconds_p95,39.430287,seconds,rollout_summary.json aggregated,measured/aggregated,n=758; p95 nearest-rank
+TRAIN,ALL,actual_wall_seconds_max,53.243091,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,total_evaluator_wall_seconds_n,758.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,total_evaluator_wall_seconds_sum,10567.810826,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,total_evaluator_wall_seconds_mean,13.941703,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,total_evaluator_wall_seconds_median,4.435438,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,total_evaluator_wall_seconds_p95,40.989482,seconds,rollout_summary.json aggregated,measured/aggregated,n=758; p95 nearest-rank
+TRAIN,ALL,total_evaluator_wall_seconds_max,54.869434,seconds,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,decision_count_n,758.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,decision_count_sum,208753.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,decision_count_mean,275.399736,decisions,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,decision_count_median,145.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,decision_count_p95,549.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=758; p95 nearest-rank
+TRAIN,ALL,decision_count_max,553.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,candidate_evaluations_n,758.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,candidate_evaluations_sum,1941277.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,candidate_evaluations_mean,2561.051451,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,candidate_evaluations_median,1462.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,candidate_evaluations_p95,5046.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758; p95 nearest-rank
+TRAIN,ALL,candidate_evaluations_max,21418.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,peak_memory_bytes_n,758.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,peak_memory_bytes_sum,76303138816.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,peak_memory_bytes_mean,100663771.525066,bytes,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,peak_memory_bytes_median,100601856.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,peak_memory_bytes_p95,101568512.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=758; p95 nearest-rank
+TRAIN,ALL,peak_memory_bytes_max,101961728.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=758
+TRAIN,ALL,completed_rollouts,758,rollouts,rollout_summary.json,measured/recorded,
+TRAIN,ALL,valid_rollouts,758,rollouts,rollout_summary.json,measured/recorded,
+TRAIN,ALL,feasibility_pass,758,rollouts,rollout_summary.json,measured/recorded,
+TRAIN,ALL,independent_score_match,758,rollouts,rollout_summary.json,measured/recorded,
+VALIDATION,ALL,actual_wall_seconds_n,5.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,actual_wall_seconds_sum,12.564289,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,actual_wall_seconds_mean,2.512858,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,actual_wall_seconds_median,2.376496,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,actual_wall_seconds_p95,3.006123,seconds,rollout_summary.json aggregated,measured/aggregated,n=5; p95 nearest-rank
+VALIDATION,ALL,actual_wall_seconds_max,3.006123,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,total_evaluator_wall_seconds_n,5.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,total_evaluator_wall_seconds_sum,13.517688,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,total_evaluator_wall_seconds_mean,2.703538,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,total_evaluator_wall_seconds_median,2.561306,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,total_evaluator_wall_seconds_p95,3.245809,seconds,rollout_summary.json aggregated,measured/aggregated,n=5; p95 nearest-rank
+VALIDATION,ALL,total_evaluator_wall_seconds_max,3.245809,seconds,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,decision_count_n,5.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,decision_count_sum,833.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,decision_count_mean,166.600000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,decision_count_median,148.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,decision_count_p95,243.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5; p95 nearest-rank
+VALIDATION,ALL,decision_count_max,243.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,candidate_evaluations_n,5.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,candidate_evaluations_sum,1459.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,candidate_evaluations_mean,291.800000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,candidate_evaluations_median,284.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,candidate_evaluations_p95,342.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5; p95 nearest-rank
+VALIDATION,ALL,candidate_evaluations_max,342.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,peak_memory_bytes_n,5.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,peak_memory_bytes_sum,508108800.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,peak_memory_bytes_mean,101621760.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,peak_memory_bytes_median,101654528.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,peak_memory_bytes_p95,101810176.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5; p95 nearest-rank
+VALIDATION,ALL,peak_memory_bytes_max,101810176.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=5
+VALIDATION,ALL,completed_rollouts,5,rollouts,rollout_summary.json,measured/recorded,
+VALIDATION,ALL,valid_rollouts,5,rollouts,rollout_summary.json,measured/recorded,
+VALIDATION,ALL,feasibility_pass,5,rollouts,rollout_summary.json,measured/recorded,
+VALIDATION,ALL,independent_score_match,5,rollouts,rollout_summary.json,measured/recorded,
+GP_TEST,ALL,actual_wall_seconds_n,1.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,actual_wall_seconds_sum,2.482877,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,actual_wall_seconds_mean,2.482877,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,actual_wall_seconds_median,2.482877,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,actual_wall_seconds_p95,2.482877,seconds,rollout_summary.json aggregated,measured/aggregated,n=1; p95 nearest-rank
+GP_TEST,ALL,actual_wall_seconds_max,2.482877,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,total_evaluator_wall_seconds_n,1.000000,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,total_evaluator_wall_seconds_sum,2.659701,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,total_evaluator_wall_seconds_mean,2.659701,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,total_evaluator_wall_seconds_median,2.659701,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,total_evaluator_wall_seconds_p95,2.659701,seconds,rollout_summary.json aggregated,measured/aggregated,n=1; p95 nearest-rank
+GP_TEST,ALL,total_evaluator_wall_seconds_max,2.659701,seconds,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,decision_count_n,1.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,decision_count_sum,171.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,decision_count_mean,171.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,decision_count_median,171.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,decision_count_p95,171.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1; p95 nearest-rank
+GP_TEST,ALL,decision_count_max,171.000000,decisions,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,candidate_evaluations_n,1.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,candidate_evaluations_sum,416.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,candidate_evaluations_mean,416.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,candidate_evaluations_median,416.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,candidate_evaluations_p95,416.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1; p95 nearest-rank
+GP_TEST,ALL,candidate_evaluations_max,416.000000,candidate scores,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,peak_memory_bytes_n,1.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,peak_memory_bytes_sum,101703680.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,peak_memory_bytes_mean,101703680.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,peak_memory_bytes_median,101703680.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,peak_memory_bytes_p95,101703680.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1; p95 nearest-rank
+GP_TEST,ALL,peak_memory_bytes_max,101703680.000000,bytes,rollout_summary.json aggregated,measured/aggregated,n=1
+GP_TEST,ALL,completed_rollouts,1,rollouts,rollout_summary.json,measured/recorded,
+GP_TEST,ALL,valid_rollouts,1,rollouts,rollout_summary.json,measured/recorded,
+GP_TEST,ALL,feasibility_pass,1,rollouts,rollout_summary.json,measured/recorded,
+GP_TEST,ALL,independent_score_match,1,rollouts,rollout_summary.json,measured/recorded,
+RUN_TOTAL,ALL,train_member_requests,1000,requests,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_fresh_rollouts,758,rollouts,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_cache_hits,242,requests,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,cross_run_cache_hits,57,requests,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,within_run_cache_hits,185,requests,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,distinct_evaluated_train_hashes,815,tree hashes,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,imported_cache_entries,461,entries,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,imported_entries_used,57,entries,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,recovered_rollouts,0,rollouts,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,invalid_rollouts,0,rollouts,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,timeouts,0,rollouts,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,retries_by_hash,0,retries,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,candidate_pairs_examined,20940490,pairs,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,candidate_pairs_rejected,18999213,pairs,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,feasible_candidates_scored,1941277,candidates,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_decisions,208753,decisions,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,validation_decisions,833,decisions,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,gp_test_decisions,171,decisions,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,group_occurrences,9625073,occurrences,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,groups_already_admitted,9583383,occurrences,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,groups_assigned,41690,assignments,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,groups_deferred,0,occurrences,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_trace_start_events,208753,events,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_trace_end_events,208753,events,run result/checkpoint/stage trace aggregation,measured/aggregated,
+RUN_TOTAL,ALL,train_trace_progress_events,417506,events,run result/checkpoint/stage trace aggregation,measured/aggregated,
+TRAIN,DATA,original_orders,55,orders,temporal_split_manifest.json,measured/recorded,
+TRAIN,DATA,items,91,items,temporal_split_manifest.json,measured/recorded,
+TRAIN,DATA,insertion_groups,55,groups,temporal_split_manifest.json,measured/recorded,
+TRAIN,DATA,occupied_600s_slots,42,slots,temporal_split_manifest.json,measured/recorded,
+TRAIN,DATA,maximum_orders_per_slot,3,orders,temporal_split_manifest.json,measured/recorded,
+VALIDATION,DATA,original_orders,20,orders,temporal_split_manifest.json,measured/recorded,
+VALIDATION,DATA,items,50,items,temporal_split_manifest.json,measured/recorded,
+VALIDATION,DATA,insertion_groups,21,groups,temporal_split_manifest.json,measured/recorded,
+VALIDATION,DATA,occupied_600s_slots,15,slots,temporal_split_manifest.json,measured/recorded,
+VALIDATION,DATA,maximum_orders_per_slot,2,orders,temporal_split_manifest.json,measured/recorded,
+TEST,DATA,original_orders,25,orders,temporal_split_manifest.json,measured/recorded,
+TEST,DATA,items,34,items,temporal_split_manifest.json,measured/recorded,
+TEST,DATA,insertion_groups,25,groups,temporal_split_manifest.json,measured/recorded,
+TEST,DATA,occupied_600s_slots,16,slots,temporal_split_manifest.json,measured/recorded,
+TEST,DATA,maximum_orders_per_slot,3,orders,temporal_split_manifest.json,measured/recorded,
+G0_GATE,G0_MEMBER_0,tree_hash,9cc61c31f89b7b777ad4c19d2953599c8d07d5973f4ef3f7446e82d76ad89795,SHA-256,G0 manifest/imported cache,measured/recorded,
+G0_GATE,G0_MEMBER_0,Train_J,142068.2666666666666666666667,raw J,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,actual_wall_seconds,3.739612200002739,seconds,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,decision_count,128,decisions,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,candidate_scores,1402,candidates,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,completed_orders,55,orders,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,completed_items,91,items,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,feasibility,PASS,status,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_0,independent_score_match,True,boolean,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,tree_hash,9527ad489cea774c176ee5076caacd07b5b2acd2a66b1c33cc9ce934d89092f8,SHA-256,G0 manifest/imported cache,measured/recorded,
+G0_GATE,G0_MEMBER_1,Train_J,15726485.33111111111111111111,raw J,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,actual_wall_seconds,33.799400299998524,seconds,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,decision_count,425,decisions,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,candidate_scores,3534,candidates,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,completed_orders,55,orders,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,completed_items,91,items,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,feasibility,PASS,status,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_1,independent_score_match,True,boolean,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,tree_hash,259210bfa968e0666a7c8493ab1dbe17f6e72bc24f0ea42d75aa9ff20440017b,SHA-256,G0 manifest/imported cache,measured/recorded,
+G0_GATE,G0_MEMBER_2,Train_J,28246174.54,raw J,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,actual_wall_seconds,46.118547499998385,seconds,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,decision_count,550,decisions,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,candidate_scores,4815,candidates,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,completed_orders,55,orders,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,completed_items,91,items,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,feasibility,PASS,status,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_2,independent_score_match,True,boolean,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,tree_hash,278488f6bf3ccc2074c4c6dbb10178c1eb8acd30fde6419768797a5e10467388,SHA-256,G0 manifest/imported cache,measured/recorded,
+G0_GATE,G0_MEMBER_3,Train_J,1005508.515555555555555555556,raw J,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,actual_wall_seconds,4.910339299996849,seconds,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,decision_count,143,decisions,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,candidate_scores,1994,candidates,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,completed_orders,55,orders,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,completed_items,91,items,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,feasibility,PASS,status,source rollout summary,historical measured; reused in r06,
+G0_GATE,G0_MEMBER_3,independent_score_match,True,boolean,source rollout summary,historical measured; reused in r06,

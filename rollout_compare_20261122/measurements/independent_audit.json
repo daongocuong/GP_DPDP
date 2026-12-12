@@ -1,0 +1,170 @@
+[
+  {
+    "run": "median_r1_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "median_r1_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "median_r2_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "median_r2_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "median_r3_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "median_r3_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 129,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r1_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r1_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r2_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r2_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r3_new",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  },
+  {
+    "run": "slow_r3_old",
+    "replay": {
+      "status": "PASS",
+      "decisions": 549,
+      "items": 91,
+      "physical_pickups": 91,
+      "physical_deliveries": 91,
+      "limits": [
+        "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+      ]
+    },
+    "independent_score_match": true
+  }
+]

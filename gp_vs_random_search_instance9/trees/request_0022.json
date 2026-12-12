@@ -1,0 +1,26 @@
+{
+  "tree": {
+    "args": [
+      {
+        "const": 0.542
+      },
+      {
+        "args": [
+          {
+            "feature": "min_residual_capacity"
+          },
+          {
+            "const": -0.92
+          }
+        ],
+        "op": "-"
+      }
+    ],
+    "op": "/"
+  },
+  "tree_hash": "946064db233f9f742741bb70610756d573d71e7dd80f996a786763346dfa2c7c",
+  "request": 22,
+  "origin": "shared G0",
+  "nodes": 5,
+  "depth": 2
+}

@@ -1,0 +1,32 @@
+{
+  "snapshot": "D:\\LA\\ablation_instance9_e1\\e0_isolated\\NEW",
+  "git_commit": "6969826a0e5f421fea43a36e5f8386e70ac0d7da",
+  "python": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "modules_sha256": {
+    "dpdp_gp.py": "44dc031eb6cbff01b5688dcc0c6d6b14bb7eb2486e8bc1e3c13b2f6b6d3a7384",
+    "dpdp_insertion.py": "17009553b9e49c50e7b95f46f6bee118a8c7a3b18615003ec6fda30d0ef4f259",
+    "dpdp_feasibility.py": "8b7b2214daf66abff226b4e2f5fa86df4579bbb4c17bf4f2250c3b83c04786c0",
+    "dpdp_schedule.py": "42e9ded04c694861512935cc3f57edc2f1035ad6d7c4d0d096ff7026976bdfca",
+    "gp_dpdp_100_feasibility.py": "dde11d8478760d9b8a8f6f08151b92ae445b7bb9b628689cc2fada185dd30656",
+    "run_dpdp_insertion.py": "cadcf464d589f285b8072b675ff854d9ef1f2ced50dcb2c6eaeb4f302d54d41b"
+  },
+  "source_runtime_identity": "ablation_instance9_matrix_parallel/SOURCE_RUNTIME_IDENTITY.json",
+  "tree_ranker": "pinned NEW/dpdp_gp.py",
+  "epsilon": 1e-09,
+  "saturation": 1000000000000.0,
+  "tie_key": "(score, vehicle, pickup_index, delivery_index)",
+  "simulator_seed": 0,
+  "python_pinned": "3.14.4 (tags/v3.14.4:23116f9, Apr  7 2026, 14:10:54) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "dvrpsim": "0.0.1",
+    "simpy": "4.1.2"
+  },
+  "source_runtime_manifest_sha256": "9b9a2d0faa0de06f88b7ea44eb3f3511f6afa09e03ad01f9adf29d77352ff5f8",
+  "scoring_module_sha256": "a62f0f07e63726aab0b2fcf4ae3ee97b8f232f0b95d2e1ec72cceae3df1e8e2a",
+  "independent_audit_sha256": "e1ce9d9a56cd7bf8a53eecc58357ffaf8e5ee7ccc233e919dc910b4149d5ff28",
+  "feasibility_module_sha256": "8b7b2214daf66abff226b4e2f5fa86df4579bbb4c17bf4f2250c3b83c04786c0",
+  "decision_timeout_seconds": 600,
+  "rollout_timeout_seconds": 3600,
+  "dataset_split": "Validation20",
+  "scaling_wrapper_sha256": "846c0cb3828caffd1d4e3efe3e852a904a1b83ed5760fee44191210980b6dfcd"
+}
