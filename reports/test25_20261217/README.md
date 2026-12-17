@@ -23,3 +23,5 @@ The 11 F4 champions cover GP seeds 42–52, population 100 and generations G0–
 Seed 51 had the lowest Test25 J (47.18). Seed 49 had the lowest Train75 J (134.62) and scored 6,991.4422 on Test25, a result reproduced by the December 17 rerun.
 
 [I9 training and test results for all 11 seeds](instance9_results.csv)
+
+[I9 mutation-rate comparison on Train75](instance9_mutation.md)
