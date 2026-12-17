@@ -1,4 +1,4 @@
-﻿# Instance 9 mutation-rate comparison
+# Instance 9 mutation-rate comparison
 
 The comparison used Train75 (75 orders, 141 items), GP seeds 51 and 52, simulator seed 0, population 100, and generations G0–G9.
 
@@ -14,6 +14,6 @@ Round A (`GP2T_FEATURE_MUT_DEPTH_I9_T75_r06`) trained F0–F7 at mutation probab
 
 F4 ranked 0.30 first (seed 51 J = 139.12, seed 52 J = 137.60) and 0.15 second. F7 gave identical scores at 0.10 and 0.30. The ranking placed 0.10 first because its champions averaged 13 nodes versus 31 at 0.30.
 
-Round B ranked the settings on Train75. Its selection lock retained F4 at 0.30 and 0.15, and F7 at 0.10 and 0.30, as candidates for Round C. Validation and Test25 scores for this comparison are pending.
+Round B ranked the settings on Train75. Its selection lock retained F4 at 0.30 and 0.15, and F7 at 0.10 and 0.30, as candidates for Round C. The [separate Test25 evaluation](instance9_round_b_test25.md) reports the held-out scores for all 20 Train75 champions.
 
 [Full rankings and per-seed scores](instance9_mutation_rankings.csv)
