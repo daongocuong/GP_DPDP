@@ -1,40 +1,52 @@
-# Byte-compiled / optimized / DLL files
+# Python
 __pycache__/
 **/__pycache__/
 *.py[cod]
 *$py.class
-
-# Distribution / packaging
-*.egg-info/
-dist/
-build/
-
-# Virtual Environments
-.venv/
-*/.venv/
-**/venv/
-**/env/
-
-# Testing & Coverage
 .pytest_cache/
 .coverage
 htmlcov/
 
-# Logs & Temporary files
-*.log
-**/run_logs/
+# Local environments and native build products
+.venv/
+*/.venv/
+**/.venv/
+**/venv/
+**/env/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+*.pyd
+*.dll
+dvrpsim/native_build_manifest.json
+environments/
+*.lock.txt
 
-# Large experimental run traces and raw logs (800MB+)
+# Local experiment outputs and traces
+experiments/training/**
+experiments/evaluation/**
+experiments/benchmarks/**
+experiments/validation/runs/**
+**/ledger.sqlite
+**/ledger.sqlite-wal
+**/ledger.sqlite-shm
+**/checkpoint_*
 **/gp_runs/
 **/vnsme_runs/
 **/migration_runs/
 **/baseline_runs/
 **/dataset_runs/
+**/run_logs/
+*.log
 
-# IDE / Editor
+# Editor and OS files
 .idea/
 .vscode/
-
-# OS files
 Thumbs.db
 .DS_Store
+
+dvrpsim/build/
+dvrpsim/native/fast_forecast.c
+dvrpsim/src/*.pyd
