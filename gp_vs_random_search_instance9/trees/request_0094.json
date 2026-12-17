@@ -1,0 +1,26 @@
+{
+  "tree": {
+    "args": [
+      {
+        "feature": "min_residual_capacity"
+      },
+      {
+        "args": [
+          {
+            "feature": "new_order_slack_seconds"
+          },
+          {
+            "const": 1.97
+          }
+        ],
+        "op": "+"
+      }
+    ],
+    "op": "*"
+  },
+  "tree_hash": "ea57449a415cd86a2d8e73531137f98e4f46ac8d2db7b0e16c5a0c93d26bd544",
+  "request": 94,
+  "origin": "shared G0",
+  "nodes": 5,
+  "depth": 2
+}

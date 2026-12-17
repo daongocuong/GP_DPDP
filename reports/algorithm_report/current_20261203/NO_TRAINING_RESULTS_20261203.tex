@@ -1,0 +1,190 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
+\graphicspath{{../../../experiments_no_training_20261203/figures/}}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\setbeamertemplate{navigation symbols}{}
+\definecolor{ink}{RGB}{22,46,65}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamerfont{frametitle}{size=\large}
+\title{GP--DPDP: Kết quả thí nghiệm không training}
+\subtitle{E2, E3.1, E3.2 và E1 sơ bộ -- Instance 9}
+\author{Báo cáo nghiên cứu ngày 03/12/2026}
+\date{}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+
+\begin{frame}{Phạm vi và kiểm chứng}
+\begin{itemize}
+\item Evaluator NEW ghim bằng SHA-256; cùng dataset Validation20, seed 0.
+\item 6 cây GP cố định; 252 snapshot của 12 diagnostic trajectory; 3,738 candidate khả thi có vector feature.
+\item 252/252 snapshot RAW khớp action, score và feature đã lưu.
+\item 15/15 full rollout hoàn thành; route audit và independent score audit đều PASS.
+\item Không training, không mở sealed holdout. Test25 lịch sử chỉ mang tính exploratory.
+\end{itemize}
+\vfill\scriptsize Nguồn: TREE\_PANEL.csv, RAW\_EQUIVALENCE\_CHECK.csv, ROLLOUT\_VALIDATION.csv.
+\end{frame}
+
+\begin{frame}{Năm terminal và đơn vị gốc}
+\small
+\begin{tabular}{lll}
+\toprule Ký hiệu & Feature trong implementation & Đơn vị\\ \midrule
+$D$ & delta\_distance\_km & km\\
+$T$ & delta\_tardiness\_seconds & s\\
+$W$ & delta\_waiting\_seconds & s\\
+$S$ & new\_order\_slack\_seconds & s\\
+$C$ & min\_residual\_capacity & pallet\\ \bottomrule
+\end{tabular}
+\vspace{0.55em}
+
+\small $D,T,W$ là thay đổi \emph{dự báo} của toàn đội xe; $S$ là slack dự báo của order mới; $C$ là tải trống thấp nhất trên route của xe được xét. Chúng khác đại lượng thực hiện sau rollout.
+\end{frame}
+
+\begin{frame}{E2: độ lớn và biến thiên của terminal}
+\begin{columns}[T]
+\column{0.60\textwidth}\includegraphics[width=\linewidth]{terminal_magnitude.png}
+\column{0.38\textwidth}
+\small
+\begin{tabular}{lrr}
+\toprule & Mean raw & Tỷ lệ 0\\ \midrule
+$D$ & 17.19 & 4.0\%\\
+$T$ & 8,074.66 & 34.1\%\\
+$W$ & 0 & 100\%\\
+$S$ & 933.78 & 0.1\%\\
+$C$ & 9.23 & 22.8\%\\ \bottomrule
+\end{tabular}
+\vspace{1em}
+
+\small $W$ bằng 0 trong panel capture nên correlation với $W$ không xác định. Không suy ra $W$ vô ích ngoài panel này.
+\end{columns}
+\vfill\scriptsize Nguồn: TERMINAL\_STATISTICS.csv. Thang đồ thị trộn đơn vị, chỉ dùng để thấy độ lớn số học.
+\end{frame}
+
+\begin{frame}{E3.1: đổi vector, giữ nguyên cây và candidate set}
+\small
+\begin{align*}
+\mathrm{TIME\_MIN}:&(D,T,W,S,C)\mapsto(D,T/60,W/60,S/60,C),\\
+\mathrm{TIME\_HOUR}:&(D,T,W,S,C)\mapsto(D,T/3600,W/3600,S/3600,C),\\
+\mathrm{DISTANCE\_M}:&(D,T,W,S,C)\mapsto(1000D,T,W,S,C),\\
+\mathrm{CAP\_RATIO}:&(D,T,W,S,C)\mapsto(D,T,W,S,C/Q_v).
+\end{align*}
+\vspace{0.2em}
+
+\small $Q_v$ lấy từ xe của candidate. CAP\_RATIO là chuẩn hóa capacity, không phải đổi đơn vị thuần túy. AST, ERC, feasibility, tie key, protected division và clipping giữ nguyên.
+\end{frame}
+
+\begin{frame}{E3.1: top-1 thay đổi trên cùng snapshot}
+\centering\includegraphics[height=0.76\textheight]{offline_top1.png}
+
+\scriptsize Mẫu số: 252 snapshot có ít nhất 2 candidate trên mỗi cây; các snapshot cùng trajectory phụ thuộc nhau.
+\end{frame}
+
+\begin{frame}{T1: ví dụ đổi thứ hạng}
+\small
+\begin{align*}
+f(D,T,W,S,C) ={}& [T\,T-(S+C)]\\
+ &-\operatorname{pdiv}\big(S+0.783-(T+T),\, (T-W)C-D\big).
+\end{align*}
+\begin{itemize}
+\item Cây A1 G8/M5, cùng state và 12 candidate khả thi.
+\item RAW chọn \texttt{V\_1:1:2}; TIME\_HOUR chọn \texttt{V\_4:1:2}.
+\item Các hằng/ERC không đổi. $T^2$, $(T-W)C$ và $S$ đổi theo tốc độ khác nhau, nên thứ hạng có thể đảo.
+\end{itemize}
+\vfill\scriptsize Nguồn: T1\_FOCAL\_STATE.json, CANDIDATE\_SCALING\_RESULTS.csv; pdiv dùng ngưỡng $10^{-9}$.
+\end{frame}
+
+\begin{frame}{E3.2: mục tiêu đánh giá giữ nguyên}
+\begin{block}{Objective của rollout}
+\[J=\frac{D_{\mathrm{total}}}{N}+10000\frac{L_{\mathrm{total}}}{3600},\qquad
+\Delta J=J_{\mathrm{scaled}}-J_{\mathrm{raw}}.\]
+\end{block}
+\small $D_{\mathrm{total}}$ tính bằng km, $L_{\mathrm{total}}$ bằng giây, $N=5$ xe. $J$ nhỏ hơn tốt hơn. Scaling chỉ đi vào \texttt{TreeRanker}; simulator, scorer và feasibility vẫn dùng đơn vị gốc.
+\vspace{0.6em}
+
+\small Pilot A1 G8/M5 RAW tái hiện V002: $J=14\,190.62$ và toàn chuỗi action/score/feature khớp. Chỉ sau đó mới chạy các treatment.
+\end{frame}
+
+\begin{frame}{E3.2: J của 15 full rollout}
+\small
+\begin{tabular}{lrrrrr}
+\toprule Cây & RAW & TIME\_MIN & TIME\_HOUR & DISTANCE\_M & CAP\_RATIO\\ \midrule
+G8/M5 & 14,191 & 14,231 & 30,547 & 15,990 & 14,191\\
+G7/M74 & 225,860 & 156,996 & 3,826 & 18,119 & 173,942\\
+G0/M26 & 1,078,333 & 104,761 & 24,758 & 1,078,333 & 929,146\\ \bottomrule
+\end{tabular}
+\vspace{0.8em}
+
+\small Cùng phép đổi giây sang giờ: G8/M5 tăng $J$ 115.3\%, còn G7/M74 và G0/M26 giảm mạnh. Đây là frozen-tree case study trên một instance/seed.
+\vfill\scriptsize Số hiển thị đã làm tròn; CSV lưu Decimal đầy đủ. 15/15 completion và audit PASS.
+\end{frame}
+
+\begin{frame}{E3.2: chất lượng nghiệm và quyết định đầu khác}
+\begin{columns}[T]
+\column{0.59\textwidth}\includegraphics[width=\linewidth]{rollout_J.png}
+\column{0.39\textwidth}
+\small\begin{itemize}
+\item G8/M5 TIME\_HOUR: $J$ từ 14,191 lên 30,547; tardiness 5,087 s lên 10,975 s.
+\item G7/M74 TIME\_HOUR: $J$ từ 225,860 xuống 3,826.
+\item Quyết định đầu tiên khác được xác nhận trên cùng pre-state; không ghép decision sau phân kỳ.
+\end{itemize}
+\end{columns}
+\vfill\scriptsize Nguồn: ROLLOUT\_COMPARISON.csv, FIRST\_DECISION\_DIVERGENCE.csv.
+\end{frame}
+
+\begin{frame}{E3.2: thời gian chờ dock thực hiện}
+\begin{center}\large 0 giây ở cả 15 full rollout\\[0.7em]
+\normalsize 42 lần service mỗi rollout, không có khoảng chờ giữa request và start.
+\end{center}
+\vspace{0.8em}
+
+\small Giá trị thực hiện được tính từ cặp sự kiện \texttt{service is requested} và \texttt{service is started} của từng xe trong \texttt{simulation.log}. Terminal $W$ là chênh lệch chờ \emph{dự báo} giữa hai plan candidate, không phải số đo này.
+\vfill\scriptsize Nguồn: ROLLOUT\_RESULTS.csv và full simulation.log của 15 rollout.
+\end{frame}
+
+\begin{frame}{E1 sơ bộ: operator trong dữ liệu tiến hóa}
+\begin{columns}[T]
+\column{0.58\textwidth}\includegraphics[width=\linewidth]{operator_positions.png}
+\column{0.40\textwidth}
+\small\begin{tabular}{lrr}
+\toprule Nhóm & Vị trí & Cải thiện $J$\\ \midrule
+Crossover only & 1,988 & 325\\
+Combined & 878 & 138\\
+Mutation only & 212 & 23\\
+Reproduction & 486 & 0\\
+Elite & 36 & 0\\ \bottomrule
+\end{tabular}
+\vspace{0.5em}
+
+\small Cải thiện so với parent1 trên cùng Train protocol. Combined không quy tác động riêng cho crossover.
+\end{columns}
+\vfill\scriptsize 4 run A1/A2/C1/C2, 36 generation transitions, một seed.
+\end{frame}
+
+\begin{frame}{Route công bố tại quyết định đầu tiên khác}
+\centering\includegraphics[width=0.86\textwidth]{first_divergence_routes.png}
+
+\scriptsize A1 G8/M5, RAW và TIME\_HOUR. So sánh tại cùng pre-state trước khi hai trajectory phân kỳ; P/D là số item pickup/delivery của visit.
+\end{frame}
+
+\begin{frame}{Timeline sau khi hai trajectory phân kỳ}
+\centering\includegraphics[width=0.88\textwidth]{delivery_timeline.png}
+
+\scriptsize A1 G8/M5, số item đã giao tại các decision epoch. Hai đường sau mốc khác đầu tiên thuộc state khác nhau.
+\end{frame}
+
+\begin{frame}{Kết luận và giới hạn}
+\begin{enumerate}
+\item Cách biểu diễn đơn vị có thể đổi thứ hạng candidate và chất lượng rollout của cây GP cố định.
+\item Cùng treatment cho hiệu ứng trái chiều giữa các cây; không có một scaling thắng trên cả panel.
+\item $T$ và $S$ có độ lớn số học lớn; $W$ không biến thiên trong 12 capture đã đo.
+\item E1 sơ bộ mô tả crossover 0.8 của bốn run, chưa xác định mức crossover tối ưu.
+\end{enumerate}
+\vspace{0.5em}
+
+\small Còn thiếu multi-seed, rollout A2/C1/C2, E1 chính thức, E3.3 và independent Test. Validation20 không held-out cho cây Train75.
+\end{frame}
+\end{document}

@@ -1,0 +1,2 @@
+hash,J,total_distance_km,total_score,total_tardiness_seconds,runtime,evidence
+47747697604f5e583cdb8455bd46f83d98f581f31761b7b1cb8abe1220980aef,72.72,363.6,72.72,0,2.4828774000052363,D:\LA\dvrpsim\gp_runs\dpdp_100_orders_pop100_g10_seed42_r06\rollouts\test\47747697604f5e583cdb8455bd46f83d98f581f31761b7b1cb8abe1220980aef\rollout_summary.json

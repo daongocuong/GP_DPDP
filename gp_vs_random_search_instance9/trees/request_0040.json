@@ -1,0 +1,26 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "const": -1.827
+          },
+          {
+            "feature": "min_residual_capacity"
+          }
+        ],
+        "op": "-"
+      },
+      {
+        "feature": "delta_distance_km"
+      }
+    ],
+    "op": "+"
+  },
+  "tree_hash": "a660913888160c6c9a62cb467b6ceb6aeca00b7684a27d1652f1c47b6e0da40c",
+  "request": 40,
+  "origin": "shared G0",
+  "nodes": 5,
+  "depth": 2
+}

@@ -1,0 +1,34 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "feature": "delta_waiting_seconds"
+          },
+          {
+            "feature": "new_order_slack_seconds"
+          }
+        ],
+        "op": "+"
+      },
+      {
+        "args": [
+          {
+            "feature": "delta_tardiness_seconds"
+          },
+          {
+            "feature": "new_order_slack_seconds"
+          }
+        ],
+        "op": "+"
+      }
+    ],
+    "op": "-"
+  },
+  "tree_hash": "096aeef404a2fb5707d177f49da8407087e6d96fe486f38813e8a6a28f2573e4",
+  "request": 85,
+  "origin": "shared G0",
+  "nodes": 7,
+  "depth": 2
+}

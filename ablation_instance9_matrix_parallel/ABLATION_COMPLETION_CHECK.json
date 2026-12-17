@@ -1,0 +1,78 @@
+{
+  "all_member_receipts_valid": true,
+  "member_requests": 5000,
+  "new_runs": 5,
+  "node_cap_pairs_identical_ordered_hash_and_Train_J": {
+    "B1/C1": false,
+    "B2/C2": true
+  },
+  "statistics": [
+    {
+      "G0_best": "80939.26222222222222222222222",
+      "cache_hits": 185,
+      "final_best": "42994.74888888888888888888889",
+      "improvement_percent": 46.880231288932485,
+      "max_observed_depth": 5,
+      "max_observed_nodes": 39,
+      "new_rollouts": 815,
+      "run": "A1",
+      "unique_trees": 815
+    },
+    {
+      "G0_best": "451684.8733333333333333333333",
+      "cache_hits": 208,
+      "final_best": "347821.1666666666666666666667",
+      "improvement_percent": 22.994727695921217,
+      "max_observed_depth": 5,
+      "max_observed_nodes": 39,
+      "new_rollouts": 792,
+      "run": "A2",
+      "unique_trees": 792
+    },
+    {
+      "G0_best": "80939.26222222222222222222222",
+      "cache_hits": 176,
+      "final_best": "51594.55555555555555555555556",
+      "improvement_percent": 36.25521886535056,
+      "max_observed_depth": 8,
+      "max_observed_nodes": 61,
+      "new_rollouts": 824,
+      "run": "B1",
+      "unique_trees": 824
+    },
+    {
+      "G0_best": "451684.8733333333333333333333",
+      "cache_hits": 225,
+      "final_best": "340793.5711111111111111111111",
+      "improvement_percent": 24.550590194413466,
+      "max_observed_depth": 8,
+      "max_observed_nodes": 63,
+      "new_rollouts": 775,
+      "run": "B2",
+      "unique_trees": 775
+    },
+    {
+      "G0_best": "80939.26222222222222222222222",
+      "cache_hits": 176,
+      "final_best": "51594.55555555555555555555556",
+      "improvement_percent": 36.25521886535056,
+      "max_observed_depth": 8,
+      "max_observed_nodes": 67,
+      "new_rollouts": 824,
+      "run": "C1",
+      "unique_trees": 824
+    },
+    {
+      "G0_best": "451684.8733333333333333333333",
+      "cache_hits": 225,
+      "final_best": "340793.5711111111111111111111",
+      "improvement_percent": 24.550590194413466,
+      "max_observed_depth": 8,
+      "max_observed_nodes": 63,
+      "new_rollouts": 775,
+      "run": "C2",
+      "unique_trees": 775
+    }
+  ],
+  "status": "PASS_ON_RECORDED_ARTIFACTS"
+}

@@ -1,0 +1,34 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "feature": "delta_tardiness_seconds"
+          },
+          {
+            "feature": "delta_distance_km"
+          }
+        ],
+        "op": "+"
+      },
+      {
+        "args": [
+          {
+            "feature": "delta_distance_km"
+          },
+          {
+            "feature": "delta_tardiness_seconds"
+          }
+        ],
+        "op": "+"
+      }
+    ],
+    "op": "+"
+  },
+  "tree_hash": "9cc61c31f89b7b777ad4c19d2953599c8d07d5973f4ef3f7446e82d76ad89795",
+  "request": 1,
+  "origin": "shared G0",
+  "nodes": 7,
+  "depth": 2
+}

@@ -1,0 +1,582 @@
+\documentclass[aspectratio=169]{beamer}
+\usepackage{fontspec,amsmath,booktabs,tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\setsansfont{DejaVu Sans}[ItalicFont={DejaVu Sans},ItalicFeatures={FakeSlant=0.2}]
+\definecolor{Navy}{HTML}{142D46}
+\definecolor{Teal}{HTML}{087D78}
+\definecolor{Ink}{HTML}{24394A}
+\definecolor{Mint}{HTML}{EAF6F4}
+\definecolor{Red}{HTML}{A03D38}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{frametitle}{fg=Navy,bg=white}
+\setbeamercolor{structure}{fg=Teal}
+\setbeamercolor{alerted text}{fg=Red}
+\setbeamercolor{footline}{fg=Teal,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{footline}{size=\scriptsize}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{frametitle}{\vspace{1.8mm}\insertframetitle\par\vspace{.7mm}{\color{Teal}\rule{\textwidth}{.45pt}}}
+\setbeamertemplate{footline}{\begin{beamercolorbox}[wd=\paperwidth,ht=2.8ex,dp=1.4ex,leftskip=8mm,rightskip=8mm]{footline}\insertsectionhead\hfill\insertframenumber\,/\,\inserttotalframenumber\end{beamercolorbox}}
+\setlength{\parskip}{.42em}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.20}
+\newcommand{\io}[2]{\textbf{Vào} #1\quad\textbf{Ra} #2\par}
+\newcommand{\kw}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\shortstep}[1]{\par\noindent\hangindent=1.05em\hangafter=0 #1\par}
+\newcommand{\pd}{\mathbin{\div_{\!p}}}
+\newcommand{\ex}{\textcolor{Teal}{\small Instance 9 · Train55 · E0/NEW · \(t=1200\,\mathrm{s}\)}\par}
+\newcommand{\fcode}[1]{{\small\texttt{\detokenize{#1}}}}
+\tikzset{flow/.style={draw=Teal,fill=Mint,rounded corners=2pt,align=center,minimum height=10mm,text width=27mm},
+         arrow/.style={-{Latex[length=2mm]},thick,draw=Teal},
+         stop/.style={draw=Teal,fill=Mint,rounded corners=2pt,minimum width=10mm,minimum height=6mm,inner sep=2pt},
+         lock/.style={stop,draw=Navy,fill=Navy,text=white},
+         bad/.style={stop,draw=Red,fill=white,text=Red},
+         gp/.style={circle,draw=Teal,fill=Mint,minimum size=5.7mm,inner sep=0pt},
+         highlight/.style={gp,draw=Red,text=Red},
+         every child node/.style={gp}}
+\begin{document}
+
+\begin{frame}[plain]
+\vfill
+{\color{Teal}\rule{17mm}{1.15pt}}\par
+{\fontsize{30}{35}\selectfont\bfseries\color{Navy} GP–DPDP\par}
+{\Large Biểu diễn và thuật toán giải\par}
+\vspace{1em}
+{\color{Teal}Genetic Programming cho bài toán lấy và giao hàng động\par}
+\vfill
+\end{frame}
+
+\section{A · Tổng quan}
+\begin{frame}{GP học hàm chấm điểm phép chèn}
+Mỗi 600 giây mô phỏng, bộ điều phối nhận các yêu cầu đã xuất hiện và trạng thái đội xe. Nó lần lượt thử chèn từng nhóm hàng vào các tuyến đang thực hiện.
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.8mm,font=\small]
+\node[flow] (a) {Trạng thái\\và nhóm hàng};
+\node[flow,right=of a] (b) {Sinh và lọc\\phép chèn};
+\node[flow,right=of b] (c) {Dự báo lịch\\và tính feature};
+\node[flow,right=of c] (d) {Cây GP chọn\\phép chèn};
+\draw[arrow] (a)--(b); \draw[arrow] (b)--(c); \draw[arrow] (c)--(d);
+\end{tikzpicture}
+\end{center}
+
+Cây biểu diễn hàm \(f_T:\mathbb R^5\to\mathbb R\). Điểm nhỏ được ưu tiên. Bộ chèn quy định thứ tự nhóm, miền vị trí được xét và các ràng buộc cứng.
+\end{frame}
+
+\begin{frame}{Offline Training và Online Solving}
+\begin{description}
+\item[Offline] Nhận dữ liệu Train, cấu hình mô phỏng, seed và giới hạn cây. Chạy rollout cho từng cá thể, dùng chi phí toàn rollout để tiến hóa và xuất một cây \(T^\star\).
+\item[Online] Nhận \(T^\star\), mạng nhà máy, đội xe và luồng yêu cầu được mở theo thời gian. Ở mỗi kỳ, xuất tuyến tương lai của từng xe và trạng thái chấp nhận cho các item mới được bố trí.
+\end{description}
+\[
+ T \ \longrightarrow\ \text{chuỗi quyết định}\
+ \longrightarrow\ \text{lịch thực thi}\ \longrightarrow\ J(T).
+\]
+Thay một quyết định có thể làm đổi tải, vị trí xe, hàng chờ dock và các phép chèn ở những kỳ sau.
+\end{frame}
+
+\section{B · Biểu diễn}
+\begin{frame}{Đơn gốc, item và nhóm hàng}
+Đơn gốc \(o=(\mathrm{id}_o,r_o,h_o,P_o,D_o,I_o)\) có giờ xuất hiện \(r_o\), hạn giao \(h_o\), nhà máy lấy/giao \(P_o,D_o\) và tập item \(I_o\).
+
+\begin{itemize}
+\item Mỗi item \(a\in I_o\) giữ ID riêng, mã đơn gốc và lượng \(q_a\in\{1,0.5,0.25\}\) pallet chuẩn theo ba cột số kiện của dữ liệu.
+\item Thời gian tính bằng giây từ đầu ngày. Nếu \(h_o<r_o\), cộng 86\,400 giây vào hạn.
+\item Nhóm \(g=(o,k,(a_1,\ldots,a_b),P_o,D_o)\) gom item lấy tại một visit và giao tại một visit. \(k\) đánh số nhóm trong đơn, bắt đầu từ 0.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Trạng thái xe và tuyến đang cam kết}
+\(V\) là tập xe. Mỗi xe \(v\) có sức chứa đồng nhất \(Q\), vị trí hoặc chặng đang đi, stack hàng \(B_v\), visit hiện tại nếu đang ở nhà máy và đích đã công bố kèm ETA.
+
+\[
+ u=(\ell,L^-,L^+),\qquad
+ R_v=(u_v^{\mathrm{cur}},F_v),\quad F_v=(u_{v,0},\ldots,u_{v,n_v-1}).
+\]
+\(\ell\) là nhà máy. Hai danh sách có thứ tự \(L^-,L^+\) lần lượt chỉ định dỡ và nạp. Xe dỡ trước khi nạp. \(u_v^{\mathrm{cur}}\) có thể rỗng khi xe đang đi.
+
+Snapshot \(S_t\) tại thời điểm \(t\) chứa item đã release, tải và tuyến của xe, trạng thái phục vụ, ma trận quãng đường/thời gian và thông tin dock.
+\end{frame}
+
+\begin{frame}{Solution, Candidate và Individual}
+\begin{description}
+\item[Solution] Kế hoạch \(\mathcal R=(R_v)_{v\in V}\) cùng tập item đã vào kế hoạch \(A\) tại một kỳ. Lời giải toàn instance là lịch thực thi sinh từ kế hoạch công bố qua các kỳ, gồm các lượt lấy/giao thực tế.
+\item[Candidate] \(c=(v,p,d,\mathcal R',\mathbf x,M')\). Xe \(v\), chỉ số chèn pickup \(p\), delivery \(d\), kế hoạch thử \(\mathcal R'\), vector feature \(\mathbf x\) và thống kê dự báo \(M'\).
+\item[Individual] Cây \(T\) mã hóa luật \(f_T\). Cùng một cây được gọi cho từng candidate khả thi của nhiều nhóm, xe và kỳ.
+\end{description}
+\end{frame}
+
+\begin{frame}{Một candidate thêm hai visit riêng}
+Với nhóm \(g\), tạo visit \(P_g\) nạp \((a_1,\ldots,a_b)\) và visit \(D_g\) dỡ \((a_b,\ldots,a_1)\). Hai visit được giữ riêng, kể cả tại cùng nhà máy.
+
+\[
+ F_v^+=\operatorname{insert}(F_v,p,P_g),\qquad
+ F_v'=\operatorname{insert}(F_v^+,d,D_g).
+\]
+Chỉ số bắt đầu từ 0. \(d>p\) và được tính sau khi đã chèn pickup. Visit hiện tại và thứ tự tương đối của mọi visit cũ được giữ.
+
+\begin{center}
+\begin{tikzpicture}[node distance=5mm]
+\node[lock] (a) {\(u_0\)};
+\node[stop,right=of a] (p) {\(P_g\)};
+\node[stop,right=of p] (q) {\(D_g\)};
+\node[stop,right=of q] (b) {\(u_1\)};
+\draw[arrow](a)--(p); \draw[arrow](p)--(q); \draw[arrow](q)--(b);
+\node[right=of b,font=\small] {\(p=1,\ d=2\)};
+\end{tikzpicture}
+\end{center}
+Ô navy chỉ đích đã công bố ở đầu tuyến.
+\end{frame}
+
+\begin{frame}{Cây nhị phân và ngữ nghĩa biểu thức}
+\begin{columns}[onlytextwidth,c]
+\column{.63\textwidth}
+\textbf{Terminal set.} Năm lá feature và hằng hữu hạn. Khi sinh hằng, lấy mẫu đều trên \([-2,2]\) rồi làm tròn 3 chữ số thập phân. Bộ kiểm cây nhận hằng có trị tuyệt đối tối đa \(10^{12}\).
+
+\textbf{Primitive set.} \(+,-,\times,\div_p\), mỗi phép nhận hai con có thứ tự.
+
+\textbf{Biểu thức.} Đọc đệ quy, đặt ngoặc tại mỗi nút. Ví dụ \(x_1-(x_4\div_p x_5)\).
+\column{.35\textwidth}
+\centering
+\begin{tikzpicture}[level distance=8mm,level 1/.style={sibling distance=16mm},level 2/.style={sibling distance=11mm}]
+\node[gp] {\(-\)} child {node {\(x_1\)}} child {node {\(\div_p\)} child{node {\(x_4\)}} child{node {\(x_5\)}}};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}{Feature quãng đường và trễ giao}
+\(M=(D_{\rm rem},L,W,(C_o)_o)\) tóm tắt kế hoạch trước chèn. \(M'\) dùng kế hoạch thử và tập \(A'=A\cup I_g\), với \(I_g\) là tập item của nhóm.
+
+\[
+ x_1=D_{\rm rem}'-D_{\rm rem}\quad[\mathrm{km}],\qquad
+ x_2=L'-L\quad[\mathrm{s}].
+\]
+\fcode{delta_distance_km} dùng \(D_{\rm rem}=\sum_{v\in V}\sum_{j=0}^{n_v-1}D(\ell_{v,j-1},\ell_{v,j})\).
+\(\ell_{v,j}\) là nhà máy visit \(j\), \(\ell_{v,-1}\) là vị trí hiện tại hoặc điểm xuất phát chặng đang đi. \(D\) tra ma trận km và bằng 0 trên đường chéo.
+
+\fcode{delta_tardiness_seconds} dùng \(L=\sum_{o\in O(A)}[C_o-h_o]_+\), với \([z]_+=\max(0,z)\), \(O(A)\) là các đơn có item trong \(A\), và \(C_o=\max_{a\in I_o\cap A} C_a\).
+\end{frame}
+
+\begin{frame}{Feature chờ dock, slack và sức chứa}
+\[
+ x_3=W'-W\quad[\text{xe}\cdot\mathrm{s}],\qquad
+ x_4=h_o-C'_o\quad[\mathrm{s}],\qquad
+ x_5=\min_j\left(Q-\sum_{a\in B_{v,j}}q_a\right)\quad[\text{pallet}].
+\]
+\fcode{delta_waiting_seconds}. \(W=\sum_u(s_u-a_u)\) trên các visit có trong dự báo toàn đội. \(s_u\) là giờ bắt đầu phục vụ và \(a_u\) là giờ đến.
+
+\fcode{new_order_slack_seconds}. Đo dư thời gian của đơn đang chèn, lấy item muộn nhất trong phần của đơn đã được bố trí sau chèn.
+
+\fcode{min_residual_capacity}. \(B_{v,j}\) là stack xe được thử, ở trạng thái đầu và sau từng thao tác còn lại. Mức nhỏ nhất cho biết tải đỉnh trên phần tuyến này.
+\end{frame}
+
+\begin{frame}{Thời điểm giao trong feature là giờ đến}
+\[
+ C_a=\begin{cases}
+  \text{giờ đến đã ghi nhận tại nhà máy giao}, & a\text{ đã giao},\\
+  \text{giờ đến dự báo của visit giao}, & a\text{ còn trong kế hoạch}.
+ \end{cases}
+\]
+Thời gian chờ và dỡ tại một visit ảnh hưởng đến giờ đến ở các visit sau. Hạn \(h_o\) được dùng trong slack và tardiness. Một phương án giao trễ vẫn có thể qua kiểm tra khả thi.
+
+\medskip
+Ba hiệu \(x_1,x_2,x_3\) dương nếu chi phí tương ứng tăng. Slack âm biểu thị trễ. Vector đi vào cây ở đơn vị gốc, với các phép toán có thể kết hợp đại lượng khác đơn vị.
+\end{frame}
+
+\section{C · Giải online}
+\begin{frame}[t]{Giải một instance bằng một cây cố định}
+\io{instance, cây hợp lệ \(T\), cấu hình mô phỏng}{lịch thực thi và \(J\) khi hợp lệ}
+\kw{Khởi tạo} mạng nhà máy, dock, xe và lịch release. Đặt bộ hẹn kỳ 600 s.
+
+\kw{Trong khi} hàng đợi sự kiện còn phần tử
+\shortstep{Tiến đến sự kiện kế tiếp, xử lý release, chạy xe hoặc phục vụ.}
+\shortstep{\kw{Nếu} đến kỳ, lấy \(S_t\), chạy \(\mathrm{Decide}(S_t,T)\), kiểm và thực thi.}
+\shortstep{Vượt giới hạn hoặc lỗi thực thi \(\Rightarrow\) rollout không có \(J\).}
+
+\kw{Kết thúc} khi hàng đợi rỗng. Kiểm tất cả item đã xuất hiện và đã giao, replay tính khả thi và đối chiếu điểm.
+
+Bộ hẹn vẫn tạo kỳ sau lần release cuối nếu còn yêu cầu mở.
+\end{frame}
+
+\begin{frame}[t]{Xử lý các nhóm theo hạn giao trước}
+\io{\(S_t,T\)}{kế hoạch công bố và các item được chấp nhận}
+\kw{Khởi tạo} \(\mathcal R\) từ snapshot. Tạo \(A\) từ item đã giao, đang chở hoặc có trong visit. Kiểm \((\mathcal R,A)\) và tính \(M\).
+
+\kw{Cho mỗi} đơn theo khóa (hạn giao, giờ release, ID đơn)
+\shortstep{Sắp item theo lượng giảm dần rồi ID tăng dần. Tạo nhóm next-fit.}
+\shortstep{Thêm vào nhóm hiện tại đến khi item kế vượt \(Q\), rồi mở nhóm mới.}
+\shortstep{Duyệt các nhóm theo thứ tự sinh, chèn tuần tự vào \(\mathcal R\).}
+
+Một item phải nằm nguyên khối và vừa một xe. Đơn có tổng lượng \(\le Q\) tạo đúng một nhóm. Nhóm đã vào \(A\) được bỏ qua. Nếu chỉ một phần nhóm có trong \(A\), báo lỗi.
+\end{frame}
+
+\begin{frame}[t]{Duyệt mọi cặp chèn trong hậu tố được sửa}
+\io{\(S_t,\mathcal R,A,M,g\)}{dòng candidate khả thi}
+Đặt \(s_v=1\) nếu có đích đã công bố và \(s_v=0\) nếu chưa có. \(n_v=|F_v|\).
+
+\kw{Cho mỗi} xe \(v\) theo ID tăng dần
+\shortstep{\kw{Cho} \(p=s_v,\ldots,n_v\), chèn \(P_g\) vào \(F_v\).}
+\shortstep{\quad\kw{Cho} \(d=p+1,\ldots,n_v+1\), chèn \(D_g\), tạo \(\mathcal R'\).}
+\shortstep{\quad Kiểm \((\mathcal R',A\cup I_g)\), rồi dự báo \(M'\) nếu khả thi.}
+\shortstep{\quad Tính \(\mathbf x\) từ \(M,M'\) và stack xe \(v\), phát candidate.}
+
+Với \(p\) cố định, lỗi capacity hoặc LIFO ở chính xe \(v\) tại một visit trước \(d\) cho phép bỏ các giá trị \(d\) lớn hơn. Các phép chèn đó lặp lại tiền tố đã gây lỗi.
+\end{frame}
+
+\begin{frame}[t]{Kiểm tra khả thi trên toàn đội xe}
+\io{\(S_t,\mathcal R',A'\)}{\(\mathrm{PASS}\) hoặc ràng buộc vi phạm}
+\kw{Khởi tạo} stack theo tải thực, kiểm sở hữu và tải đầu, ghi nhận item đã giao.
+
+\kw{Duyệt} mỗi xe từ visit hiện tại qua tuyến tương lai
+\shortstep{Kiểm visit đang phục vụ và nhà máy/ETA đích đã công bố.}
+\shortstep{Bỏ thao tác đã thực hiện của visit đang phục vụ.}
+\shortstep{\textbf{Dỡ} tại đúng nhà máy, đúng xe đã nạp và đúng đỉnh stack.}
+\shortstep{\textbf{Nạp} item hợp lệ, chưa nạp, đúng nhà máy. Kiểm tải \(\le Q\).}
+
+\kw{Kết thúc} với stack rỗng và tập đã giao đúng \(A'\). Kiểm đơn vừa xe không có nhiều lô pickup. Cổng công bố theo dõi thêm item pending, tentative, committed và delivered.
+\end{frame}
+
+\begin{frame}[t]{Dự báo lịch bằng hai hàng đợi ưu tiên}
+\io{snapshot và các tuyến thử}{giờ đến, giờ phục vụ, chờ, rời dock}
+\kw{Khởi tạo} heap sự kiện đến và heap thời điểm rảnh cho dock từng nhà máy. Giữ dock đang phục vụ đến lúc xong, dùng ETA cho xe đang đi.
+
+\kw{Lặp} đến khi hết lượt đến. Lấy sự kiện theo \((\max(t,a_u),a_u,\text{serial})\).
+\[
+ s_u=\max(a_u,b_\ell),\qquad
+ e_u=s_u+\tau_0+\tau_-\sum_{a\in L^-}q_a+\tau_+\sum_{a\in L^+}q_a.
+\]
+\(b_\ell\) là thời điểm rảnh sớm nhất tại nhà máy \(\ell\). \(\tau_0=1800\,\mathrm{s}\), \(\tau_-=\tau_+=240\,\mathrm{s/pallet}\).
+
+\kw{Cập nhật} dock rảnh tại \(e_u\). Nếu có visit tiếp theo tại \(\ell'\), đưa sự kiện \(e_u+\tau_{\ell,\ell'}\) vào heap, với \(\tau_{\ell,\ell'}\) là thời gian chạy.
+\end{frame}
+
+\begin{frame}[t]{Tính feature và đánh giá cây từ lá lên gốc}
+\io{\(S_t,c,M,M',T\)}{điểm \(f_T(\mathbf x)\)}
+\kw{Tính feature} bằng ba hiệu \(D_{\rm rem},L,W\), slack của đơn mới và mức trống nhỏ nhất của stack xe thử.
+
+\kw{Kiểm đầu vào} đúng schema năm biến. Chặn mọi giá trị hữu hạn trong \([-10^{12},10^{12}]\) ở đầu vào và sau phép toán.
+
+\kw{Duyệt hậu tự} nút cây. Lá trả về feature hoặc hằng, nút trong dùng hai kết quả con. Với \(a,b\) là giá trị hai con:
+\[
+ a\pd b=\begin{cases}a,& |b|\le 10^{-9},\\ a/b,& |b|>10^{-9}.\end{cases}
+\]
+NaN, vô cực hoặc lỗi số học làm hỏng toàn rollout. Phép chia bảo vệ có thể đổi thứ hạng khi mẫu số rất gần 0.
+\end{frame}
+
+\begin{frame}[t]{Giữ ứng viên tốt nhất, rồi mới chèn nhóm sau}
+\io{dòng candidate khả thi của \(g\)}{một cập nhật hoặc một nhóm chờ}
+\[
+ c^\star=\arg\min\nolimits_{\rm lex}\bigl(f_T(\mathbf x),\,\mathrm{id}_v,\,p,\,d\bigr).
+\]
+\kw{Duyệt} và giữ khóa nhỏ nhất. So điểm thực trực tiếp, dùng ba thành phần sau khi điểm bằng nhau. Có thể giữ một candidate tốt nhất trong khi duyệt.
+
+\kw{Nếu có} \(c^\star\), đặt \((\mathcal R,M)\gets(\mathcal R^\star,M^\star)\) và \(A\gets A\cup I_g\).\par
+\kw{Nếu rỗng}, giữ nhóm mở để thử ở kỳ sau và tiếp tục duyệt nhóm còn lại.
+
+\kw{Cuối kỳ} kiểm lại toàn kế hoạch, xuất tuyến tương lai và chấp nhận item mới đã vào \(A\). Thứ tự phục vụ mới hình thành từ \((p,d)\) qua các lần chèn.
+\end{frame}
+
+\section{D · Huấn luyện GP}
+\begin{frame}{Fitness là chi phí của lịch thực thi Train}
+\[
+ J=\frac{\sum_{v\in V}D_v}{|V|}
+ +\frac{10\,000}{3600}\sum_{o\in O}[C_o^{\rm real}-h_o]_+.
+\]
+\(D_v\) là tổng km xe \(v\) thực chạy. \(O\) là tập đơn gốc của partition. \(C_o^{\rm real}\) là giờ đến tại điểm giao của item cuối theo thời gian trong đơn \(o\).
+
+Mỗi cây nhận \(J_{\rm Train}\) sau khi giao đủ, qua contract v3, replay khả thi và bộ chấm độc lập khớp điểm. Mỗi partition chạy riêng từ đội xe khởi tạo với seed mô phỏng 0.
+
+\textbf{Điểm candidate} ra quyết định cục bộ. \textbf{Fitness} đo hệ quả của toàn bộ chuỗi quyết định, gồm quãng đường thực chạy và trễ giao cuối cùng.
+\end{frame}
+
+\begin{frame}[t]{Khởi tạo G0 bằng Ramped Half-and-Half}
+\io{seed 42, \(P=100\), giới hạn cấu trúc}{100 cây và trạng thái RNG}
+Vị trí \(j=0,\ldots,99\) nhận độ sâu đích tuần hoàn \(2,3,4\). \(j\) chẵn dùng Full, \(j\) lẻ dùng Grow.
+
+\begin{description}
+\item[Full] Bắt buộc dùng primitive trước độ sâu đích, rồi đặt terminal.
+\item[Grow] Trước độ sâu đích, dừng ở terminal với xác suất \(0.35\). Ở độ sâu đích luôn dùng terminal.
+\end{description}
+Mỗi terminal là feature với xác suất \(0.8\), còn lại là hằng. Feature và primitive chọn đều trong tập tương ứng. Thử tối đa 100 lần đến khi cây đạt đúng độ sâu đích và hợp giới hạn. Dùng Full dự phòng nếu hết lượt.
+\end{frame}
+
+\begin{frame}[t]{Tournament chọn từ các vị trí hợp lệ}
+\io{quần thể đã đánh giá Train}{cha mẹ và elite}
+\[
+ \operatorname{key}(T)=(J_{\rm Train}(T),\,N(T),\,\operatorname{AST}_{\rm can}(T)).
+\]
+\(N(T)\) là số nút, \(\operatorname{AST}_{\rm can}\) là chuỗi AST chuẩn hóa dùng để phá hòa. So \(J\) dưới dạng số thập phân.
+
+\kw{Lấy mẫu} 3 vị trí có hoàn lại từ danh sách hợp lệ đã xếp hạng. Giữ mẫu có khóa nhỏ nhất. Mẫu xuất hiện đầu thắng nếu khóa bằng nhau. Các vị trí có cùng kiểu gen vẫn tham gia riêng.
+
+\kw{Elitism} sao chép một cây đầu bảng sang vị trí 0. Với mỗi vị trí sau đó, chọn cha 1 trước. Chỉ chọn cha 2 nếu thực hiện crossover.
+\end{frame}
+
+\begin{frame}{Crossover thay một cây con của cha 1}
+\io{hai cây cha}{một con, hoặc cha 1 nếu hết lượt}
+Với xác suất \(0.8\), thử ghép. Chọn đều một nút nhận và một nút cho từ danh sách preorder, kể cả gốc. Thay nhánh nhận bằng nhánh cho.
+
+\begin{center}
+\begin{tikzpicture}[level distance=7.7mm,level 1/.style={sibling distance=12mm},level 2/.style={sibling distance=8mm},font=\small]
+\node[gp] at (0,0) {\(+\)} child {node {\(x_1\)}} child {node[highlight] {\(x_2\)}};
+\node[gp] at (2.7,0) {\(-\)} child {node {\(x_3\)}} child {node[highlight] {\(\times\)} child{node {\(x_4\)}} child{node {\(x_5\)}}};
+\node[gp] at (5.6,0) {\(+\)} child {node {\(x_1\)}} child {node[highlight] {\(\times\)} child{node {\(x_4\)}} child{node {\(x_5\)}}};
+\draw[arrow] (3.82,-.60)--(4.59,-.60);
+\node at (0,-2.03) {Cha 1};\node at (2.7,-2.03) {Cha 2};\node at (5.6,-2.03) {Cây con};
+\end{tikzpicture}
+\end{center}
+Thử tối đa 10 lần nếu vi phạm giới hạn. Nếu vẫn không có con hợp lệ, giữ cha 1.
+\end{frame}
+
+\begin{frame}{Mutation sinh một nhánh Grow mới}
+\io{cây sau bước crossover hoặc bản sao cha 1}{cây sau mutation}
+Thử mutation với xác suất \(0.3\), sau quyết định crossover. Chọn đều một nút ở độ sâu \(h\). Sinh nhánh Grow có độ sâu tối đa \(\min(2,H_{\max}-h)\), với \(H_{\max}\) là trần của run.
+
+\begin{center}
+\begin{tikzpicture}[level distance=7.6mm,level 1/.style={sibling distance=14mm},level 2/.style={sibling distance=9mm},font=\small]
+\node[gp] at (0,0) {\(+\)} child {node[highlight] {\(x_1\)}} child {node {\(x_2\)}};
+\node[gp] at (4.4,0) {\(+\)} child {node[highlight] {\(-\)} child{node {\(x_3\)}} child{node {\(0.7\)}}} child {node {\(x_2\)}};
+\draw[arrow] (1.25,-.6)--(3,-.6);
+\node at (0,-2.16) {Trước};\node at (4.4,-2.16) {Sau};
+\end{tikzpicture}
+\end{center}
+Tối đa 10 lần thử rồi giữ cây đầu vào nếu thất bại. Reproduction giữ cha 1 khi cả hai phép biến đổi đều không được gọi.
+\end{frame}
+
+\begin{frame}{Giới hạn cấu trúc áp dụng ở từng phép sinh}
+\begin{itemize}
+\item Gốc ở depth 0. Mỗi nút trong có đúng hai con. Lá phải là feature thuộc whitelist hoặc hằng hữu hạn trong miền đã quy định.
+\item Trần cấu hình của evaluator NEW là depth 8. Trần số nút tùy run, trong khoảng 1 đến 63 hoặc không đặt trần riêng.
+\item Cây nhị phân có depth \(H\) chứa tối đa \(2^{H+1}-1\) nút. Depth 5 cho tối đa 63 nút, depth 8 cho tối đa 511 nút.
+\item Kiểm cấu trúc khi sinh, sau biến đổi và khi nạp cây. Cây sai arity, terminal hoặc vượt trần bị loại ở bước kiểm tương ứng.
+\end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Tiến hóa G0–G9, chốt cây trước Test}
+\io{Train, cấu hình, seed và quy tắc chọn cuối}{\(T^\star\) và Test của cây cố định}
+\kw{Khởi tạo} \(G_0\). \kw{Với} \(k=0,\ldots,9\)
+\shortstep{Đánh giá từng vị trí bằng rollout Train hoặc cache đúng giao thức.}
+\shortstep{Ghi cá thể hợp lệ và \(J_{\rm Train}\). Nếu cả thế hệ rỗng hợp lệ, dừng lỗi.}
+\shortstep{Nếu \(k<9\), sinh \(G_{k+1}\) bằng elite, tournament và biến đổi.}
+\kw{Sau G9} gom cây hợp lệ khác AST trên tất cả thế hệ. Áp dụng quy tắc chọn đã khóa rồi chạy Test.
+
+Lượt đầy đủ có 1\,000 vị trí và 9 bước sinh. Lỗi hoặc timeout cho \(J\) rỗng. Các giới hạn gồm 604\,800 s mô phỏng, 600 s wall mỗi quyết định, 3\,600 s wall mỗi rollout và 3\,660 s guard của runner.
+\end{frame}
+
+\begin{frame}{Hai quy tắc chọn cây cuối}
+\textbf{Top-5 Validation · Instance 9 r06.} Lấy 5 cây hợp lệ khác AST đầu bảng Train. Đánh giá Validation rồi chọn theo
+\[
+  (J_{\rm Valid},J_{\rm Train},N,\operatorname{AST}_{\rm can}).
+\]
+Runner dừng lỗi nếu một cây trong shortlist có Validation không hợp lệ.
+
+\textbf{Best Train · Instance 9 r05 Train75 và Instance 10 r02.} Chọn trực tiếp cây hợp lệ nhỏ nhất theo
+\[
+  (J_{\rm Train},N,\operatorname{AST}_{\rm can}).
+\]
+Ablation A1–C2 dùng Best Train. Cây được chốt trước Test. Trong phân tích E1 trên r06, Best Train và mở rộng shortlist đến 50 cùng chọn một cây.
+\end{frame}
+
+\begin{frame}{Các cấu hình Pop100 theo thực nghiệm}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Thực nghiệm & Train/Valid/Test & Depth & Nút & Chọn cuối\\
+\midrule
+Inst. 9 r06 (OLD) & 55/20/25 & 5 & 63 & Top-5 Valid\\
+Inst. 9 r05 (NEW) & 75/0/25 & 8 & --- & Best Train\\
+Inst. 10 r02 & 75/0/25 & 8 & --- & Best Train\\
+A1/A2 (NEW) & 55 hoặc 75/0/25 & 5 & 63 & Best Train\\
+C1/C2 (NEW) & 55 hoặc 75/0/25 & 8 & 63 & Best Train\\
+C1/C2 (NEW) & 55 hoặc 75/0/25 & 8 & --- & Best Train\\
+\bottomrule
+\end{tabular}
+\normalsize
+
+Dấu gạch ở cột nút chỉ cấu hình không đặt trần nút riêng. C2 dùng lại r05 Instance 9. Train75 Instance 9 ghép Train55 và Valid20 lịch sử. Instance 10 lấy 75 đơn đầu theo thứ tự thời gian.
+\end{frame}
+
+\begin{frame}{Từ huấn luyện đa instance đến Pop100}
+\begin{itemize}
+\item \textbf{V2 đa instance.} Fitness là trung bình đều của \(J_{\rm GP}(i)/J_{\rm VNSME}(i)\) trên Train \(i\in\{2,3,4,5\}\). \(J_{\rm GP}(i)\) và \(J_{\rm VNSME}(i)\) là điểm hai policy trên instance \(i\). Chọn cuối bằng Validation trên instance 6.
+\item V2 dùng trần 4/31, hai cây mồi \(x_1\) và \(x_1+x_2\), rồi các cây ngẫu nhiên. Lỗi rollout có penalty fitness \(10^{15}\), với \(J\) benchmark rỗng.
+\item \textbf{Các runner 100 đơn.} Pop10 và Pop50 là các cấu hình trước Pop100 trên Instance 9. Dòng này dùng \(J_{\rm Train}\) thô, khởi tạo Full/Grow theo tầng và loại các cá thể không có \(J\) hợp lệ.
+\item \textbf{Sau r06.} Dòng Train75 chuyển sang Best Train. R04 là mốc đo orchestration cũ của Instance 9, r05 dùng fast runner.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Evaluator NEW giảm kiểm tra lặp trong mỗi nhóm}
+\begin{itemize}
+\item OLD kiểm khả thi từng cặp. NEW dùng lại metadata của tập item bất biến trong một nhóm và bỏ nhánh có cùng tiền tố lỗi. NEW cũng tránh cộng lại các tổng dỡ/nạp trong dự báo lịch.
+\item Fast runner dùng process pool, ưu tiên rollout dự kiến lâu. Coordinator ghi kết quả theo thứ tự vị trí cá thể, để thứ tự worker hoàn thành không chi phối tiến hóa.
+\item E0 ghi nhận 3 cặp hoàn tất khớp, trong đó có một cây lặp; một cặp khác chỉ khớp trên tiền tố đã quan sát. Phạm vi đối chiếu là Train55 và các cây trong miền cấu trúc chung.
+\end{itemize}
+\end{frame}
+
+\section{E · Ví dụ từ decision trace}
+\begin{frame}{Kỳ 1\,200 s có một item mới cần bố trí}
+\ex
+Cây được chọn của r06 được replay trong E0 với evaluator NEW. Đơn \(o\) có một item 0.25 pallet, release 1\,099 s, hạn 15\,499 s, lấy tại I và giao tại J.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Xe & Điểm gốc & Tuyến tương lai & Hàng liên quan\\
+\midrule
+\(V_1,V_2,V_3\) & A, B, C & rỗng & ---\\
+\(V_4\) & D & \(E^+\longrightarrow F^-\) & \(\alpha\)\\
+\(V_5\) & G & \(H^+\longrightarrow F^-\) & \(\beta\), 1 pallet\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tải thực của năm xe đều rỗng, \(Q=15\). E và H là đích đã công bố. \(+\) chỉ lấy, \(-\) chỉ giao. Chữ cái là bí danh của nhà máy trong trace.
+\end{frame}
+
+\begin{frame}{Đưa giao cũ lên trước giao mới làm vướng LIFO}
+\ex
+\begin{center}
+\begin{tikzpicture}[node distance=5mm,font=\small]
+\node[anchor=east] at (-.65,0) {Trước};
+\node[lock] (h0) {\(H^+\)};
+\node[stop,right=of h0] (f0) {\(F^-\)};
+\draw[arrow] (h0)--(f0);
+\node[anchor=east] at (-.65,-.92) {\((1,2)\)};
+\node[lock] (h1) at (0,-.92) {\(H^+\)};
+\node[stop,right=of h1] (i1) {\(I^+\)};
+\node[stop,right=of i1] (j1) {\(J^-\)};
+\node[stop,right=of j1] (f1) {\(F^-\)};
+\draw[arrow](h1)--(i1); \draw[arrow](i1)--(j1); \draw[arrow](j1)--(f1);
+\node[right=of f1] {Khả thi};
+\node[anchor=east] at (-.65,-1.84) {\((1,3)\)};
+\node[lock] (h2) at (0,-1.84) {\(H^+\)};
+\node[stop,right=of h2] (i2) {\(I^+\)};
+\node[bad,right=of i2] (f2) {\(F^-\)};
+\node[stop,right=of f2] (j2) {\(J^-\)};
+\draw[arrow](h2)--(i2); \draw[arrow](i2)--(f2); \draw[arrow](f2)--(j2);
+\node[right=of j2,text=Red] {Loại tại F};
+\end{tikzpicture}
+\end{center}
+\(V_5\) thử \((1,2),(1,3),(2,3)\). Với \((1,3)\), item của \(o\) nằm trên \(\beta\) tại F, nên chưa thể dỡ \(\beta\). \(V_4\) có cùng ba cặp và cũng loại \((1,3)\). Ba xe còn lại chỉ có \((0,1)\).
+\end{frame}
+
+\begin{frame}{Tính năm feature cho phương án \(V_5,(1,2)\)}
+\ex
+\[
+\begin{array}{rll}
+x_D&=46.99999999999999-47.0 \simeq -7.11\times10^{-15}&\mathrm{km}\\
+x_L&=0-0=0&\mathrm{s}\\
+x_W&=0-0=0&\text{xe}\cdot\mathrm{s}\\
+x_S&=15499-8328=7171&\mathrm{s}\\
+x_Q&=15-(1+0.25)=13.75&\text{pallet}
+\end{array}
+\]
+Hai kế hoạch đều không có trễ giao hoặc chờ dock trong dự báo kỳ này. \(8\,328\) s là giờ đến J. Tải đỉnh đạt sau khi nạp item ở I trong lúc vẫn chở \(\beta\).
+\end{frame}
+
+\begin{frame}{Cây thật của r06 cho điểm bảy ứng viên}
+\ex
+Cây 23 nút, depth 5. Viết \(x_D,x_L,x_W,x_S,x_Q\) lần lượt cho năm feature \(x_1,\ldots,x_5\).
+\[
+ f_T(\mathbf x)=
+ \bigl(x_Lx_L-(x_S+x_Q)\bigr)
+ -\Bigl[\bigl(x_S+(0.783-(x_L+x_L))\bigr)
+ \pd \bigl((x_L-x_W)x_Q-x_D\bigr)\Bigr].
+\]
+Với \(V_5,(1,2)\), mẫu bằng \(7.11\times10^{-15}\) theo độ chính xác lưu trong trace. Phép chia bảo vệ trả tử số \(7171.783\), nên
+\[
+ f_T=-(7171+13.75)-7171.783=-14\,356.533.
+\]
+\end{frame}
+
+\begin{frame}{Điểm thấp nhất chọn \(V_5\), pickup 1, delivery 2}
+\ex
+\centering
+\small
+\begin{tabular}{@{}lcrrrrrr@{}}
+\toprule
+Xe & \((p,d)\) & \(x_D\) & \(x_L\) & \(x_W\) & \(x_S\) & \(x_Q\) & \(f_T\)\\
+\midrule
+\(\mathbf{V_5}\) & \((1,2)\) & \(\simeq0\) & 0 & 0 & 7\,171 & 13.75 & \(\mathbf{-14\,356.53}\)\\
+\(V_2\) & \((0,1)\) & 3.5 & 0 & 0 & 12\,019 & 14.75 & \(-8\,599.53\)\\
+\(V_1\) & \((0,1)\) & 37.9 & 0 & 0 & 7\,891 & 14.75 & \(-7\,697.52\)\\
+\(V_3\) & \((0,1)\) & 2.7 & 0 & 0 & 12\,115 & 14.75 & \(-7\,642.42\)\\
+\(V_4\) & \((2,3)\) & 3.0 & 0 & 0 & 6\,835 & 14.00 & \(-4\,570.41\)\\
+\(V_5\) & \((2,3)\) & 3.0 & 0 & 0 & 4\,723 & 14.00 & \(-3\,162.41\)\\
+\(V_4\) & \((1,2)\) & 0.1 & 0 & 0 & 9\,271 & 13.75 & \(83\,433.08\)\\
+\bottomrule
+\end{tabular}
+
+\raggedright\normalsize
+Quyết định công bố \(H^+\to I^+\to J^-\to F^-\) cho \(V_5\) và chấp nhận item mới. Kỳ này xét 9 cặp, loại 2, chấm 7.
+\end{frame}
+
+\section{F · Phân tích}
+\begin{frame}{Số cặp chèn tăng bậc hai theo độ dài tuyến}
+Với \(m_v=n_v-s_v+1\) vị trí pickup và mỗi pickup cho \(n_v+1-p\) vị trí giao:
+\[
+ C_g=\sum_{v\in V}\sum_{p=s_v}^{n_v}(n_v+1-p)
+     =\sum_{v\in V}\frac{m_v(m_v+1)}{2}.
+\]
+Sinh chỉ số có chi phí \(\Theta(C_g)\). Dựng một kế hoạch thử sao chép tuyến xe được đổi và ánh xạ đội xe, tốn \(O(n_v+|V|+1)\). NEW vẫn đếm các cặp bỏ qua do prefix, nhưng tiết kiệm sao chép và kiểm tra tương ứng.
+
+Nếu \(n_v\le n\) với mọi xe, có \(O(|V|(n+1)^2)\) cặp cho một nhóm. Tính lại theo tuyến hiện hành khi sang nhóm sau.
+\end{frame}
+
+\begin{frame}{Kiểm kế hoạch và dự báo chi phối chi phí mỗi cặp}
+Gọi \(U\) là tổng visit, \(K\) là tổng item được kiểm và thao tác trên tuyến, \(B\) là cỡ lớn nhất của stack hoặc danh sách nạp tại visit hiện tại và \(b_{\max}\) là số dock lớn nhất tại một nhà máy. Gọi \(D_{\rm dock}\) là tổng số dock cần khởi tạo.
+
+\begin{itemize}
+\item Kiểm kế hoạch toàn đội có cận \(O(|V|+U+K(1+B))\), kể cả các lần tính lại tải từ stack.
+\item Dự báo dùng heap xe và heap dock. Cận \(O(D_{\rm dock}+K+U(1+\log(1+|V|)+\log(1+b_{\max})))\), cộng chi phí duyệt đội xe.
+\item Tổng hợp metric và trích feature đi qua tuyến/item. Riêng residual có thể tốn \(O(U_v+K_v(1+B))\) trên xe \(v\), với \(U_v,K_v\) là số visit và thao tác của xe đó.
+\item Cây \(N\) nút cần \(\Theta(N)\) thời gian và \(O(H+1)\) stack ở depth \(H\). Chỉ candidate qua kiểm tra mới được dự báo và chấm.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Chi phí huấn luyện là tổng chi phí các rollout}
+Mỗi kỳ cộng chi phí snapshot, gom nhóm, kiểm cuối và các cặp thử. Một rollout cộng chi phí mọi kỳ, các sự kiện mô phỏng và replay/chấm điểm.
+
+\[
+ \text{Công việc Train}\ \approx\ \sum_{T\in\mathcal U} C_{\rm roll}(T)
+       + C_{\rm GP} + C_{\rm cache}.
+\]
+\(\mathcal U\) là tập cây thực sự phải rollout Train, \(C_{\rm roll}(T)\) gồm mô phỏng và kiểm, \(C_{\rm GP}\) là chi phí sinh/xếp cây, \(C_{\rm cache}\) gồm tra cứu và điều phối. Retry giám sát có thể thêm lượt thực thi.
+
+Cây khác nhau tạo những tuyến và số kỳ khác nhau. Cache giảm số rollout lại, còn song song hóa giảm wall time tùy tải và phân bố thời lượng.
+\end{frame}
+
+\begin{frame}{Phép đo 32 cây minh họa chi phí điều phối}
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Thiết kế & Worker & Wall time (s)\\
+\midrule
+Runner R04 & 8 & 149.79\\
+Process pool, lịch theo vị trí & 16 & 148.04\\
+Process pool, ưu tiên cây chạy lâu & 16 & 111.43\\
+\bottomrule
+\end{tabular}
+\end{center}
+Phép đo dự án ngày 27/11/2026 dùng cùng 32 cây G0 khác AST trên Instance 9, cache rỗng. Wall time gồm khởi động worker, kiểm tra và ghi checkpoint, cùng retry nếu có.
+
+Các số đo thuộc nhóm cây được benchmark. Cận lý thuyết ở các slide trước mô tả chi phí theo độ dài tuyến, số thao tác và kích thước cây.
+\end{frame}
+
+\begin{frame}{Phạm vi quyết định và giới hạn bằng chứng}
+\begin{itemize}
+\item Cây cho luật có thể đọc dưới dạng biểu thức. Bộ kiểm tải và LIFO tạo ràng buộc trước xếp hạng. Dự báo dock đưa tương tác giữa các xe vào feature.
+\item Chèn tham lam cố định thứ tự nhóm và các visit cũ. Hệ quả là kết quả phụ thuộc vào các lần chèn sớm, dự báo lịch và lựa chọn terminal.
+\item Các điểm nghẽn gồm số cặp tăng bậc hai, kiểm toàn đội và dự báo cho từng cặp khả thi. Dự báo giữ tuyến cố định trong phép thử, dùng lịch đến và dock tại snapshot.
+\item Test25 của Instance 9 đã được dùng trong phân tích thăm dò. Kết quả theo một seed và các ca E0 đã quan sát giới hạn phạm vi kết luận về tổng quát hóa và tương đương evaluator.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Ablation scope: 2x2}
+A1/A2: depth5 (theoretical63 nodes); C1/C2: depth8 (theoretical511 nodes).\\
+Three new runs plus historical C2 reuse. Seed42 and exploratory Test25 only.\\
+Two originally executed auxiliary node-cap controls were removed from the main study on2026-12-03.
+\end{frame}
+\end{document}
+

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="806.4pt" height="453.6pt" viewBox="0 0 806.4 453.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-03T02:45:42.684390</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 453.6 
+L 806.4 453.6 
+L 806.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 241.7184 238.14 
+Q 295.5456 238.14 347.863454 238.14 
+" style="fill: none; stroke: #a84b0b; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 343.463454 235.94 
+L 347.863454 238.14 
+L 343.463454 240.34 
+z
+" style="fill: #a84b0b; stroke: #a84b0b; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 457.0272 238.14 
+Q 510.8544 238.14 563.172254 238.14 
+" style="fill: none; stroke: #a84b0b; stroke-width: 1.35; stroke-linecap: round"/>
+    <path d="M 558.772254 235.94 
+L 563.172254 238.14 
+L 558.772254 240.34 
+z
+" style="fill: #a84b0b; stroke: #a84b0b; stroke-width: 1.35; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 140.379725 271.074286 
+L 235.402675 271.074286 
+Q 242.579635 271.074286 242.579635 266.099319 
+L 242.579635 210.180681 
+Q 242.579635 205.205714 235.402675 205.205714 
+L 140.379725 205.205714 
+Q 133.202765 205.205714 133.202765 210.180681 
+L 133.202765 266.099319 
+Q 133.202765 271.074286 140.379725 271.074286 
+z
+" clip-path="url(#p6b3cf3a2f7)" style="fill: #fff0e2; stroke: #a84b0b; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 355.688525 271.074286 
+L 450.711475 271.074286 
+Q 457.888435 271.074286 457.888435 266.099319 
+L 457.888435 210.180681 
+Q 457.888435 205.205714 450.711475 205.205714 
+L 355.688525 205.205714 
+Q 348.511565 205.205714 348.511565 210.180681 
+L 348.511565 266.099319 
+Q 348.511565 271.074286 355.688525 271.074286 
+z
+" clip-path="url(#p6b3cf3a2f7)" style="fill: #e7f6ee; stroke: #166847; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 570.997325 271.074286 
+L 666.020275 271.074286 
+Q 673.197235 271.074286 673.197235 266.099319 
+L 673.197235 210.180681 
+Q 673.197235 205.205714 666.020275 205.205714 
+L 570.997325 205.205714 
+Q 563.820365 205.205714 563.820365 210.180681 
+L 563.820365 266.099319 
+Q 563.820365 271.074286 570.997325 271.074286 
+z
+" clip-path="url(#p6b3cf3a2f7)" style="fill: #fff0e2; stroke: #a84b0b; stroke-width: 1.25; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173149" x="187.8912" y="171.447131" transform="rotate(-0 187.8912 171.447131)">Subtree cũ</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a84b0b" x="187.8912" y="242.556016" transform="rotate(-0 187.8912 242.556016)">C</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173149" x="403.2" y="171.807209" transform="rotate(-0 403.2 171.807209)">Grow trả leaf</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #166847" x="403.2" y="242.556016" transform="rotate(-0 403.2 242.556016)">T</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173149" x="618.5088" y="171.568303" transform="rotate(-0 618.5088 171.568303)">Subtree mới</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #a84b0b" x="618.5088" y="242.556016" transform="rotate(-0 618.5088 242.556016)">T</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173149" x="403.2" y="340.573648" transform="rotate(-0 403.2 340.573648)">Cây con có cùng depth và nodes ở ca này. Giới hạn run A1: depth ≤ 5, nodes ≤ 63.</text>
+   </g>
+  </g>
+  <g id="line2d_1">
+   <path d="M 44.352 72.576 
+L 762.048 72.576 
+" style="fill: none; stroke: #dfe7ee; stroke-linecap: square"/>
+  </g>
+  <g id="text_8">
+   <text style="font-weight: 700; font-size: 23px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #173149" x="44.352" y="30.8448" transform="rotate(-0 44.352 30.8448)">Subtree mutation · A1 G8/M5</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485c70" x="44.352" y="59.8752" transform="rotate(-0 44.352 59.8752)">Grow tạo leaf T cho recipient path 0.0.1 trong cây cha G7/M74</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #485c70" x="44.352" y="425.0232" transform="rotate(-0 44.352 425.0232)">Nguồn: E2.3 / A1 G7/M74 → G8/M5</text>
+  </g>
+  <g id="text_11">
+   <text style="font-weight: 700; font-size: 8.5px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #165580" x="762.048" y="425.0232" transform="rotate(-0 762.048 425.0232)">GP–DPDP</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p6b3cf3a2f7">
+   <rect x="44.352" y="83.916" width="717.696" height="308.448"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "feature": "delta_waiting_seconds"
+                  }
+                ],
+                "op": "+"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_distance_km"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ],
+                "op": "/"
+              }
+            ],
+            "op": "/"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "min_residual_capacity"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ],
+                "op": "+"
+              },
+              {
+                "args": [
+                  {
+                    "const": 0.884
+                  },
+                  {
+                    "const": 0.402
+                  }
+                ],
+                "op": "/"
+              }
+            ],
+            "op": "*"
+          }
+        ],
+        "op": "-"
+      },
+      {
+        "args": [
+          {
+            "feature": "delta_distance_km"
+          },
+          {
+            "args": [
+              {
+                "feature": "delta_tardiness_seconds"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "feature": "delta_waiting_seconds"
+                  }
+                ],
+                "op": "+"
+              }
+            ],
+            "op": "*"
+          }
+        ],
+        "op": "-"
+      }
+    ],
+    "op": "-"
+  },
+  "tree_hash": "bbc525d933d428f5fc385ef72b88c2606a2617df16b13ebf7b10026ca0065e5f",
+  "request": 42,
+  "origin": "shared G0",
+  "nodes": 23,
+  "depth": 4
+}

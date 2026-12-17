@@ -1,0 +1,158 @@
+{
+  "format": "dpdp-gp-tree-v1",
+  "tree": {
+    "op": "+",
+    "args": [
+      {
+        "op": "-",
+        "args": [
+          {
+            "feature": "delta_tardiness_seconds"
+          },
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ]
+              },
+              {
+                "const": -1.358
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "-",
+        "args": [
+          {
+            "op": "/",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "op": "+",
+                    "args": [
+                      {
+                        "feature": "delta_distance_km"
+                      },
+                      {
+                        "feature": "delta_distance_km"
+                      }
+                    ]
+                  },
+                  {
+                    "op": "*",
+                    "args": [
+                      {
+                        "feature": "delta_tardiness_seconds"
+                      },
+                      {
+                        "feature": "min_residual_capacity"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "feature": "delta_distance_km"
+              }
+            ]
+          },
+          {
+            "op": "-",
+            "args": [
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "feature": "min_residual_capacity"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "feature": "min_residual_capacity"
+                  },
+                  {
+                    "op": "+",
+                    "args": [
+                      {
+                        "const": 1.432
+                      },
+                      {
+                        "feature": "delta_tardiness_seconds"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expression": "((delta_tardiness_seconds - ((new_order_slack_seconds / delta_distance_km) + -1.358)) + ((((delta_distance_km + delta_distance_km) * (delta_tardiness_seconds * min_residual_capacity)) / delta_distance_km) - ((min_residual_capacity * delta_distance_km) - (min_residual_capacity * (1.432 + delta_tardiness_seconds)))))",
+  "tree_sha256": "e6f01a36df3bd65c7bb131a77a078f2583e3a9ca48508bec7519f301ade83fba",
+  "primitives": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "features": [
+    {
+      "name": "delta_distance_km",
+      "unit": "km, all vehicles"
+    },
+    {
+      "name": "delta_tardiness_seconds",
+      "unit": "seconds, original orders, all vehicles"
+    },
+    {
+      "name": "delta_waiting_seconds",
+      "unit": "vehicle-seconds, all vehicles"
+    },
+    {
+      "name": "new_order_slack_seconds",
+      "unit": "seconds, due minus latest admitted original-order arrival"
+    },
+    {
+      "name": "min_residual_capacity",
+      "unit": "standard-pallet quantity, selected vehicle remaining route"
+    }
+  ],
+  "numeric_policy": {
+    "epsilon": 1e-09,
+    "protected_division": "return numerator if abs(denominator)<=epsilon",
+    "saturation": 1000000000000.0,
+    "nonfinite": "raise NumericTreeError; invalidate entire rollout"
+  },
+  "limits": {
+    "max_depth": 8,
+    "max_nodes": null
+  },
+  "nodes": 27,
+  "depth": 5,
+  "training": {
+    "generation": 7,
+    "member": 59,
+    "protocol_sha256": "8dd60fe3c553a5b94be33e57925baa5b70de5fbb4bcc9014904e2d8dd70b4406",
+    "origin": "deterministic GP breeding"
+  }
+}

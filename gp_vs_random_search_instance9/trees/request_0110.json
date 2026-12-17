@@ -1,0 +1,21 @@
+{
+  "tree": {
+    "op": "/",
+    "args": [
+      {
+        "feature": "delta_distance_km"
+      },
+      {
+        "feature": "delta_tardiness_seconds"
+      }
+    ]
+  },
+  "tree_hash": "de40a85f04a19b2651228587815b023ab766328a396702430c7b9b566f40b2a6",
+  "request": 110,
+  "origin": "independent RS",
+  "target_depth": 1,
+  "method": "Full",
+  "nodes": 3,
+  "depth": 1,
+  "seed": 42
+}

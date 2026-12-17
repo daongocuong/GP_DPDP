@@ -55,9 +55,10 @@ def visit(m, factory, pickups=(), deliveries=()):
     return v
 
 
-def ranked_policy():
+def ranked_policy(profile_feasibility=True):
     from dpdp_gp import Node, TreeRanker
-    return InsertionPolicy(TreeRanker(Node('feature', 'delta_distance_km')))
+    return InsertionPolicy(TreeRanker(Node('feature', 'delta_distance_km')),
+                           profile_feasibility=profile_feasibility)
 
 
 def enumerate_for(m, group):
@@ -102,6 +103,46 @@ class InsertionTests(unittest.TestCase):
                 self.assertGreater(stats['reasons'][reason], 0)
                 self.assertEqual(stats['forecasted'], len(found))
                 self.assertEqual(stats['examined'], stats['forecasted']+stats['rejected'])
+
+    def test_prefix_rejection_matches_checking_every_delivery_position(self):
+        # The locked pickup of a is followed by a nested pickup/delivery of b.
+        # Delivering c while b is on top fails, but delivering it later can work.
+        for quantity in (1, 15):
+            with self.subTest(quantity=quantity):
+                model = make(2)
+                order(model, 'a', quantity=quantity)
+                order(model, 'b', pickup='R', delivery='S')
+                order(model, 'c', pickup='X', delivery='Y')
+                vehicle = next(iter(model.vehicles))
+                # For a full load, b must be served after unloading a.
+                route = [visit(model, 'P', ['a']), visit(model, 'Q', deliveries=['a'])]
+                offset = 1 if quantity == 1 else 2
+                route[offset:offset] = [visit(model, 'R', ['b']), visit(model, 'S', deliveries=['b'])]
+                vehicle.next_visits = route
+                group = Group('c', 0, ('c',), 'X', 'Y', 10000, 0)
+                original_check = Snapshot.check
+
+                def exhaustive_check(snapshot, plans, admitted, profile=None):
+                    try:
+                        original_check(snapshot, plans, admitted, profile=profile)
+                    except Infeasible as exc:
+                        # Without a prefix witness the enumerator must check the next pair.
+                        exc.future_index = None
+                        raise
+
+                with patch.object(Snapshot, 'check', autospec=True, side_effect=exhaustive_check) as slow:
+                    expected, counts = enumerate_for(model, group)
+                with patch.object(Snapshot, 'check', autospec=True, side_effect=original_check) as fast:
+                    actual, observed = enumerate_for(model, group)
+                self.assertEqual(actual, expected)  # ordered candidates, routes, features and forecasts
+                for key in ('examined', 'rejected', 'forecasted', 'reasons', 'examples'):
+                    self.assertEqual(observed[key], counts[key])
+                self.assertEqual(slow.call_count, counts['examined'])
+                self.assertLess(fast.call_count, slow.call_count)
+                if quantity == 1:
+                    keys = [candidate.tie_key for candidate in actual]
+                    self.assertNotIn((vehicle.id, 1, 3), keys)
+                    self.assertIn((vehicle.id, 1, 4), keys)
 
     def test_single_fit_order_all_items_one_vehicle(self):
         m = make(2)
@@ -152,15 +193,49 @@ class InsertionTests(unittest.TestCase):
         self.assertEqual(outputs[0][0]['vehicle'], 'V_1')
         self.assertEqual((outputs[0][0]['pickup_index'], outputs[0][0]['delivery_index']), (0, 1))
 
+    def test_capacity_delivery_elision_preserves_baseline_choice_and_routing(self):
+        # Golden output captured with the pre-optimization validator.
+        m = make(2)
+        order(m, 'a', quantity=3)
+        order(m, 'b', pickup='R', delivery='S', quantity=2)
+        policy = ranked_policy()
+        raw = policy.decide(m)
+        chosen = [(row['order'], row['vehicle'], row['pickup_index'], row['delivery_index'])
+                  for row in policy.decisions[0]['chosen']]
+        self.assertEqual(policy.decisions[0]['examined'], 9)
+        self.assertEqual((policy.decisions[0]['feasible'], policy.decisions[0]['rejected']), (7, 2))
+        self.assertEqual(chosen, [('a', 'V_1', 0, 1), ('b', 'V_1', 0, 1)])
+        self.assertEqual(raw['vehicles'], {
+            'V_1': {'current_visit': None, 'next_visits': [
+                {'location': 'R', 'pickup_list': ['b'], 'delivery_list': []},
+                {'location': 'S', 'pickup_list': [], 'delivery_list': ['b']},
+                {'location': 'P', 'pickup_list': ['a'], 'delivery_list': []},
+                {'location': 'Q', 'pickup_list': [], 'delivery_list': ['a']}]},
+            'V_2': {'current_visit': None, 'next_visits': []}})
+
+    def test_detailed_feasibility_profile_toggle_preserves_policy_output(self):
+        outputs = []
+        for enabled in (True, False):
+            m = make(2)
+            order(m, 'a', quantity=3)
+            order(m, 'b', pickup='R', delivery='S', quantity=2)
+            policy = ranked_policy(profile_feasibility=enabled)
+            raw = policy.decide(m)
+            stats = policy.decisions[0]
+            outputs.append((raw, stats['chosen'], stats['examined'], stats['feasible'], stats['rejected']))
+            self.assertIs(stats['feasibility_profile_enabled'], enabled)
+            self.assertEqual('feasibility_validator_total_seconds' in stats, enabled)
+        self.assertEqual(outputs[0], outputs[1])
+
     def test_no_candidate_retains_open_request_then_retries(self):
         m = make()
         order(m)
         policy = ranked_policy()
         real = Snapshot.check
-        def blocked(snapshot, plans, admitted):
+        def blocked(snapshot, plans, admitted, profile=None):
             if 'a' in admitted:
                 raise Infeasible('TEST_BLOCKED', 'V_1', 'a', 'test')
-            return real(snapshot, plans, admitted)
+            return real(snapshot, plans, admitted, profile=profile)
         with patch.object(Snapshot, 'check', blocked):
             raw = policy.decide(m)
         self.assertEqual(raw['orders'], {})

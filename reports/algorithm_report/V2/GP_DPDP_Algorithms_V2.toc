@@ -1,0 +1,6 @@
+\beamer@sectionintoc {1}{A · Tổng quan}{2}{0}{1}
+\beamer@sectionintoc {2}{B · Biểu diễn}{5}{0}{2}
+\beamer@sectionintoc {3}{C · Giải online}{18}{0}{3}
+\beamer@sectionintoc {4}{D · Huấn luyện GP}{30}{0}{4}
+\beamer@sectionintoc {5}{E · Ví dụ từ decision trace}{47}{0}{5}
+\beamer@sectionintoc {6}{F · Phân tích}{54}{0}{6}

@@ -1,0 +1,130 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "feature": "new_order_slack_seconds"
+                  }
+                ],
+                "op": "/"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ],
+                "op": "*"
+              }
+            ],
+            "op": "*"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "delta_distance_km"
+                  },
+                  {
+                    "const": -0.6
+                  }
+                ],
+                "op": "+"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_distance_km"
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ],
+                "op": "+"
+              }
+            ],
+            "op": "/"
+          }
+        ],
+        "op": "+"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "feature": "min_residual_capacity"
+                  }
+                ],
+                "op": "-"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ],
+                "op": "-"
+              }
+            ],
+            "op": "+"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "const": -1.568
+                  },
+                  {
+                    "feature": "delta_waiting_seconds"
+                  }
+                ],
+                "op": "-"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ],
+                "op": "/"
+              }
+            ],
+            "op": "+"
+          }
+        ],
+        "op": "-"
+      }
+    ],
+    "op": "-"
+  },
+  "tree_hash": "8b7f4b83eae399c01b12af279f2c593b002528312585eee9622923d634a96577",
+  "request": 21,
+  "origin": "shared G0",
+  "nodes": 31,
+  "depth": 4
+}

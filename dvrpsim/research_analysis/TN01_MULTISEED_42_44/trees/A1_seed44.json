@@ -1,0 +1,94 @@
+{
+  "format": "dpdp-gp-tree-v1",
+  "tree": {
+    "op": "-",
+    "args": [
+      {
+        "op": "/",
+        "args": [
+          {
+            "const": 0.083
+          },
+          {
+            "feature": "delta_distance_km"
+          }
+        ]
+      },
+      {
+        "op": "-",
+        "args": [
+          {
+            "op": "-",
+            "args": [
+              {
+                "feature": "min_residual_capacity"
+              },
+              {
+                "feature": "delta_tardiness_seconds"
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "feature": "min_residual_capacity"
+              },
+              {
+                "feature": "delta_tardiness_seconds"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expression": "((0.083 / delta_distance_km) - ((min_residual_capacity - delta_tardiness_seconds) - (min_residual_capacity * delta_tardiness_seconds)))",
+  "tree_sha256": "d5732c671962c86fa2f6adf62682dd06712b0877e803eac6ab4234e22c50ed7b",
+  "primitives": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "features": [
+    {
+      "name": "delta_distance_km",
+      "unit": "km, all vehicles"
+    },
+    {
+      "name": "delta_tardiness_seconds",
+      "unit": "seconds, original orders, all vehicles"
+    },
+    {
+      "name": "delta_waiting_seconds",
+      "unit": "vehicle-seconds, all vehicles"
+    },
+    {
+      "name": "new_order_slack_seconds",
+      "unit": "seconds, due minus latest admitted original-order arrival"
+    },
+    {
+      "name": "min_residual_capacity",
+      "unit": "standard-pallet quantity, selected vehicle remaining route"
+    }
+  ],
+  "numeric_policy": {
+    "epsilon": 1e-09,
+    "protected_division": "return numerator if abs(denominator)<=epsilon",
+    "saturation": 1000000000000.0,
+    "nonfinite": "raise NumericTreeError; invalidate entire rollout"
+  },
+  "limits": {
+    "max_depth": 5,
+    "max_nodes": 63
+  },
+  "nodes": 11,
+  "depth": 3,
+  "training": {
+    "generation": 8,
+    "member": 28,
+    "protocol_sha256": "79627c5aad9654e6f21a06046c3b29915965eeec1fc98e23fcd1b88fe2e3185f",
+    "origin": "deterministic GP breeding"
+  }
+}

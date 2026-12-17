@@ -1,0 +1,42 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "feature": "min_residual_capacity"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "new_order_slack_seconds"
+                  },
+                  {
+                    "const": -0.985
+                  }
+                ],
+                "op": "/"
+              },
+              {
+                "feature": "delta_waiting_seconds"
+              }
+            ],
+            "op": "+"
+          }
+        ],
+        "op": "*"
+      },
+      {
+        "feature": "delta_distance_km"
+      }
+    ],
+    "op": "+"
+  },
+  "tree_hash": "e04061bacbbc8d3f24b73c3307e3d280c4d4f9eae9b8e96406df2d6129b328e5",
+  "request": 54,
+  "origin": "shared G0",
+  "nodes": 9,
+  "depth": 4
+}

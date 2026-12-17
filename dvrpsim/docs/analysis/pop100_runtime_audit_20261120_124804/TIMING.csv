@@ -1,0 +1,113 @@
+﻿scope,metric,value,unit,start_utc,end_utc,sample_n,source,certainty,notes
+P100,trainer_active_elapsed,11096.42630159999,seconds,2026-11-20T00:48:54.342593Z,2026-11-20T03:53:50.768895Z,1,training_result.elapsed_wall_seconds,measured monotonic,"Train, Validation, selection, GP Test and trainer artifact work; excludes setup and historical baseline."
+P100,freeze_to_active_start,848,seconds,2026-11-20T00:34:46.433376Z,2026-11-20T00:48:54.342593Z,1,config freeze and active-start derived from monotonic result,derived,Timestamp gap only; not a measured preflight timer.
+P100,generation_timer_sum,10879.818397099822,seconds,,,10,official_training/g0.json through g9.json,measured/aggregated,Includes member rollouts; overlaps stage wall.
+P100,between_generation_timer_residual,198.0153225,seconds,,,9,G9 cumulative timer minus generation timer sum,derived,Checkpoint/breeding/coordinator residual is not separately attributed.
+P100,G9_end_to_complete,18.592582,seconds,2026-11-20T03:53:32.176Z,2026-11-20T03:53:50.769Z,1,trainer elapsed minus G9 cumulative field,derived,Includes Validation/selection/GP Test/final overhead; overlaps rows below.
+P100,G0_elapsed,1076.352536899998,seconds,,,100 member positions,official_training/g0.json,measured,Rollout wall is a subset.
+P100,G1_elapsed,2081.2643392000173,seconds,,,100 member positions,official_training/g1.json,measured,Rollout wall is a subset.
+P100,G2_elapsed,1525.17789479997,seconds,,,100 member positions,official_training/g2.json,measured,Rollout wall is a subset.
+P100,G3_elapsed,1270.2368909999786,seconds,,,100 member positions,official_training/g3.json,measured,Rollout wall is a subset.
+P100,G4_elapsed,1097.2046752998867,seconds,,,100 member positions,official_training/g4.json,measured,Rollout wall is a subset.
+P100,G5_elapsed,959.1266220000543,seconds,,,100 member positions,official_training/g5.json,measured,Rollout wall is a subset.
+P100,G6_elapsed,790.0722763000085,seconds,,,100 member positions,official_training/g6.json,measured,Rollout wall is a subset.
+P100,G7_elapsed,756.1895120999834,seconds,,,100 member positions,official_training/g7.json,measured,Rollout wall is a subset.
+P100,G8_elapsed,604.9657820999564,seconds,,,100 member positions,official_training/g8.json,measured,Rollout wall is a subset.
+P100,G9_elapsed,719.2278673999681,seconds,,,100 member positions,official_training/g9.json,measured,Rollout wall is a subset.
+P100,TRAIN_actual_wall_seconds_sum,10081.722250600069,seconds,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_actual_wall_seconds_mean,13.30042513271777,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_actual_wall_seconds_median,4.028273500007344,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_actual_wall_seconds_p95,39.43028690000938,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_actual_wall_seconds_max,53.24309099999664,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_total_evaluator_wall_seconds_sum,10567.810826499903,seconds,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_total_evaluator_wall_seconds_mean,13.941702937334965,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_total_evaluator_wall_seconds_median,4.43543829999544,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_total_evaluator_wall_seconds_p95,40.98948150000069,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,TRAIN_total_evaluator_wall_seconds_max,54.869433700005175,seconds/rollout,,,758,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_actual_wall_seconds_sum,12.564288800000213,seconds,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_actual_wall_seconds_mean,2.512857760000043,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_actual_wall_seconds_median,2.3764957999956096,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_actual_wall_seconds_p95,3.0061233999877004,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_actual_wall_seconds_max,3.0061233999877004,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_total_evaluator_wall_seconds_sum,13.517688000007183,seconds,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_total_evaluator_wall_seconds_mean,2.703537600001437,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_total_evaluator_wall_seconds_median,2.561306000003242,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_total_evaluator_wall_seconds_p95,3.245808899999247,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,VALIDATION_total_evaluator_wall_seconds_max,3.245808899999247,seconds/rollout,,,5,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_actual_wall_seconds_sum,2.4828774000052363,seconds,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_actual_wall_seconds_mean,2.4828774000052363,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_actual_wall_seconds_median,2.4828774000052363,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_actual_wall_seconds_p95,2.4828774000052363,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_actual_wall_seconds_max,2.4828774000052363,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_total_evaluator_wall_seconds_sum,2.6597011999983806,seconds,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_total_evaluator_wall_seconds_mean,2.6597011999983806,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_total_evaluator_wall_seconds_median,2.6597011999983806,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_total_evaluator_wall_seconds_p95,2.6597011999983806,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,GP_TEST_total_evaluator_wall_seconds_max,2.6597011999983806,seconds/rollout,,,1,rollout_summary.json,measured/aggregated,P95 nearest-rank; evaluator includes wrapper verification/audit.
+P100,Train_decision_wall_sum,8419.4616358,seconds,,,208753,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Train_decision_wall_mean,0.04033217,seconds/decision,,,208753,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Train_decision_wall_median,0.0073398,seconds/decision,,,208753,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Train_decision_wall_p95,0.0508771,seconds/decision,,,208753,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Train_decision_wall_max,8.1129393,seconds/decision,,,208753,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Validation_decision_wall_mean,0.00388414,seconds/decision,,,833,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Validation_decision_wall_median,0.003007,seconds/decision,,,833,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Validation_decision_wall_p95,0.0056018,seconds/decision,,,833,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Validation_decision_wall_max,0.0781112,seconds/decision,,,833,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Test_decision_wall_mean,0.00364762,seconds/decision,,,171,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Test_decision_wall_median,0.0023434,seconds/decision,,,171,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Test_decision_wall_p95,0.0078372,seconds/decision,,,171,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Test_decision_wall_max,0.0371948,seconds/decision,,,171,stage_trace END callback timer,measured/aggregated,P95 nearest-rank.
+P100,Train_profile_policy_inclusive,7677.7962367,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_candidate_feasibility,5818.7982011,seconds,,,20940490,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_forecast,682.2457754,seconds,,,1941277,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_schedule_prediction_nested,563.2432904,seconds,,,1941277,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_metric_accounting_nested,114.8414882,seconds,,,1941277,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_feature_extraction,166.2566143,seconds,,,1941277,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_GP_scoring,30.5385685,seconds,,,1941277,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_route_copy,120.1986531,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_candidate_enumeration_residual,38.5524796,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_grouping,67.1893319,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_snapshot,232.2030567,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+P100,Train_profile_route_update_residual,521.8135562,seconds,,,208753,stage_trace END.profile aggregate,measured/aggregated,Nested/overlapping profile timers; do not add as disjoint time.
+POP10,Train_member_requests,100,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10,Train_cache_hits,36,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10,new_Train_rollouts,64,rollouts,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10,fresh_Train_rollout_wall_sum,646.3518503,seconds,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10,fresh_Train_rollout_wall_median,3.14936745,seconds/rollout,,,64,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10,trainer_total_elapsed,,seconds,,,1,missing from completed Pop10 artifact,unavailable,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,Train_member_requests,500,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,Train_cache_hits,107,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,new_Train_rollouts,393,rollouts,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,fresh_Train_rollout_wall_sum,3995.3488955,seconds,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,fresh_Train_rollout_wall_median,4.0692173,seconds/rollout,,,393,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP50,trainer_total_elapsed,4357.433818,seconds,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,Train_member_requests,1000,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,Train_cache_hits,242,requests,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,new_Train_rollouts,758,rollouts,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,fresh_Train_rollout_wall_sum,10081.7222506,seconds,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,fresh_Train_rollout_wall_median,4.0282735,seconds/rollout,,,758,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP100,trainer_total_elapsed,11096.4263016,seconds,,,1,completed run artifact,measured,Pop10 Train folder has four prior Gate summaries in addition to64 fresh official rollouts.
+POP10_GATE,mean_rollout_wall,22.142,seconds/rollout,,,4,four preserved Gate summaries,historical measured,Reused by Pop100; not re-run.
+G0_GATE_MEMBER_0,historical_rollout_wall,3.739612200002739,seconds,,,1,source rollout_summary.json,historical measured,Reused in P100.
+G0_GATE_MEMBER_0,decision_mean,0.011151666406192362,seconds/decision,,,128,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_0,decision_median,0.006221449999429751,seconds/decision,,,128,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_0,decision_p95,0.029001599999901373,seconds/decision,,,128,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_0,decision_maximum,0.10370079999847803,seconds/decision,,,128,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_1,historical_rollout_wall,33.799400299998524,seconds,,,1,source rollout_summary.json,historical measured,Reused in P100.
+G0_GATE_MEMBER_1,decision_mean,0.07295112094103173,seconds/decision,,,425,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_1,decision_median,0.010277099998347694,seconds/decision,,,425,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_1,decision_p95,0.3415625000016007,seconds/decision,,,425,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_1,decision_maximum,5.01979399999982,seconds/decision,,,425,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_2,historical_rollout_wall,46.118547499998385,seconds,,,1,source rollout_summary.json,historical measured,Reused in P100.
+G0_GATE_MEMBER_2,decision_mean,0.07825713709094667,seconds/decision,,,550,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_2,decision_median,0.009926249998898129,seconds/decision,,,550,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_2,decision_p95,0.1643865999976697,seconds/decision,,,550,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_2,decision_maximum,6.343887000002724,seconds/decision,,,550,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_3,historical_rollout_wall,4.910339299996849,seconds,,,1,source rollout_summary.json,historical measured,Reused in P100.
+G0_GATE_MEMBER_3,decision_mean,0.018541756643399993,seconds/decision,,,143,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_3,decision_median,0.008965999997599283,seconds/decision,,,143,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_3,decision_p95,0.09166040000127396,seconds/decision,,,143,source rollout_summary.json,historical measured,
+G0_GATE_MEMBER_3,decision_maximum,0.25309050000214484,seconds/decision,,,143,source rollout_summary.json,historical measured,
+VNSME,historical_test_wall,2735.3279618,seconds,,,1,baseline_reference.json,historical measured,Verified baseline reused; excluded from P100 active time.
+P100,run_directory_size,10.306,GB decimal,,,10492,preserved filesystem inventory,measured size inventory,"Approximate; 10,492 files."
+P100,Train_stage_trace_size,384.61,MiB,,,208753,preserved filesystem inventory,measured size inventory,"Trace records: 208,753 START, 208,753 END, 417,506 PROGRESS."

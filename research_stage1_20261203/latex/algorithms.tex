@@ -1,0 +1,61 @@
+% Reusable pseudocode. Load algpseudocode. The two routing blocks fit separately in Beamer.
+\newcommand{\GPDPDPEpochAlgorithm}{%
+\begin{algorithmic}[1]
+\State \(s\gets\Call{Observe}{\text{đơn đã release},\text{fleet},\text{dock}}\)
+\State \(Q,A\gets\) plans và admitted items; kiểm tính khả thi
+\State \(B\gets\Call{Forecast}{Q,A,s}\)
+\For{\(g\) theo thứ tự EDD, release, ID và nhóm next-fit}
+  \If{\(I_g\subseteq A\)} \State bỏ qua nhóm
+  \Else
+    \State \textbf{require} \(I_g\cap A=\varnothing\)
+    \State \(b\gets\Call{BestInsertion}{s,Q,A,B,g,\tau}\)
+    \If{\(b\ne\varnothing\)}
+      \State \(Q,B,A\gets b.\mathrm{plan},\,b.\mathrm{metrics},\,A\cup I_g\)
+    \Else \State giữ nhóm pending
+    \EndIf
+  \EndIf
+\EndFor
+\State xác minh \(Q,A\), rồi công bố future visits và trạng thái accepted
+\end{algorithmic}%
+}
+\newcommand{\GPDPDPInsertionAlgorithm}{%
+\begin{algorithmic}[1]
+\State \(b\gets\varnothing\)
+\For{\(v\in\operatorname{sorted}(\mathcal V),\,p=s_v,\ldots,m_v\)}
+  \For{\(d=p+1,\ldots,m_v+1\)}
+    \State \(Q'\gets\Call{InsertPair}{Q,v,p,d,P_g,D_g}\)
+    \If{\(\Call{Valid}{Q',A\cup I_g,s}\)}
+      \State \(B'\gets\Call{Forecast}{Q',A\cup I_g,s}\)
+      \State \(x\gets\Call{Terminals}{B,B',Q',g,v}\)
+      \State \(b\gets\) ứng viên tốt hơn theo \(\GPDPDPKey\)
+    \ElsIf{capacity/LIFO của xe \(v\) lỗi trước \(d\)}
+      \State bỏ các \(d\) tiếp theo có prefix lỗi và cập nhật số bị loại
+    \EndIf
+  \EndFor
+\EndFor
+\State \Return \(b\)
+\end{algorithmic}%
+}
+\newcommand{\GPDPDPEvolutionAlgorithm}{%
+\begin{algorithmic}[1]
+\State nạp G0 và RNG đã khóa
+\For{\(G=0,\ldots,9\)}
+  \State đánh giá Train của population, gồm lookup cache
+  \If{\(G=9\)} \State kết thúc evolution
+  \Else
+    \State giữ elite tốt nhất theo \((J,n,\mathrm{canon})\)
+    \While{chưa đủ \(100\) vị trí}
+      \State \(c\gets\Call{Tournament}{3}\)
+      \If{\(\Call{Draw}{} < 0.8\)}
+        \State \(b\gets\Call{Tournament}{3}\)
+        \State \(c\gets\Call{Crossover}{c,b}\)
+      \EndIf
+      \If{\(\Call{Draw}{} < 0.3\)} \State \(c\gets\Call{Mutation}{c}\) \EndIf
+      \State thêm \(c\); hai draw đều false là reproduction
+    \EndWhile
+    \State lưu checkpoint population và RNG
+  \EndIf
+\EndFor
+\State khóa best valid unique tree; chấm cây đã khóa trên Test
+\end{algorithmic}%
+}

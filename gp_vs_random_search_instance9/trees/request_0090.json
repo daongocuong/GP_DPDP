@@ -1,0 +1,50 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "feature": "delta_distance_km"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "feature": "new_order_slack_seconds"
+                  }
+                ],
+                "op": "-"
+              },
+              {
+                "args": [
+                  {
+                    "feature": "min_residual_capacity"
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ],
+                "op": "*"
+              }
+            ],
+            "op": "-"
+          }
+        ],
+        "op": "-"
+      },
+      {
+        "const": 0.469
+      }
+    ],
+    "op": "/"
+  },
+  "tree_hash": "ca8ab517955defe95a1958362182bba5f2d15b5639f535af5ce92dae1e522e99",
+  "request": 90,
+  "origin": "shared G0",
+  "nodes": 11,
+  "depth": 4
+}

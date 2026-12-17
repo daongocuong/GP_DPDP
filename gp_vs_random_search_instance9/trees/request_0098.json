@@ -1,0 +1,42 @@
+{
+  "tree": {
+    "args": [
+      {
+        "feature": "min_residual_capacity"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "feature": "delta_tardiness_seconds"
+              },
+              {
+                "const": 0.464
+              }
+            ],
+            "op": "-"
+          },
+          {
+            "args": [
+              {
+                "feature": "delta_distance_km"
+              },
+              {
+                "feature": "delta_distance_km"
+              }
+            ],
+            "op": "-"
+          }
+        ],
+        "op": "/"
+      }
+    ],
+    "op": "-"
+  },
+  "tree_hash": "134e3b143c88d104807313ee449749f169a757742929bcf7b5bcb4fc5012f272",
+  "request": 98,
+  "origin": "shared G0",
+  "nodes": 9,
+  "depth": 3
+}

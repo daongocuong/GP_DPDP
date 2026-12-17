@@ -1,0 +1,13 @@
+﻿run,seed,source_dir,status,G0_G9_generations,protocol_present,selected_tree_present,development_J,independent_audit
+A1,42,D:\LA\ablation_instance9_matrix_parallel\runs\w16\A1,COMPLETED,10,True,True,72.72,True
+A2,42,D:\LA\ablation_instance9_matrix_parallel\runs\w16\A2,COMPLETED,10,True,True,7049.964444444444444444444444,True
+C1,42,D:\LA\ablation_instance9_matrix_parallel\runs\w16\C1,COMPLETED,10,True,True,4057.897777777777777777777778,True
+C2,42,D:\LA\dvrpsim\gp_runs\dpdp_100_orders_pop100_train75_no_validation_depth8_seed42_r05,COMPLETED,10,True,True,14151.75777777777777777777778,True
+A1,43,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9\seed43\A1,COMPLETED,10,True,True,4070.284444444444444444444444,True
+A2,43,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9\seed43\A2,COMPLETED,10,True,True,15389.21333333333333333333333,True
+C1,43,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9\seed43\C1,COMPLETED,10,True,True,15884.69111111111111111111111,True
+C2,43,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9\seed43\C2,COMPLETED,10,True,True,20435.05111111111111111111111,True
+A1,44,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9_seed44\seed44\A1,COMPLETED,10,True,True,22417.57555555555555555555556,True
+A2,44,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9_seed44\seed44\A2,COMPLETED,10,True,True,20435.05111111111111111111111,True
+C1,44,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9_seed44\seed44\C1,COMPLETED,10,True,True,7498.137777777777777777777778,True
+C2,44,D:\LA\dvrpsim\gp_runs\tn01_multiseed_instance9_seed44\seed44\C2,COMPLETED,10,True,True,10388.81555555555555555555556,True

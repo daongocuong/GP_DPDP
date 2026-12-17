@@ -1,0 +1,182 @@
+{
+  "format": "dpdp-gp-tree-v1",
+  "tree": {
+    "op": "/",
+    "args": [
+      {
+        "op": "+",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "feature": "new_order_slack_seconds"
+                  }
+                ]
+              },
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "feature": "min_residual_capacity"
+                  },
+                  {
+                    "op": "-",
+                    "args": [
+                      {
+                        "const": 1.077
+                      },
+                      {
+                        "const": 1.705
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "-",
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "const": -0.387
+                  }
+                ]
+              },
+              {
+                "op": "*",
+                "args": [
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  },
+                  {
+                    "feature": "delta_tardiness_seconds"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "op": "/",
+        "args": [
+          {
+            "op": "+",
+            "args": [
+              {
+                "op": "+",
+                "args": [
+                  {
+                    "feature": "delta_distance_km"
+                  },
+                  {
+                    "feature": "delta_waiting_seconds"
+                  }
+                ]
+              },
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "op": "/",
+                    "args": [
+                      {
+                        "feature": "min_residual_capacity"
+                      },
+                      {
+                        "feature": "delta_tardiness_seconds"
+                      }
+                    ]
+                  },
+                  {
+                    "feature": "delta_distance_km"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "op": "/",
+                "args": [
+                  {
+                    "feature": "delta_waiting_seconds"
+                  },
+                  {
+                    "const": -0.563
+                  }
+                ]
+              },
+              {
+                "feature": "delta_waiting_seconds"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "expression": "((((delta_tardiness_seconds - new_order_slack_seconds) + (min_residual_capacity / (1.077 - 1.705))) + ((delta_tardiness_seconds - -0.387) * (delta_tardiness_seconds * delta_tardiness_seconds))) / (((delta_distance_km + delta_waiting_seconds) + ((min_residual_capacity / delta_tardiness_seconds) / delta_distance_km)) / ((delta_waiting_seconds / -0.563) * delta_waiting_seconds)))",
+  "tree_sha256": "7c13d165ef6284dab8967629e1be256ede998aeae06d15036a458fb642d04a31",
+  "primitives": [
+    "+",
+    "-",
+    "*",
+    "/"
+  ],
+  "features": [
+    {
+      "name": "delta_distance_km",
+      "unit": "km, all vehicles"
+    },
+    {
+      "name": "delta_tardiness_seconds",
+      "unit": "seconds, original orders, all vehicles"
+    },
+    {
+      "name": "delta_waiting_seconds",
+      "unit": "vehicle-seconds, all vehicles"
+    },
+    {
+      "name": "new_order_slack_seconds",
+      "unit": "seconds, due minus latest admitted original-order arrival"
+    },
+    {
+      "name": "min_residual_capacity",
+      "unit": "standard-pallet quantity, selected vehicle remaining route"
+    }
+  ],
+  "numeric_policy": {
+    "epsilon": 1e-09,
+    "protected_division": "return numerator if abs(denominator)<=epsilon",
+    "saturation": 1000000000000.0,
+    "nonfinite": "raise NumericTreeError; invalidate entire rollout"
+  },
+  "limits": {
+    "max_depth": 8,
+    "max_nodes": null
+  },
+  "nodes": 33,
+  "depth": 5,
+  "training": {
+    "generation": 9,
+    "member": 53,
+    "protocol_sha256": "5369e5cce94cea2699f489a35072d5194fb0b79b367949c96ff22fa301db568c",
+    "origin": "deterministic GP breeding"
+  }
+}

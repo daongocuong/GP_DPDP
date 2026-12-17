@@ -1,0 +1,13 @@
+stage,dataset_id,method,seed,simulator_seed,status,train_J,validation_J,test_J,distance_km,tardiness_seconds,training_seconds,validation_seconds,test_routing_seconds,offline_total_seconds,online_decision_p50_seconds,online_decision_p95_seconds,online_decision_max_seconds,unique_trees,actual_rollouts,cache_hits,timeouts,invalid,protocol_sha256,evidence_path
+PRELIMINARY,UNASSIGNED,GP_REFERENCE,42,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,GP_REFERENCE,43,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,GP_REFERENCE,44,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,GP_PROPOSED_PENDING_ABLATION,42,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,GP_PROPOSED_PENDING_ABLATION,43,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,GP_PROPOSED_PENDING_ABLATION,44,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,RS_MATCHED_PENDING,42,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,RS_MATCHED_PENDING,43,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,RS_MATCHED_PENDING,44,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,CURRENT_BASELINE,42,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,CURRENT_BASELINE,43,0,NOT_RUN,,,,,,,,,,,,,,,,,,,
+PRELIMINARY,UNASSIGNED,CURRENT_BASELINE,44,0,NOT_RUN,,,,,,,,,,,,,,,,,,,

@@ -1,0 +1,34 @@
+{
+  "tree": {
+    "args": [
+      {
+        "args": [
+          {
+            "feature": "min_residual_capacity"
+          },
+          {
+            "feature": "delta_tardiness_seconds"
+          }
+        ],
+        "op": "-"
+      },
+      {
+        "args": [
+          {
+            "const": -0.086
+          },
+          {
+            "feature": "delta_tardiness_seconds"
+          }
+        ],
+        "op": "/"
+      }
+    ],
+    "op": "*"
+  },
+  "tree_hash": "0beb0c05e30242cc88adbf965090ddc51047092db31e3539a8ad4813322a791b",
+  "request": 55,
+  "origin": "shared G0",
+  "nodes": 7,
+  "depth": 2
+}
