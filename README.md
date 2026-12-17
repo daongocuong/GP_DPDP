@@ -26,7 +26,7 @@ The simulator and experiment code are under dvrpsim/. Simulator clock, event pro
 
 ## 6. VNSME baseline
 
-VNSME scripts and baseline evidence are preserved in the repository. See the [I17 and I33 held-out results](reports/test25_20261217/README.md) for per-seed F4 scores and matched VNSME baselines.
+VNSME scripts and baseline evidence are preserved in the repository. See the [I9, I17 and I33 held-out results](reports/test25_20261217/README.md) for per-seed F4 scores and matched VNSME baselines.
 
 ## 7. Native acceleration architecture
 
