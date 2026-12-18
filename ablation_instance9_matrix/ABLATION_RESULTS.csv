@@ -1,5 +1,0 @@
-﻿run,train_orders,max_depth,max_nodes,status,train_J,test_J,distance_km,tardiness_seconds,depth,nodes,runtime_seconds,member_evaluations,unique_trees,actual_rollouts,cache_hits,timeouts,invalid
-A1,55,5,63,BLOCKED_NOT_RUN,,,,,,,,,,,,,
-A2,75,5,63,BLOCKED_NOT_RUN,,,,,,,,,,,,,
-C1,55,8,None,BLOCKED_NOT_RUN,,,,,,,,,,,,,
-C2,75,8,None,BLOCKED_NOT_RUN,,,,,,,,,,,,,

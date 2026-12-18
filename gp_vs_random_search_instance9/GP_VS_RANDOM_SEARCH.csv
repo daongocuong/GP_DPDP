@@ -1,5 +1,0 @@
-method,evaluation_requests,configuration,status,unique_trees,actual_rollouts,cache_hits,best_train_J,validation_J,test_J,selected_tree_hash,depth,nodes,wall_seconds,rollout_seconds,seed
-RS100,100,C2,PENDING_PROVENANCE_OR_EVALUATION,,,,,,,,,,,,42
-RS1000,1000,C2,SAMPLER_PREPARED_EVALUATION_NOT_RUN,,,,,,,,,,,,42
-GP100,100,C2,HISTORICAL_REFERENCE_REUSE_NOT_ACCEPTED,,,,,,,,,,,,42
-GP1000,1000,C2,HISTORICAL_REFERENCE_REUSE_NOT_ACCEPTED,,,,,,,,,,,,42

@@ -1,8 +1,0 @@
-{
-  "offline_analysis_wall_seconds": 91.80650149995927,
-  "rollout_launcher_wall_seconds_sum": 49.47076990001369,
-  "rollout_count": 15,
-  "generated_experiment_file_count": 227,
-  "generated_experiment_bytes_at_measurement": 180917690,
-  "scope": "E2/E3.1/E1 share offline runtime; rollout wall time includes process startup and artifacts; documentation/QA time not timed"
-}
