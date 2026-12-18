@@ -38,6 +38,7 @@ sys.path.insert(0, str(OUT))
 import e04_support as e04
 import gp2t_core as core
 import test_gp2t_features
+import f4_depthmatched_operator as depthmatched
 
 SOURCE_COMMIT = "98c9f72d178cda3cca4c9818ab292b716ec1afa0"
 ROUND = "A"
@@ -68,7 +69,6 @@ ELITISM = 2
 TOURNAMENT = 3
 CROSSOVER_RATE = 0.80
 MUTATION_RATE = 0.30
-SUBTREE_MUTATION_DEPTH = 4
 MAX_RETRIES = 2
 MAX_PREFLIGHT_ROLLOUTS = 6
 PRIOR_FAILED_PREFLIGHT_DISPATCH_UPPER_BOUND = 13
@@ -502,14 +502,14 @@ def registered_protocol(source_hashes, overlay_hash, runner_sha, core_sha, suppo
                      "independent_audit":True,"independent_scorer":True,
                      "only_released_orders_visible":True},
         "gp":{"architecture":"Q1p; ordered Sequencing S and Routing R trees co-evolve and share rollout J",
-              "population":100,"generations":"G0-G9","initialization":"Ramped Half-and-Half; target depths 2,3,4,5,6; 10 Full and 10 Grow per target depth per role",
+              "population":100,"generations":"G0-G9","initialization":depthmatched.INITIALIZATION_DESCRIPTION,
               "initial_randomness":"random.Random(GP seed), S and R generated separately in sequence using the feature sampling specified for F; no warm start",
               "function_set":["+","-","*","protected /"],"leaf_probability":{"feature":0.8,"constant":0.2},
               "constant_distribution":"round(U[-2,2],3)","protected_division_numeric_policy":e04.gp.NUMERIC_POLICY,
               "tournament":3,"elitism":2,"crossover_probability":0.80,
               "mutation_probability":0.30,"crossover_and_mutation_trials":"independent Bernoulli trials, crossover then mutation; at most one role tree per event",
               "role_mating":"S with S; R with R; selected role uniform 50/50",
-              "mutation":"E04 instrumented subtree mutation; target depth uniform 0..min(4,remaining depth), at most 10 attempts, fallback keeps parent",
+              "mutation":depthmatched.MUTATION_DESCRIPTION,
               "max_depth_root_zero":8,"max_nodes_each_tree":511,"max_nodes_pair":1022,
               "run_fitness":f"minimize Train75% J = km/{DISTANCE_DIVISOR} + delay_seconds*10000/3600",
               "evolution_rank":"(J, total delay seconds, total nodes, S hash, R hash); complexity is a tie-break only",
@@ -688,7 +688,7 @@ def load_active_tree(db,run_id,role,digest,feature_set,gp,limits):
     return tree
 
 def make_ramped_population(rng,role,feature_set,gp,limits,state):
-    specs=[(depth,full) for depth in range(2,7) for full in (True,False) for _ in range(10)]
+    specs=depthmatched.ramped_specs()
     rng.shuffle(specs)
     population=[]; init=[]
     state["feature_set"]=feature_set; state["active_role"]=role
@@ -701,8 +701,9 @@ def make_ramped_population(rng,role,feature_set,gp,limits,state):
         init.append({"position":pos,"target_depth":target,"method":"full" if full else "grow",
                      "actual_depth":depth,"nodes":nodes,"hash":core.tree_hash(tree,role,feature_set,gp)})
     counts=Counter((x["target_depth"],x["method"]) for x in init)
-    if len(population)!=POPULATION or any(counts[(d,m)]!=10 for d in range(2,7) for m in ("full","grow")):
-        raise RuntimeError("Ramped population was not 10 per depth/method cell")
+    if len(population)!=POPULATION:
+        raise RuntimeError("Incorrect initial population size")
+    depthmatched.validate_ramp(counts)
     return population,init
 
 def initial_run_state(run_id,feature_set,gp_seed,gp,state,limits):
@@ -852,7 +853,7 @@ def breed_pairs(rng,ranked,feature_set,gp,limits,state,operator_counts):
             stat=operator_counts["mutation"]; stat["requested"]+=1; stat["role_sequence" if role==0 else "role_routing"]+=1
             gpstats={}; state["active_role"]=role_name; state["feature_set"]=feature_set
             with core.role_scope(feature_set,role_name,gp):
-                mutated=gp.mutate(rng,child[role],limits,SUBTREE_MUTATION_DEPTH,gpstats)
+                mutated=depthmatched.mutate(gp,rng,child[role],limits,gpstats)
             core.validate_tree(mutated,role_name,feature_set,gp,limits)
             stat["attempts"]+=gpstats.get("attempts",0); stat["rejected_depth"]+=gpstats.get("rejected_depth",0)
             stat["rejected_nodes"]+=gpstats.get("rejected_nodes",0); stat["fallback"]+=gpstats.get("fallback",0)

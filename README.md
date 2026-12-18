@@ -76,8 +76,8 @@ Configuration files record dataset, train split, feature set, GP and simulator s
 Resume only from a run-local checkpoint and ledger using the same run source snapshot and environment:
 
 ~~~powershell
-.\train.ps1 -Mode status -RunId GP2T_F4_I17_T225_G10_seed42_r01
-.\train.ps1 -Mode resume -RunId GP2T_F4_I17_T225_G10_seed42_r01
+.\train.ps1 -Mode status -RunId GP2T_F4_DMD24_I17_T225_G10_seed42_r01
+.\train.ps1 -Mode resume -RunId GP2T_F4_DMD24_I17_T225_G10_seed42_r01
 ~~~
 
 The resume command does not copy over or modify checkpoint contents. Historical run directories are not migrated automatically.
@@ -114,7 +114,7 @@ This repository has not been validated across all 64 instances or for full produ
 - Compact GP lifecycle export has a known operator-statistics defect.
 - Full production-runner validation for all large-instance cases is deferred.
 - Historical CPython 3.14 runs remain tied to their original environment.
-- The current launch configuration is F4 and I17; other configurations require their own compatibility checks.
+- The default launcher runs two-tree F4 on I17. The I9 and I33 launchers also use depth-matched subtree mutation and Ramped Half-and-Half initialization with target depths 2, 3, and 4. Per role, each Full/Grow method receives 17, 17, and 16 trees at those depths. Existing runs created with the previous operators remain available through status; training requires a depth-matched snapshot.
 
 ## 17. Future work
 

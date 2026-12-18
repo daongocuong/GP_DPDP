@@ -54,7 +54,8 @@ def configure(seed):
         p["selection_for_run"]={"basis":"Train75% only","rank":"(J, delay seconds, total nodes, S hash, R hash)",
             "validation_used":False,"test_used":False,"train_j":"km / 20 + delay_seconds * 10000 / 3600"}
         p["run_control"]={"sha256":sha(HERE/"run.py"),"seed_config_sha256":sha(HERE/"run_config.json"),
-            "preparation_simulator_calls":0}
+            "preparation_simulator_calls":0,
+            "depthmatched_operator_sha256":sha(HERE/"f4_depthmatched_operator.py")}
         return p
     a.registered_protocol=protocol
     return a
@@ -81,7 +82,8 @@ def compatibility(out):
           "max_depth":rgp.get("max_depth_root_zero")==tgp.get("max_depth_root_zero")==8,
           "max_nodes_each_tree":rgp.get("max_nodes_each_tree")==tgp.get("max_nodes_each_tree")==511,
           "max_nodes_pair":rgp.get("max_nodes_pair")==tgp.get("max_nodes_pair")==1022,
-          "initialization":rgp.get("initialization")==tgp.get("initialization"),
+          "initialization":tgp.get("initialization")==a.depthmatched.INITIALIZATION_DESCRIPTION,
+          "mutation_operator":tgp.get("mutation")==a.depthmatched.MUTATION_DESCRIPTION,
           "leaf_probability":rgp.get("leaf_probability")==tgp.get("leaf_probability"),
           "function_set":rgp.get("function_set")==tgp.get("function_set"),
           "F4_S_schema":rF.get("S")==tF.get("S"),
@@ -90,13 +92,13 @@ def compatibility(out):
           "F4_sampling":rF.get("sampling")==tF.get("sampling"),
           "protected_division_numeric_policy":rgp.get("protected_division_numeric_policy")==tgp.get("protected_division_numeric_policy")}
         if not all(checks.values()): raise RuntimeError(f"F4 algorithm compatibility check failed: {checks}")
-        rows.append({"reference_run":ref.name,"status":"PIPELINE_COMPATIBLE",
+        rows.append({"reference_run":ref.name,"status":"HISTORICAL_COMPARISON",
           "reference_instance":9,"target_instance":17,"reference_train_orders":75,"target_train_orders":225,
           "reference_items":141,"target_items":447,"reference_fleet":5,"target_fleet":20,
           "feature_set":"F4","scaling":"fixed_units_v1","algorithm_parameter_checks":json.dumps(checks,sort_keys=True),
           "data_and_fitness_context_match":False,"reference_distance_divisor":5,"target_distance_divisor":20,
           "fitness_or_cache_reused":False,
-          "reason":"F4 GP/operators/schema match. Instance, ordered dataset, fleet and J distance divisor differ; historical fitness and rollout cache are incompatible."})
+          "reason":"F4 schema is compatible. The active run uses depth-matched subtree mutation and initialization depths 2-4. Instance, ordered dataset, fleet and J distance divisor differ; historical fitness and rollout cache are incompatible."})
     a.write_csv(out/"historical_compatibility.csv",rows,list(rows[0]))
 
 def prepare(source,data):
@@ -128,6 +130,7 @@ def preflight(source,data,workers):
     m,part,contexts,protocol,config,control=prepare(source,data); s=cfg()[1]; st=m._ADAPTER_STATE
     st.update({"feature_set":"F4","serial_role":"R","active_role":"S","role_queue":[],"job":None})
     checks=m.test_gp2t_features.run_tests(m._E04,m._E04.gp,st)
+    checks.append(a.depthmatched.self_test(m))
     checks += [m.test_gp2t_features.run_batch_failure_collection_test(sys.modules["round_a_runner"]),
       {"check":"F4-only train path skips legacy simulator preflight","status":"PASS"}]
     if len(checks)<10 or any(x.get("status")!="PASS" for x in checks): raise RuntimeError("GP unit tests failed")
@@ -300,7 +303,7 @@ def finalize(db,part,contexts,started,wall,ram,workers):
       "peak_ram":ram.stats(),"workers_requested":workers,"logical_processors":os.cpu_count(),"training_positions":a.MAX_TRAIN_POSITIONS}
     a.write_json(HERE/"performance_summary.json",perf)
     report=["# F4 hai cây — Train75% instance 17","",f"GP seed {s}; Pop100; G0-G9; F4 fixed_units_v1.",
-      "Crossover 0.80, mutation 0.30, elitism 2, tournament 3, max depth 8, 511 nodes/tree.",
+      "Crossover 0.80, Depth-matched subtree mutation 0.30, initialization depths 2-4, elitism 2, tournament 3, max depth 8, 511 nodes/tree.",
       "225 original orders / 447 items; 20 vehicles; J distance divisor 20. Validation and Test25 not evaluated.","",
       f"Audit PASS. Train champion J={w['train_J']}; distance={w['km']} km; delay={w['total_delay_seconds']} s.",
       f"Winner S: hash={S['sha256']}, nodes={S['node_count']}, depth={S['depth']}, AST={S['canonical_ast']}",

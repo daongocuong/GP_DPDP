@@ -1,5 +1,5 @@
 {
-  "run_id": "GP2T_F4_I17_T225_G10_seed42_r01",
+  "run_id": "GP2T_F4_DMD24_I17_T225_G10_seed42_r01",
   "instance": 17,
   "gp_seed": 42,
   "simulator_seed": 0,
@@ -21,12 +21,11 @@
   "elitism": 2,
   "tournament": 3,
   "initialization": "ramped_half_and_half",
+  "mutation_operator": "depth_matched_subtree",
   "initial_target_depths": [
     2,
     3,
-    4,
-    5,
-    6
+    4
   ],
   "max_depth": 8,
   "root_depth": 0,
