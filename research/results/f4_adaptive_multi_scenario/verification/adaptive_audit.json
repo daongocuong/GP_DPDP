@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "positions": 32,
+  "calls": {
+    "PASS": 61
+  },
+  "shortlist_sizes": {
+    "0": 10,
+    "1": 10
+  }
+}
