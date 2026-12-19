@@ -1,5 +1,7 @@
 # Adaptive F4 results
-Completed Train/Test pairs: 25/10
+Completed Train/Test pairs: 25/25
+
+F4 = r04 depth-matched crossover + mixed mutation. See [baseline audit](BASELINE_AUDIT.md) for paired costs and historical M10.
 
 ## I02
 

@@ -1,4 +1,4 @@
-﻿"""Build paired summaries from completed adaptive and archived runs."""
+"""Build paired summaries from completed adaptive and archived runs."""
 import csv
 import json
 import statistics
@@ -17,6 +17,8 @@ def table(path, rows):
 def summarize(out):
     from adaptive import BASE
     rows=[]
+    extension=out/"r04_test25_extension.json"
+    extension_scores={r["run_id"]:r for r in load(extension)} if extension.exists() else {}
     archive_path=out.parent/"f4_routing_feature_ablation/evidence.zip"
     with zipfile.ZipFile(archive_path) as archive:
         archived={n:json.loads(archive.read(n).decode("utf-8-sig")) for n in archive.namelist()
@@ -42,12 +44,24 @@ def summarize(out):
                         f"{key}_time_ratio":"",f"{key}_rollout_ratio":""})
             test_path=folder/"test25.json"
             ref=load(test_path) if test_path.exists() else archived.get(f"runs/R13/{name}/test25.json") if key=="f4" else None
+            if key=="f4" and ref is None:
+                ref=extension_scores.get(name)
             if ref is None:
                 continue
             if (ref["orders_sha256"],ref["initial_locations_sha256"]) != (test["orders_sha256"],test["initial_locations_sha256"]):
                 continue
             origin=BASE/name if key=="f4" else folder
             refwinner=load(origin/"winner_asts.json")["winner"]
+            if ref.get("tree_hashes_ordered",[ref.get("hash_s"),ref.get("hash_r")]) != [refwinner["hash_s"],refwinner["hash_r"]]:
+                raise ValueError(f"Champion mismatch {folder}")
+            if key=="f4":
+                row.update(f4_campaign=BASE.name,f4_run_id=name,
+                           f4_late_orders=ref["late_original_orders"],f4_delay_seconds=ref["delay_seconds"],
+                           f4_distance_km=ref["distance_km"],f4_zero_delay=int(float(ref["delay_seconds"])==0),
+                           f4_wall_seconds=load(origin/"performance_summary.json")["wall_seconds"],
+                           f4_actual_rollouts=load(origin/"audit_summary.json")["physical_attempts"],
+                           f4_workers=load(origin/"performance_summary.json")["workers_requested"],
+                           adaptive_workers=perf["workers_requested"])
             row[f"{key}_test_J"]=float(ref.get("J",ref.get("J_recalculated")))
             row[f"{key}_train_J0"]=refwinner["train_J"] if key=="f4" else load(folder/"top5_scenarios.json")[0]["scenarios"][0]["J"]
             row[f"{key}_delta_J"]=row["test_J"]-row[f"{key}_test_J"]
@@ -63,7 +77,7 @@ def summarize(out):
     if not rows:
         raise SystemExit("No completed Train/Test pairs.")
     table(out/"paired_results.csv",rows)
-    report=["# Adaptive F4 results",f"Completed Train/Test pairs: {len(rows)}/10",""]
+    report=["# Adaptive F4 results",f"Completed Train/Test pairs: {len(rows)}/25","","F4 = r04 depth-matched crossover + mixed mutation. See [baseline audit](BASELINE_AUDIT.md) for paired costs and historical M10.",""]
     for i in sorted({r["instance"] for r in rows}):
         group=[r for r in rows if r["instance"]==i]
         report.extend([f"## I{i:02d}","", "| Metric | Mean | Median | Sample SD | Worst |","|---|---:|---:|---:|---:|"])
