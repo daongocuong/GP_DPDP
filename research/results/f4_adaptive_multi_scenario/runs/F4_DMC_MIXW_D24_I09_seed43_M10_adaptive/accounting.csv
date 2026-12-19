@@ -1,0 +1,11 @@
+run_id,stage,generation,requests,fresh_rollouts,cache_hits,physical_attempts,retry_count,wall_seconds,audit_pass,failed_results
+F4_seed43,Train,0,100,120,0,120,0,15.1648,100,0
+F4_seed43,Train,1,100,91,29,91,0,10.5114,100,0
+F4_seed43,Train,2,100,94,26,94,0,10.747,100,0
+F4_seed43,Train,3,100,81,39,81,0,9.196,100,0
+F4_seed43,Train,4,100,77,45,77,0,8.6864,100,0
+F4_seed43,Train,5,100,79,41,79,0,8.8273,100,0
+F4_seed43,Train,6,100,64,58,64,0,6.7081,100,0
+F4_seed43,Train,7,100,62,58,62,0,6.7564,100,0
+F4_seed43,Train,8,100,64,56,64,0,6.8211,100,0
+F4_seed43,TOTAL,,1204,792,412,792,0,93.36,1000,0

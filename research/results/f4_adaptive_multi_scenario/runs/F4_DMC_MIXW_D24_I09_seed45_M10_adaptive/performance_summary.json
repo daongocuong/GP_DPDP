@@ -1,0 +1,14 @@
+{
+  "started_utc": "2026-12-19T06:54:41.260506+00:00",
+  "completed_utc": "2026-12-19T06:56:23.578901+00:00",
+  "wall_seconds": 102.32,
+  "generation_wall_seconds_sum": 91.62,
+  "peak_ram": {
+    "peak_process_tree_ram_mb": 1025.24,
+    "ram_measurement": "Win32 working set parent plus child workers",
+    "monitor_samples": 195
+  },
+  "workers_requested": 12,
+  "logical_processors": 16,
+  "training_positions": 1000
+}
