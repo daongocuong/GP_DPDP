@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "rollout_count": 50,
+  "expected_rollouts": 50,
+  "audit_pass": 50,
+  "unique_champions": 25,
+  "paired_input_hash_match": 25,
+  "native_python_parity_candidates": 2394,
+  "native_python_parity_groups": 325,
+  "new_late_order_count": 0,
+  "paired_run_count": 25,
+  "r13_e0_reference_checks": 5,
+  "variants": {
+    "E0": 25,
+    "E4": 25
+  },
+  "preflight_status": "PASS",
+  "base_commit": "a4262f0af08ebc4945810632de512e63d9453b67",
+  "workers": 12,
+  "new_late_order_records": 0,
+  "champion_count": 25
+}

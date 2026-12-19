@@ -1,0 +1,27 @@
+{
+  "base_commit": "a4262f0af08ebc4945810632de512e63d9453b67",
+  "champion_campaign": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04",
+  "e4_pin_sha256": "971aa39fb222afd3d00ca19ae859ba9079116f143a908a9bda896c0b835781bf",
+  "expected_rollouts": 50,
+  "experiment": "f4_e4_generalization",
+  "gp_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "instances": [
+    1,
+    4,
+    5,
+    6,
+    7
+  ],
+  "simulator_seed": 0,
+  "variants": [
+    "E0",
+    "E4"
+  ],
+  "workers": 12
+}

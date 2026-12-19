@@ -1,0 +1,359 @@
+{
+  "base_commit": "a4262f0af08ebc4945810632de512e63d9453b67",
+  "campaign": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04",
+  "champions": 25,
+  "champions_manifest": [
+    {
+      "case": "F4_DMC_MIXW_D24_I01_seed42_M10",
+      "hash_r": "17fc1f9e049bf6e974572056699deda8d2d4e799e5974bd675738143ff336d6b",
+      "hash_s": "44ac81f3ea2c7cc5fa64991a5cb6edf99eed3ea1135879da23ef3da05d19aa3e",
+      "instance": 1,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I01_seed42_M10",
+      "seed": 42,
+      "test_payload_sha256": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I01_seed43_M10",
+      "hash_r": "e3e8fa271b774b1d7ec6eb6118e1ab8b94e489a609669f8c58cd85d157289607",
+      "hash_s": "0a80a1e8d7330c38541c33d2984ceed7020796569d784ca6309e68263c870a3e",
+      "instance": 1,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I01_seed43_M10",
+      "seed": 43,
+      "test_payload_sha256": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I01_seed44_M10",
+      "hash_r": "0b3d31457181c6a8e2320be78addf93034c93ea0a06d8a1eb5c8d277783c9462",
+      "hash_s": "6432368bb5af8bb3274c85d4d3b6cec3901c75745a1ed08ec4041a59ccd1df2a",
+      "instance": 1,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I01_seed44_M10",
+      "seed": 44,
+      "test_payload_sha256": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I01_seed45_M10",
+      "hash_r": "6d901bd38c874a5ce8a954cded7968777722fb5fb9ab02c8b684ebf41a357601",
+      "hash_s": "430f33780e1537a3841f301a673dd596b8561071ba0f3cade2f8ba4d447b33b8",
+      "instance": 1,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I01_seed45_M10",
+      "seed": 45,
+      "test_payload_sha256": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I01_seed46_M10",
+      "hash_r": "95e78fcc843e04f91abe39e6f8bdc4f4adf4b8b9146f14414a5aaee8c26e5f92",
+      "hash_s": "cca6c8fdc8b6205f88f5b1a6f0af150a6fa9570262e24ad2dfeb67e2c39148e7",
+      "instance": 1,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I01_seed46_M10",
+      "seed": 46,
+      "test_payload_sha256": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I04_seed42_M10",
+      "hash_r": "41e30465dbae960191e6a26dac06b599f9331ac46ba2d1e23bc19679c94129d4",
+      "hash_s": "0cec13ad20acbf4191b9094c6d7f973010c3a3f465cd9f0d7bc326899de4c6c3",
+      "instance": 4,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I04_seed42_M10",
+      "seed": 42,
+      "test_payload_sha256": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I04_seed43_M10",
+      "hash_r": "6b8592ebcc220d7a0edbc6a0d0f25607f97007b0431637add7c5cdc59214ce11",
+      "hash_s": "b75dd9b81e5f205001cc7f625b0f3557296f1efbac0c9867c922e6a5b0ccec5f",
+      "instance": 4,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I04_seed43_M10",
+      "seed": 43,
+      "test_payload_sha256": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I04_seed44_M10",
+      "hash_r": "805d35d84a3f2bc50c8b788b460772b55e1125e18d8bb6eb7f108fd14c401842",
+      "hash_s": "51d5c9fac521afc9e7459371a1201c4617e5c2a76bf9260b1fef6dd6a9f64979",
+      "instance": 4,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I04_seed44_M10",
+      "seed": 44,
+      "test_payload_sha256": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I04_seed45_M10",
+      "hash_r": "70b5145c475d8cd75708776c9be609a46181e859c8c906ebd4b7da3858776c38",
+      "hash_s": "0d168d6903f660239b18ad06936b6ea437277a02193a4524286d3cb0c86803dc",
+      "instance": 4,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I04_seed45_M10",
+      "seed": 45,
+      "test_payload_sha256": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I04_seed46_M10",
+      "hash_r": "c29a01cfca5d5c3e1855783c82dc84175ec186ff5c3720b07edff1a65b39e519",
+      "hash_s": "3c40e4318b7b826bb8532fd479e933082d6b8d04993428b3fd6af813583fcba0",
+      "instance": 4,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I04_seed46_M10",
+      "seed": 46,
+      "test_payload_sha256": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I05_seed42_M10",
+      "hash_r": "ad5ab7b5f5ed03f6d0fdc85011195575c19b99315de133964c9eeaab6b758bf4",
+      "hash_s": "90f9c24b617f39cc5e2db504ce02216807f37bec0fbb38485dc8d344aa71fdd6",
+      "instance": 5,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I05_seed42_M10",
+      "seed": 42,
+      "test_payload_sha256": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I05_seed43_M10",
+      "hash_r": "da5c7d99f9c83a7d0e19a20a8de23d1a8a412ddb54ae45a0ac998945e081732f",
+      "hash_s": "882e2361b85c7b501a66d8edabfbeaa5cb7afe448e03bbf9203d9b096d5fb3b1",
+      "instance": 5,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I05_seed43_M10",
+      "seed": 43,
+      "test_payload_sha256": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I05_seed44_M10",
+      "hash_r": "bb8b2a9936e0fdfe4eda3a9579b5016bc19e15ed214fd72633d7b19ed48aa145",
+      "hash_s": "6432368bb5af8bb3274c85d4d3b6cec3901c75745a1ed08ec4041a59ccd1df2a",
+      "instance": 5,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I05_seed44_M10",
+      "seed": 44,
+      "test_payload_sha256": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I05_seed45_M10",
+      "hash_r": "ae9b25e9311fa2e66566122e87faf5a096293e2becbf14acc136fcf912eb8404",
+      "hash_s": "0b063d64c3e9fad516a77f7d983c9f043eec8d33c25ce66e5d62503227c9c29f",
+      "instance": 5,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I05_seed45_M10",
+      "seed": 45,
+      "test_payload_sha256": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I05_seed46_M10",
+      "hash_r": "3575dd12fef9e2beb123c2c7e67dc4bdbeaed8a1145134e6d5d643c60120ef19",
+      "hash_s": "4ca2fe9d2e309362cba30c01505f42e4ac6450e9197950fb616f1d90dfd23acd",
+      "instance": 5,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I05_seed46_M10",
+      "seed": 46,
+      "test_payload_sha256": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I06_seed42_M10",
+      "hash_r": "79f7ab023d4d0a98502ea5d5664e939c9b18392772c9c91e291423b74b82f1a4",
+      "hash_s": "d2dab577481e62485c1734e62837311cfcce10de70c46627c1940703247ba753",
+      "instance": 6,
+      "r13_e0_reference": {
+        "J": "43.56",
+        "delay_seconds": "0",
+        "distance_km": "217.8",
+        "file_sha256": "df1226d66fcd7cb2706f5981e03b06710fbb7e069a540e9170f4781278cf4abf",
+        "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+        "late_original_orders": 0,
+        "path": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\runs\\R13\\F4_DMC_MIXW_D24_I06_seed42_M10\\test25.json"
+      },
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I06_seed42_M10",
+      "seed": 42,
+      "test_payload_sha256": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I06_seed43_M10",
+      "hash_r": "6119888806b81558d89c4a8153882bf1a2fa1904b5d6e40e680da342662490ef",
+      "hash_s": "66812be1dfbfaf6422862529b0b96b958ab0737dc2fda1e97951ab9a9c4f7171",
+      "instance": 6,
+      "r13_e0_reference": {
+        "J": "42.64",
+        "delay_seconds": "0",
+        "distance_km": "213.2",
+        "file_sha256": "a2cf7fb0935672fd72937d210bceeb3d10dfe562f44e3e556831d2267a3b9570",
+        "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+        "late_original_orders": 0,
+        "path": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\runs\\R13\\F4_DMC_MIXW_D24_I06_seed43_M10\\test25.json"
+      },
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I06_seed43_M10",
+      "seed": 43,
+      "test_payload_sha256": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I06_seed44_M10",
+      "hash_r": "0f89f1e17e20f489389da13867a71ccb3f627f3e3acf877b326ee8a488b4ebe4",
+      "hash_s": "12287cae2a2ac5aebd9c74d6ecd37e4b5a3dea7b7a6e7050ff452b55ebf539ce",
+      "instance": 6,
+      "r13_e0_reference": {
+        "J": "45.28",
+        "delay_seconds": "0",
+        "distance_km": "226.4",
+        "file_sha256": "5b30da8d9010acbf22edea10fd24fe9fedb69686931976f91562afbf2e923a7a",
+        "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+        "late_original_orders": 0,
+        "path": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\runs\\R13\\F4_DMC_MIXW_D24_I06_seed44_M10\\test25.json"
+      },
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I06_seed44_M10",
+      "seed": 44,
+      "test_payload_sha256": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I06_seed45_M10",
+      "hash_r": "4a46bf657648889fa193248a994da6fad85c288bd03779bde42fcbb5474d1f82",
+      "hash_s": "6432368bb5af8bb3274c85d4d3b6cec3901c75745a1ed08ec4041a59ccd1df2a",
+      "instance": 6,
+      "r13_e0_reference": {
+        "J": "38.14",
+        "delay_seconds": "0",
+        "distance_km": "190.7",
+        "file_sha256": "ebeb3e69b9ea0efc84f316ac84b24e70e57cf9b16a1cb8f3fbd558e2acbded44",
+        "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+        "late_original_orders": 0,
+        "path": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\runs\\R13\\F4_DMC_MIXW_D24_I06_seed45_M10\\test25.json"
+      },
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I06_seed45_M10",
+      "seed": 45,
+      "test_payload_sha256": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I06_seed46_M10",
+      "hash_r": "1b9bf048018822ba800f4971736e93ba20ee95cd72a15e602951f911af1a3c90",
+      "hash_s": "6127cf3928b71983a97d0e69a90aee0ac111cc355bc97ef518431b269e44a54b",
+      "instance": 6,
+      "r13_e0_reference": {
+        "J": "31.7",
+        "delay_seconds": "0",
+        "distance_km": "158.5",
+        "file_sha256": "c02653771caffddb20cbc24db15e8ad839ba4dba562dab08b8693d7b9f905597",
+        "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+        "late_original_orders": 0,
+        "path": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\runs\\R13\\F4_DMC_MIXW_D24_I06_seed46_M10\\test25.json"
+      },
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I06_seed46_M10",
+      "seed": 46,
+      "test_payload_sha256": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I07_seed42_M10",
+      "hash_r": "41e30465dbae960191e6a26dac06b599f9331ac46ba2d1e23bc19679c94129d4",
+      "hash_s": "3632c2012f7ebd015682d699c75b3bd7dbfa41bfddb908fa89c5bb96dc8d3477",
+      "instance": 7,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I07_seed42_M10",
+      "seed": 42,
+      "test_payload_sha256": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I07_seed43_M10",
+      "hash_r": "606b7c2534100a8b32b9d4d4c0574b20e60718f8ebf7bf0452773dfb0ccc1bf4",
+      "hash_s": "275848c453819e0c4e23c8093759f55cf1a803e76eb9866a5f8da079acf73ff8",
+      "instance": 7,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I07_seed43_M10",
+      "seed": 43,
+      "test_payload_sha256": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I07_seed44_M10",
+      "hash_r": "92303ed99d53947ac1dcd13d70304e1002ae941ff5e4ba5083c13727e95d5013",
+      "hash_s": "51d5c9fac521afc9e7459371a1201c4617e5c2a76bf9260b1fef6dd6a9f64979",
+      "instance": 7,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I07_seed44_M10",
+      "seed": 44,
+      "test_payload_sha256": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I07_seed45_M10",
+      "hash_r": "476ea0957e7680ab65019de2ea9e47d26e9bd1f820923712358f784b4fcf0120",
+      "hash_s": "1037c002e58573c2509cd016eff899acf37f2a1b4a5ceddd2856e5710dcda382",
+      "instance": 7,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I07_seed45_M10",
+      "seed": 45,
+      "test_payload_sha256": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    },
+    {
+      "case": "F4_DMC_MIXW_D24_I07_seed46_M10",
+      "hash_r": "3f3869ad1f85f02b78eed6bc05c7253ddeb851d5bdd66ca38448393662308c19",
+      "hash_s": "512f7e17a6e218d082d989362a36a7ef0c2b2184c37b1c238e0f4976b9522240",
+      "instance": 7,
+      "r13_e0_reference": null,
+      "run_path": "D:\\LA\\experiments\\training\\F4-DepthMatchedCross-MixedMut-D2-4_I1-I16_M10_r04\\F4_DMC_MIXW_D24_I07_seed46_M10",
+      "seed": 46,
+      "test_payload_sha256": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484",
+      "train_repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb"
+    }
+  ],
+  "dataset": "D:\\LA\\datasets\\huawei-xingtian\\benchmark",
+  "evaluator_source": "D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\source",
+  "expected_rollouts": 50,
+  "gp_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "instances": [
+    1,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pinned_e4_files": {
+    "audit_support.py": "b2b0ad835bff6524189cff22d0c0e913bc3193ad73c9cdb4fdeebcdaf03ff583",
+    "native/f4batch.cpp": "db9097ac0a4008276802f516796ffe4fefe02ab40ff06064036b89fb0f2cf849",
+    "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "native/setup.py": "104cb45c14650028361d77c7e8b2ca7cb2835306464da579369a8e784bf5d68d",
+    "replay.py": "ea3ac15a9dd589b4c1cb54677634c0d6e589af4ebcffca22a7368a4eb715886b",
+    "selection.py": "374990ab04b152d13062ea747576cd6b081018f3f6ee27109edf13bff0c49d8f"
+  },
+  "requested_workers": 12,
+  "score_test25": "D:\\LA\\GP_DPDP\\research\\results\\f4_adaptive_multi_scenario\\score_test25.py",
+  "simulator_seed": 0,
+  "status": "PASS",
+  "test25_payloads_will_be_rebuilt_from_the_locked_train_run": true,
+  "test_payload_sha256_by_instance": {
+    "1": "15d40f9aa9317f92494a24685d1a9dd1c58844452b49a417a27ee9bc02ff0c2f",
+    "4": "9ca2c375319eb9bb9c0eb8df877e4fe5cefaba040c8b4e78ede3c19e41efc538",
+    "5": "dfa6bff89a6cb26a3cf5373f88618eb24d40713d2e88e9f53248d31765dc1ae4",
+    "6": "86e459def094c4f49e7be1ef84f3dc7afc392996336d65a6f32143b5380c736e",
+    "7": "fde2ac4a8ecabd88d0b454b54ebe2d60a1f0ad8910b7f303e53ec02066d8c484"
+  }
+}

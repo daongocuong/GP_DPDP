@@ -1,0 +1,12 @@
+{
+  "base_commit": "a4262f0af08ebc4945810632de512e63d9453b67",
+  "source_path": "research/results/f4_deadline_aware_selection",
+  "files": {
+    "replay.py": "ea3ac15a9dd589b4c1cb54677634c0d6e589af4ebcffca22a7368a4eb715886b",
+    "selection.py": "374990ab04b152d13062ea747576cd6b081018f3f6ee27109edf13bff0c49d8f",
+    "audit_support.py": "b2b0ad835bff6524189cff22d0c0e913bc3193ad73c9cdb4fdeebcdaf03ff583",
+    "native/f4batch.cpp": "db9097ac0a4008276802f516796ffe4fefe02ab40ff06064036b89fb0f2cf849",
+    "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "native/setup.py": "104cb45c14650028361d77c7e8b2ca7cb2835306464da579369a8e784bf5d68d"
+  }
+}
