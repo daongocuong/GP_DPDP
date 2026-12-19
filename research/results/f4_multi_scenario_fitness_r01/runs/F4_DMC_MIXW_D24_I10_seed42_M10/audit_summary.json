@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "sqlite_integrity": "ok",
+  "positions": 1000,
+  "expected_positions": 1000,
+  "generations": 10,
+  "orders": 75,
+  "items": 250,
+  "fleet_count": 5,
+  "distance_divisor": 5,
+  "all_rollouts_audit_pass": true,
+  "max_independent_j_error": "0E-20",
+  "initial_location_hashes": 1,
+  "physical_attempts": 2301,
+  "physical_successes": 2301,
+  "physical_failures_historical": 0,
+  "unresolved_failed_evaluations": 0,
+  "unique_ordered_pair_asts": 767,
+  "historical_cache_used": false,
+  "validation_used": false,
+  "test25_accessed": false
+}

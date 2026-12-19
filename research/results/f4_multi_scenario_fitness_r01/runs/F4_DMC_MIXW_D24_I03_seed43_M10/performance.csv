@@ -1,0 +1,10 @@
+run_id,stage,generation,workers_requested,new_rollouts,cache_hits,rollouts_per_second,wall_seconds,feature_extraction_seconds,sequencing_candidate_evaluations,routing_finalist_evaluations,peak_process_tree_ram_mb,ram_measurement
+F4_seed43,Train,0,12,156,144,10.13137,15.3977,2.8810810994764324,97823,18500,958.59,Win32 working set parent plus child workers
+F4_seed43,Train,1,12,231,69,10.44481,22.1163,2.9386635015252978,39475,18500,980.36,Win32 working set parent plus child workers
+F4_seed43,Train,2,12,249,51,10.65822,23.3622,3.001661699730903,36230,18500,982.47,Win32 working set parent plus child workers
+F4_seed43,Train,3,12,228,72,10.77794,21.1543,3.0229935990064405,33611,18500,996.25,Win32 working set parent plus child workers
+F4_seed43,Train,4,12,240,60,10.67641,22.4795,3.109540699602803,29660,18500,999.86,Win32 working set parent plus child workers
+F4_seed43,Train,5,12,216,84,10.85009,19.9077,3.0377665003179573,28906,18500,999.86,Win32 working set parent plus child workers
+F4_seed43,Train,6,12,213,87,10.73321,19.8449,2.9682870995020494,32308,18500,999.86,Win32 working set parent plus child workers
+F4_seed43,Train,7,12,213,87,10.73586,19.84,2.9857100994559005,28003,18500,999.86,Win32 working set parent plus child workers
+F4_seed43,Train,8,12,222,78,10.55851,21.0257,2.989999900397379,27017,18500,999.86,Win32 working set parent plus child workers

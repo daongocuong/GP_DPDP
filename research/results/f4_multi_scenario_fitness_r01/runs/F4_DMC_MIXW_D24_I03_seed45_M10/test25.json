@@ -1,0 +1,37 @@
+{
+  "eval_key": "d4eb251216ff8873b33711a1c03001bf0a954c8f07b2ffc10c5385e122c2b23b",
+  "seed_gp": 45,
+  "architecture": "Q1p",
+  "tree_hashes_ordered": [
+    "569ac56fc50d0d4943424fc7c399dd9d1da6db87ea6dbbec421892248b3209b0",
+    "133777a6cc08a92cc2958c8f7bfa4f15e0aa0dd0fa96139c63e317acbb5d0ca7"
+  ],
+  "instance": 3,
+  "partition": "train",
+  "simulator_seed": 0,
+  "contract": "dpdp-execution-commitment-v3",
+  "orders": 13,
+  "items": 20,
+  "total_distance_km": "224.1",
+  "total_delay_seconds": "0",
+  "late_original_orders": 0,
+  "J_reported": "44.82",
+  "J_recalculated": "44.82",
+  "J_error": "0.00",
+  "orders_sha256": "372021f5713d21bd4c65c96b2dd9caf88720190fb3e3350fe64eabda5630a10a",
+  "audit_status": "PASS",
+  "audit_decisions": 154,
+  "physical_deliveries": 20,
+  "seq_evaluations": 0,
+  "routing_evaluations": 0,
+  "elapsed_seconds": 0.26274,
+  "worker_pid": 18840,
+  "decision_signature_sha256": "05004dac8095f51319deab99eca25529e21643e592fbd75fc2733d66e4a44499",
+  "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+  "native_backend": {
+    "f4batch_sha256": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+    "fast_forecast_sha256": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108",
+    "module_dir": "D:\\LA\\experiments\\training\\f4_multi_scenario_fitness_r01\\F4_DMC_MIXW_D24_I03_seed45_M10",
+    "hold_protocol": "experimental-fixed-tail-v1"
+  }
+}

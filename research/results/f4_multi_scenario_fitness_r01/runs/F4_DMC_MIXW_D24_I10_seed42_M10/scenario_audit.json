@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "positions": 1000,
+  "unique_pairs": 767,
+  "actual_training_rollouts": {
+    "PASS": 2301
+  },
+  "champion_mean_J": "115415.8451851851851851851852",
+  "test_seed": 0
+}
