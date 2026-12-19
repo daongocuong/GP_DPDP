@@ -1,0 +1,39 @@
+{
+  "run_id": "F4_DMC_MIXW_D24_I03_seed45_M10_adaptive",
+  "instance": 3,
+  "gp_seed": 45,
+  "simulator_seed": 0,
+  "feature_set": "F4",
+  "scaling": "fixed_units_v1",
+  "train_fraction": 0.75,
+  "mutation": 0.1,
+  "mutation_operator": "mixed",
+  "initial_target_depths": [
+    2,
+    3,
+    4
+  ],
+  "workers": 10,
+  "repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb",
+  "train_orders": 37,
+  "test_orders": 13,
+  "test_payload_sha256": "372021f5713d21bd4c65c96b2dd9caf88720190fb3e3350fe64eabda5630a10a",
+  "crossover_operator": "depth_matched_subtree",
+  "crossover_probability": 0.8,
+  "mutation_mix": {
+    "feature": 0.3,
+    "constant": 0.2,
+    "subtree": 0.5
+  },
+  "subtree_mutation_operator": "standard_subtree",
+  "mutation_unavailable_policy": "renormalize",
+  "crossover_attempts": 10,
+  "crossover_reject_identical": true,
+  "adaptive": true,
+  "simulator_seeds": [
+    0,
+    1,
+    2
+  ],
+  "baseline_snapshot_sha256": "e5cad7fd7bda2d11d240cbd4e7436f4dbbf6df334cc459cff5df71b909f54d2b"
+}

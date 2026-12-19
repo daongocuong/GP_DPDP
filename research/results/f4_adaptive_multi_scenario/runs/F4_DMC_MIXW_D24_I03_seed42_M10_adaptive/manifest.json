@@ -1,0 +1,297 @@
+{
+  "status": "PASS",
+  "run_id": "F4_DMC_MIXW_D24_I03_seed42_M10_adaptive",
+  "created_utc": "2026-12-19T06:13:27.773397+00:00",
+  "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+  "source_hashes": {
+    "dpdp_gp.py": "73a82c2e0a8bd389fb2ed8a99a85671bc1da36c26afd4e60281f4bfd231ebd46",
+    "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+    "dpdp_feasibility.py": "a37b9a42fee4d7bfb11881a2a876f7f1bf23c6b3357e22229d31f417cfd489cb",
+    "dpdp_schedule.py": "f155a256f0ddf99ba2219e8177aed7d9d697b07bdd01ccb34a6cc4474a3611f0",
+    "dpdp_contract.py": "01fef07d0a0916d64bda049341910d5e12be1b8b34070cd1f3c9fd08a9ccf05f",
+    "run_dpdp_insertion.py": "e5654c8fb05331cce02321df4cb56f6eb31705d9cc456303cb4e3eaf90c7a457",
+    "dpdp_dataset.py": "e7a5af383e80000b1e2daf6156b7e9c51e278d25c4782c87bb9cd9cf4c33d935",
+    "dpdp_v3_independent_audit.py": "e71cc0f2089996dc46c4635b1e9fcb60f40ae96473bd20fd2f06f90996bef985",
+    "verify_dpdp_score.py": "3bd2be5d1f754b0698219e2682d54b499ce7298bab2c14ccf409c96ff9a55360",
+    "dpdp_v3_trace.py": "e1426aab616d7e95e191b50b66837b3620851971998abc4d539933972b254544",
+    "dpdp_rollout_manifest.py": "e423dbd2c3daeb0f3cf978ac26de400d4976c7e9267691147333b1ab42e1ff4c",
+    "examples/case_studies/dpdp/dpdp_main.py": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+    "examples/case_studies/dpdp/dpdp_problemdata.py": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+    "src/dvrpsim/model.py": "e374135f827401fab40292aa0ef5636a8441334f5f7e434e9b23e79eb1133682",
+    "src/dvrpsim/elements/vehicle.py": "6318461fdd76d3c88b3837dc2e8e3378b1881ac4a2fe636f9b9ca5c4850d8337",
+    "src/dvrpsim/elements/order.py": "3ae0ec7045fd7e1c3a5922a72c8b7debf994641564e1372e3ddc640988edfd0e",
+    "protocols/dpdp_execution_commitment_v3.json": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed"
+  },
+  "overlay_sha256": "ad2764f370a796d63a246770f5ad7c73e76b1241773b6fb0231f20a9455e68c1",
+  "runner_sha256_at_execution": "086742827e21345167726836f53bc3d4d75ff05b0ee1f5b0cda26eb763520968",
+  "feature_core_sha256_at_execution": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+  "e04_support_sha256_at_execution": "6458ddde7458cf2504607945ae929428a5b1de0934bff2c9e64b8e36f724e897",
+  "test_sha256": "cded6fcf3e413ab3884de51e1ab85e37b588dac5d7a0fe4bf61cb4c19ecf046c",
+  "protocol_sha256": "996e2c28309a0c1f8bbd3a4a45880270f06d3113258c3803945e74565b192314",
+  "config_hash": "42e330bb88c365c3b8ea0585ed60a85daf407c2cad237f5eb9b0bc62c1273c8a",
+  "data_hashes": {
+    "instance3_orders_csv_sha256": "4cf3b10bf5c198cbdfb1a4169948e56d51f4d502299a26584e26b4aee17ce03d",
+    "instance3_fleet_csv_sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430",
+    "factory_info_csv_sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4",
+    "route_info_csv_sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550",
+    "default_simulator_seed0_initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa"
+  },
+  "train75_percent_payload_sha256": "e84dab98ee7bd5680f50970236689570f0c81fb745febf0492015487eb5ef354",
+  "train_original_order_count": 37,
+  "train_item_count": 58,
+  "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+  "GP_seeds": [
+    42
+  ],
+  "feature_sets": [
+    "F4"
+  ],
+  "population": 100,
+  "generations": "G0-G9",
+  "mutation": 0.1,
+  "crossover": 0.8,
+  "workers": 10,
+  "logical_processors": 16,
+  "python": "3.13.17",
+  "prior_cache_used": false,
+  "test25_accessed": false,
+  "full_day100_accessed": false,
+  "other_instances_accessed": false,
+  "config": {
+    "experiment": "F4_DMC_MIXW_D24_I03_seed42_M10_adaptive",
+    "protocol_sha256": "996e2c28309a0c1f8bbd3a4a45880270f06d3113258c3803945e74565b192314",
+    "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+    "source_hashes": {
+      "dpdp_gp.py": "73a82c2e0a8bd389fb2ed8a99a85671bc1da36c26afd4e60281f4bfd231ebd46",
+      "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+      "dpdp_feasibility.py": "a37b9a42fee4d7bfb11881a2a876f7f1bf23c6b3357e22229d31f417cfd489cb",
+      "dpdp_schedule.py": "f155a256f0ddf99ba2219e8177aed7d9d697b07bdd01ccb34a6cc4474a3611f0",
+      "dpdp_contract.py": "01fef07d0a0916d64bda049341910d5e12be1b8b34070cd1f3c9fd08a9ccf05f",
+      "run_dpdp_insertion.py": "e5654c8fb05331cce02321df4cb56f6eb31705d9cc456303cb4e3eaf90c7a457",
+      "dpdp_dataset.py": "e7a5af383e80000b1e2daf6156b7e9c51e278d25c4782c87bb9cd9cf4c33d935",
+      "dpdp_v3_independent_audit.py": "e71cc0f2089996dc46c4635b1e9fcb60f40ae96473bd20fd2f06f90996bef985",
+      "verify_dpdp_score.py": "3bd2be5d1f754b0698219e2682d54b499ce7298bab2c14ccf409c96ff9a55360",
+      "dpdp_v3_trace.py": "e1426aab616d7e95e191b50b66837b3620851971998abc4d539933972b254544",
+      "dpdp_rollout_manifest.py": "e423dbd2c3daeb0f3cf978ac26de400d4976c7e9267691147333b1ab42e1ff4c",
+      "examples/case_studies/dpdp/dpdp_main.py": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+      "examples/case_studies/dpdp/dpdp_problemdata.py": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+      "src/dvrpsim/model.py": "e374135f827401fab40292aa0ef5636a8441334f5f7e434e9b23e79eb1133682",
+      "src/dvrpsim/elements/vehicle.py": "6318461fdd76d3c88b3837dc2e8e3378b1881ac4a2fe636f9b9ca5c4850d8337",
+      "src/dvrpsim/elements/order.py": "3ae0ec7045fd7e1c3a5922a72c8b7debf994641564e1372e3ddc640988edfd0e",
+      "protocols/dpdp_execution_commitment_v3.json": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed"
+    },
+    "overlay_sha256": "ad2764f370a796d63a246770f5ad7c73e76b1241773b6fb0231f20a9455e68c1",
+    "runner_sha256": "086742827e21345167726836f53bc3d4d75ff05b0ee1f5b0cda26eb763520968",
+    "core_sha256": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+    "support_sha256": "6458ddde7458cf2504607945ae929428a5b1de0934bff2c9e64b8e36f724e897",
+    "test_sha256": "cded6fcf3e413ab3884de51e1ab85e37b588dac5d7a0fe4bf61cb4c19ecf046c",
+    "data_hashes": {
+      "instance3_orders_csv_sha256": "4cf3b10bf5c198cbdfb1a4169948e56d51f4d502299a26584e26b4aee17ce03d",
+      "instance3_fleet_csv_sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430",
+      "factory_info_csv_sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4",
+      "route_info_csv_sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550",
+      "default_simulator_seed0_initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa"
+    },
+    "feature_context_hashes": {
+      "F4": {
+        "definition": {
+          "native_build_manifest": {
+            "status": "NATIVE_WINDOWS_X64_BUILT",
+            "built_at_utc": "2026-12-17T12:33:36.939407+00:00",
+            "python_version": "3.13.17",
+            "python_abi": ".cp313-win_amd64.pyd",
+            "python_executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+            "architecture": "AMD64",
+            "compiler": {
+              "name": "MSVC",
+              "version": "19.44.35230",
+              "toolset": "14.44.35207",
+              "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+              "windows_sdk": "10.0.22621.0"
+            },
+            "flags": {
+              "c": [
+                "/O2",
+                "/fp:strict"
+              ],
+              "cxx": [
+                "/O2",
+                "/std:c++17",
+                "/fp:strict"
+              ],
+              "fast_math": false
+            },
+            "source_hashes": {
+              "native/f4batch.cpp": "b7a2bc00dbdd65531f20d53b8f1a3a1e6cf108c1f631973c142b691dc04c143a",
+              "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+              "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+              "setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80"
+            },
+            "binary_hashes": {
+              "f4batch.cp313-win_amd64.pyd": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+              "fast_forecast.cp313-win_amd64.pyd": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+            }
+          },
+          "hold_protocol": "experimental-fixed-tail-v1 for completed F4 rollout tails",
+          "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+          "pinned_source_hashes": {
+            "dpdp_gp.py": "73a82c2e0a8bd389fb2ed8a99a85671bc1da36c26afd4e60281f4bfd231ebd46",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "dpdp_feasibility.py": "a37b9a42fee4d7bfb11881a2a876f7f1bf23c6b3357e22229d31f417cfd489cb",
+            "dpdp_schedule.py": "f155a256f0ddf99ba2219e8177aed7d9d697b07bdd01ccb34a6cc4474a3611f0",
+            "dpdp_contract.py": "01fef07d0a0916d64bda049341910d5e12be1b8b34070cd1f3c9fd08a9ccf05f",
+            "run_dpdp_insertion.py": "e5654c8fb05331cce02321df4cb56f6eb31705d9cc456303cb4e3eaf90c7a457",
+            "dpdp_dataset.py": "e7a5af383e80000b1e2daf6156b7e9c51e278d25c4782c87bb9cd9cf4c33d935",
+            "dpdp_v3_independent_audit.py": "e71cc0f2089996dc46c4635b1e9fcb60f40ae96473bd20fd2f06f90996bef985",
+            "verify_dpdp_score.py": "3bd2be5d1f754b0698219e2682d54b499ce7298bab2c14ccf409c96ff9a55360",
+            "dpdp_v3_trace.py": "e1426aab616d7e95e191b50b66837b3620851971998abc4d539933972b254544",
+            "dpdp_rollout_manifest.py": "e423dbd2c3daeb0f3cf978ac26de400d4976c7e9267691147333b1ab42e1ff4c",
+            "examples/case_studies/dpdp/dpdp_main.py": "463f20e6532a7a9f990b914a88eb010396dd4f13487f47abe22c1558ea6db5d9",
+            "examples/case_studies/dpdp/dpdp_problemdata.py": "83b4f6502e9e42fe2adcd2c2f2f6fa2eb4728d581b64bae919a7d8ae8956fc61",
+            "src/dvrpsim/model.py": "e374135f827401fab40292aa0ef5636a8441334f5f7e434e9b23e79eb1133682",
+            "src/dvrpsim/elements/vehicle.py": "6318461fdd76d3c88b3837dc2e8e3378b1881ac4a2fe636f9b9ca5c4850d8337",
+            "src/dvrpsim/elements/order.py": "3ae0ec7045fd7e1c3a5922a72c8b7debf994641564e1372e3ddc640988edfd0e",
+            "protocols/dpdp_execution_commitment_v3.json": "c751559337adbe2138a455819465764d726cf4bba26e5544715df4b90e44b6ed"
+          },
+          "gp_depth_node_overlay_sha256": "ad2764f370a796d63a246770f5ad7c73e76b1241773b6fb0231f20a9455e68c1",
+          "e04_support_sha256": "6458ddde7458cf2504607945ae929428a5b1de0934bff2c9e64b8e36f724e897",
+          "round_a_runner_sha256": "086742827e21345167726836f53bc3d4d75ff05b0ee1f5b0cda26eb763520968",
+          "feature_core_sha256": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+          "data_hashes": {
+            "instance3_orders_csv_sha256": "4cf3b10bf5c198cbdfb1a4169948e56d51f4d502299a26584e26b4aee17ce03d",
+            "instance3_fleet_csv_sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430",
+            "factory_info_csv_sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4",
+            "route_info_csv_sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550",
+            "default_simulator_seed0_initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa"
+          },
+          "partition_orders_sha256": "e84dab98ee7bd5680f50970236689570f0c81fb745febf0492015487eb5ef354",
+          "source_orders_sha256": "4cf3b10bf5c198cbdfb1a4169948e56d51f4d502299a26584e26b4aee17ce03d",
+          "fleet_sha256": "48b5d211ec606d25f37280f8c115c21ec2de1a7680c905bdc6fcf02ee9c15430",
+          "instance": 3,
+          "partition": "Train75",
+          "simulator_seed": 0,
+          "contract": "dpdp-execution-commitment-v3",
+          "dispatch_seconds": 600,
+          "python_version": "3.13.17",
+          "coalescing": "E04 same-factory merge after feasibility: merge adjacent equal factories unless left visit has pickups and right visit has deliveries",
+          "independent_audit": "pinned dpdp_v3_independent_audit.audit via E04 rollout wrapper",
+          "independent_scorer": "pinned run_dpdp_insertion.verify and scorer source hash",
+          "tie_breaking": "score then vehicle id, pickup index, delivery index; S chooses per-vehicle finalist, R chooses among finalists",
+          "numeric_policy": {
+            "epsilon": 1e-09,
+            "protected_division": "return numerator if abs(denominator)<=epsilon",
+            "saturation": 1000000000000.0,
+            "nonfinite": "raise NumericTreeError; invalidate entire rollout"
+          },
+          "feature_set": "F4",
+          "scaling": "fixed_units_v1",
+          "S_schema": [
+            "delta_distance_km",
+            "delta_tardiness_seconds",
+            "delta_waiting_seconds",
+            "new_order_slack_seconds",
+            "min_residual_capacity",
+            "old_push_slots",
+            "buffer_loss_slots",
+            "max_old_push_slots",
+            "min_old_slack_slots",
+            "mean_old_positive_slack_slots",
+            "tight_old_fraction",
+            "old_late_order_count",
+            "max_old_tardiness_slots"
+          ],
+          "R_schema": [
+            "delta_distance_km",
+            "delta_tardiness_seconds",
+            "delta_waiting_seconds",
+            "new_order_slack_seconds",
+            "min_residual_capacity",
+            "remaining_work_slots",
+            "finish_extension_slots",
+            "committed_remaining_slots",
+            "route_remaining_distance_km",
+            "route_stop_count",
+            "assigned_unfinished_order_count",
+            "current_load_fraction",
+            "new_pickup_load_fraction"
+          ],
+          "effective_units": {
+            "S": {
+              "delta_distance_km": "scaled value; kilometres divided by 10",
+              "delta_tardiness_seconds": "scaled value; seconds divided by 600",
+              "delta_waiting_seconds": "scaled value; seconds divided by 600",
+              "new_order_slack_seconds": "scaled value; seconds divided by 600",
+              "min_residual_capacity": "fraction; standard-pallet residual divided by candidate-vehicle capacity",
+              "old_push_slots": "600-second slots; sum positive latest-delivery delay for distinct old orders",
+              "buffer_loss_slots": "600-second slots; sum loss of old-order buffer clipped to [0,1800] seconds",
+              "max_old_push_slots": "600-second slots; largest positive latest-delivery delay for an old order",
+              "min_old_slack_slots": "600-second slots; minimum signed due-minus-latest forecast among old orders",
+              "mean_old_positive_slack_slots": "600-second slots; mean max(0,due-latest) among old orders",
+              "tight_old_fraction": "fraction; old orders whose after slack is below 1800 seconds, including late orders",
+              "old_late_order_count": "scaled count; count divided by 10",
+              "max_old_tardiness_slots": "600-second slots; maximum positive old-order tardiness after insertion"
+            },
+            "R": {
+              "delta_distance_km": "scaled value; kilometres divided by 10",
+              "delta_tardiness_seconds": "scaled value; seconds divided by 600",
+              "delta_waiting_seconds": "scaled value; seconds divided by 600",
+              "new_order_slack_seconds": "scaled value; seconds divided by 600",
+              "min_residual_capacity": "fraction; standard-pallet residual divided by candidate-vehicle capacity",
+              "remaining_work_slots": "600-second slots; forecast vehicle tail from now to last leave event after insertion",
+              "finish_extension_slots": "600-second slots; after-minus-before vehicle tail, signed",
+              "committed_remaining_slots": "600-second slots; forecast time until current/locked destination prefix completes",
+              "route_remaining_distance_km": "scaled value; kilometres divided by 10",
+              "route_stop_count": "scaled count; count divided by 10",
+              "assigned_unfinished_order_count": "scaled count; count divided by 10",
+              "current_load_fraction": "fraction; current onboard quantity divided by vehicle capacity before insertion",
+              "new_pickup_load_fraction": "fraction; onboard quantity immediately after new group pickup divided by capacity"
+            }
+          },
+          "terminal_sampling": "uniform over role terminals",
+          "feature_implementation_sha256": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140"
+        },
+        "sha256": "4b17fa8da26360a429dc2e1812fac39bc4163ecb9bb0bc8c968e833a1f971b12"
+      }
+    },
+    "population": 100,
+    "generations": 10,
+    "GP_seeds": [
+      42
+    ],
+    "feature_sets": [
+      "F4"
+    ],
+    "mutation": 0.1,
+    "crossover": 0.8,
+    "max_depth": 8,
+    "max_nodes_per_tree": 511,
+    "max_nodes_pair": 1022
+  },
+  "training_started": true,
+  "run_control_sha256": "6ff35858205d74f3cb5325816fcdccb899633f201372b502d9991bb8ccd6b86f",
+  "preflight_rollouts": 0,
+  "preflight_status": "PASS",
+  "training_started_utc": "2026-12-19T06:13:29.869502+00:00",
+  "completed_utc": "2026-12-19T06:14:45.937574+00:00",
+  "population_positions": 1000,
+  "train_champion_J": "73.12",
+  "unique_ordered_pair_ast_count": 812,
+  "physical_rollout_attempts": 984,
+  "audit": "PASS",
+  "artifact_sha256": {
+    "generation_stats.csv": "398aa41a11dbbd1cc3d63753b81b8d1bb3ea80fcdb30d57eefd652def2cc0611",
+    "tree_complexity.csv": "669d42d2dd85436b1edba364197f38be87549ddcc715021695ad7e11a836e518",
+    "feature_usage.csv": "d4db79851d64ed3038bd0f492686bd2c2676d81d976d24ca99f8ae023dceea7b",
+    "candidate_feature_stats.csv": "91ebf9c4cc09120e73d6e48eb99a3cdbaf13111a752c3f5487266e9e1fe592b7",
+    "genetic_operator_stats.csv": "c2c661f1b390fe9faa1a0f3c1df93cd4aee5b11f78f172b84b70b4dade597702",
+    "champions.csv": "c798991a126025ff39abddcf7e3990975891e391bc1962c7d61b5263c5d8f840",
+    "winner_asts.json": "555d010ba0f04c8e0fdd9a31b353bc29acccd838b2c253fc4f396f317ddcf8ec",
+    "convergence_analysis.csv": "c5083c6480a0dc6a954a7a11d736b42c8923a7e115a9dd7018da2c3ad62f3b1f",
+    "audit_summary.json": "52d274f4c409f3da847c98fc9a23611ca1d4c581e09d7e8d9210409765844dc5",
+    "analysis_report.md": "59de63d3996d53f37d790f64d091d01973241e7fe1921120d85f67f69943af9f",
+    "performance_summary.json": "121c5d81ca95f5b866f6d112048f6f7cf45dd672e8dbc03f055f707921e913be",
+    "top5_pairs.csv": "90277929dc219d07650d6b850eda0bc13285a581c5a95a0ea9a39ea2df16a6b8",
+    "top5_selection_lock.json": "367b2bc6234c2729bb7ec98f77f243b5a5421fb0bcb998060991a541332ee915",
+    "top5_pairs.json": "4c4ee25f62ab5081f3c24ee5a16b6255035bc78dac7badd54f8630d281bd5f6b"
+  }
+}
