@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-12-19T14:24:11.877922+00:00",
+  "checks": [
+    {
+      "check": "40 terminal names and F0-F7 schemas",
+      "status": "PASS"
+    },
+    {
+      "check": "F0 source units and F1 signed fixed scaling",
+      "status": "PASS"
+    },
+    {
+      "check": "multi-item original order deduplicated and inserted order excluded",
+      "status": "PASS"
+    },
+    {
+      "check": "late-order delta uses admitted-item due map, not a nonexistent forecast field",
+      "status": "PASS"
+    },
+    {
+      "check": "empty old set, late push and earlier delivery arithmetic",
+      "status": "PASS"
+    },
+    {
+      "check": "forecast pickup event follows dock, unload, and item loading order",
+      "status": "PASS"
+    },
+    {
+      "check": "locked-prefix remaining time and empty route semantics",
+      "status": "PASS"
+    },
+    {
+      "check": "no-row vehicle tail and signed route-duration decrease",
+      "status": "PASS"
+    },
+    {
+      "check": "same-factory coalescing and pickup-before-delivery guard",
+      "status": "PASS"
+    },
+    {
+      "check": "role-specific terminal schema rejects wrong role",
+      "status": "PASS"
+    },
+    {
+      "check": "R16 accepts a zero numerator but rejects an empty feasible set",
+      "status": "PASS"
+    },
+    {
+      "check": "F7 grouped feature sampling is deterministic for fixed RNG",
+      "status": "PASS"
+    },
+    {
+      "check": "511-node/depth cap, schema-aware AST roundtrip, and protected division",
+      "status": "PASS"
+    },
+    {
+      "check": "subtree mutation changes AST including equal-depth replacement; crossover stays in role",
+      "status": "PASS"
+    },
+    {
+      "check": "F4 depth-matched crossover and mixed mutation",
+      "status": "PASS"
+    },
+    {
+      "check": "batch collector durably records all terminal failures before abort",
+      "status": "PASS"
+    },
+    {
+      "check": "F4-only train path skips legacy simulator preflight",
+      "status": "PASS"
+    },
+    {
+      "check": "Instance 10 Train75% hash, orders, items, fleet and 5 vehicles",
+      "status": "PASS"
+    },
+    {
+      "check": "F4 ordered G0 S/R determinism",
+      "status": "PASS"
+    },
+    {
+      "check": "F4 role schema and depth/node cap",
+      "status": "PASS"
+    },
+    {
+      "check": "Windows spawn pool and deterministic completion order",
+      "status": "PASS",
+      "workers_requested": 12,
+      "distinct_processes": 12
+    },
+    {
+      "check": "production worker initializer loaded verified native F4 backend",
+      "status": "PASS",
+      "native_worker_count": 12,
+      "binary_hashes": {
+        "f4batch": [
+          "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943"
+        ],
+        "fast_forecast": [
+          "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+        ]
+      }
+    },
+    {
+      "check": "SQLite has no rollout calls",
+      "status": "PASS",
+      "integrity": "ok"
+    },
+    {
+      "check": "No simulator rollout dispatched during preparation",
+      "status": "PASS"
+    }
+  ],
+  "rollouts_started": false,
+  "simulator_called": false,
+  "physical_rollout_attempts": 0,
+  "train_payload_sha256": "0190a947f0a564abf2da2f6d8010258440047792dfc689f4a15638a78d92d0ea",
+  "workers_requested": 12,
+  "distinct_worker_processes": 12,
+  "native_backend_worker_count": 12,
+  "native_binary_hashes": {
+    "f4batch": [
+      "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943"
+    ],
+    "fast_forecast": [
+      "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+    ]
+  }
+}

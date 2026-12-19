@@ -1,0 +1,135 @@
+{
+  "selection_basis": "Train75% only",
+  "winner": {
+    "run_id": "F4_seed46",
+    "gp_seed": 46,
+    "feature_set": "F4",
+    "first_generation": 9,
+    "train_J": "95854.46444444444444444444444",
+    "total_delay_seconds": "34450.0",
+    "late_orders": 6,
+    "km": "800.1",
+    "orders": 75,
+    "items": 250,
+    "nodes_s": 1,
+    "nodes_r": 5,
+    "depth_s": 0,
+    "depth_r": 2,
+    "hash_s": "1037c002e58573c2509cd016eff899acf37f2a1b4a5ceddd2856e5710dcda382",
+    "hash_r": "a7433bacfdc16faf9776376d841c452836defd0b7ea57ffaa4a7eb5050002902",
+    "pair_hash": "686436dfa0f9d17e6ca47d089eb28cbf7394ca17376829e5bb1ad6e9ee50f629",
+    "unique_pair_asts": 794,
+    "audit": "PASS",
+    "sequencing": {
+      "role": "S",
+      "ast": {
+        "feature": "delta_waiting_seconds"
+      },
+      "canonical_ast": "{\"feature\":\"delta_waiting_seconds\"}",
+      "expression": "delta_waiting_seconds",
+      "sha256": "1037c002e58573c2509cd016eff899acf37f2a1b4a5ceddd2856e5710dcda382",
+      "node_count": 1,
+      "depth": 0,
+      "terminals": {
+        "delta_waiting_seconds": 1
+      },
+      "operators": {},
+      "terminal_schema": [
+        "delta_distance_km",
+        "delta_tardiness_seconds",
+        "delta_waiting_seconds",
+        "new_order_slack_seconds",
+        "min_residual_capacity",
+        "old_push_slots",
+        "buffer_loss_slots",
+        "max_old_push_slots",
+        "min_old_slack_slots",
+        "mean_old_positive_slack_slots",
+        "tight_old_fraction",
+        "old_late_order_count",
+        "max_old_tardiness_slots"
+      ],
+      "feature_units": {
+        "delta_distance_km": "scaled value; kilometres divided by 10",
+        "delta_tardiness_seconds": "scaled value; seconds divided by 600",
+        "delta_waiting_seconds": "scaled value; seconds divided by 600",
+        "new_order_slack_seconds": "scaled value; seconds divided by 600",
+        "min_residual_capacity": "fraction; standard-pallet residual divided by candidate-vehicle capacity",
+        "old_push_slots": "600-second slots; sum positive latest-delivery delay for distinct old orders",
+        "buffer_loss_slots": "600-second slots; sum loss of old-order buffer clipped to [0,1800] seconds",
+        "max_old_push_slots": "600-second slots; largest positive latest-delivery delay for an old order",
+        "min_old_slack_slots": "600-second slots; minimum signed due-minus-latest forecast among old orders",
+        "mean_old_positive_slack_slots": "600-second slots; mean max(0,due-latest) among old orders",
+        "tight_old_fraction": "fraction; old orders whose after slack is below 1800 seconds, including late orders",
+        "old_late_order_count": "scaled count; count divided by 10",
+        "max_old_tardiness_slots": "600-second slots; maximum positive old-order tardiness after insertion"
+      }
+    },
+    "routing": {
+      "role": "R",
+      "ast": {
+        "op": "+",
+        "args": [
+          {
+            "feature": "finish_extension_slots"
+          },
+          {
+            "op": "*",
+            "args": [
+              {
+                "feature": "route_stop_count"
+              },
+              {
+                "feature": "remaining_work_slots"
+              }
+            ]
+          }
+        ]
+      },
+      "canonical_ast": "{\"args\":[{\"feature\":\"finish_extension_slots\"},{\"args\":[{\"feature\":\"route_stop_count\"},{\"feature\":\"remaining_work_slots\"}],\"op\":\"*\"}],\"op\":\"+\"}",
+      "expression": "(finish_extension_slots + (route_stop_count * remaining_work_slots))",
+      "sha256": "a7433bacfdc16faf9776376d841c452836defd0b7ea57ffaa4a7eb5050002902",
+      "node_count": 5,
+      "depth": 2,
+      "terminals": {
+        "remaining_work_slots": 1,
+        "route_stop_count": 1,
+        "finish_extension_slots": 1
+      },
+      "operators": {
+        "+": 1,
+        "*": 1
+      },
+      "terminal_schema": [
+        "delta_distance_km",
+        "delta_tardiness_seconds",
+        "delta_waiting_seconds",
+        "new_order_slack_seconds",
+        "min_residual_capacity",
+        "remaining_work_slots",
+        "finish_extension_slots",
+        "committed_remaining_slots",
+        "route_remaining_distance_km",
+        "route_stop_count",
+        "assigned_unfinished_order_count",
+        "current_load_fraction",
+        "new_pickup_load_fraction"
+      ],
+      "feature_units": {
+        "delta_distance_km": "scaled value; kilometres divided by 10",
+        "delta_tardiness_seconds": "scaled value; seconds divided by 600",
+        "delta_waiting_seconds": "scaled value; seconds divided by 600",
+        "new_order_slack_seconds": "scaled value; seconds divided by 600",
+        "min_residual_capacity": "fraction; standard-pallet residual divided by candidate-vehicle capacity",
+        "remaining_work_slots": "600-second slots; forecast vehicle tail from now to last leave event after insertion",
+        "finish_extension_slots": "600-second slots; after-minus-before vehicle tail, signed",
+        "committed_remaining_slots": "600-second slots; forecast time until current/locked destination prefix completes",
+        "route_remaining_distance_km": "scaled value; kilometres divided by 10",
+        "route_stop_count": "scaled count; count divided by 10",
+        "assigned_unfinished_order_count": "scaled count; count divided by 10",
+        "current_load_fraction": "fraction; current onboard quantity divided by vehicle capacity before insertion",
+        "new_pickup_load_fraction": "fraction; onboard quantity immediately after new group pickup divided by capacity"
+      }
+    }
+  }
+}

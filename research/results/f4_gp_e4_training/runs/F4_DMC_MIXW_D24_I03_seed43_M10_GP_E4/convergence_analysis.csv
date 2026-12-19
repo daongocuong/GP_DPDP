@@ -1,0 +1,11 @@
+generation,best_J,best_so_far_J,strict_best_so_far_improvement,first_generation_of_final_J,last_strict_improvement_generation,champion_pair_changed
+0,63.3,63.3,0,9,0,0
+1,63.3,63.3,0,9,0,0
+2,63.3,63.3,0,9,0,0
+3,63.3,63.3,0,9,0,0
+4,63.3,63.3,0,9,0,0
+5,63.3,63.3,0,9,0,0
+6,63.0,63.0,1,9,6,1
+7,63.0,63.0,0,9,6,0
+8,63.0,63.0,0,9,6,0
+9,62.94,62.94,1,9,9,1

@@ -1,0 +1,7 @@
+{
+  "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+  "source_tree": "b55e669d2cd3b74ff884fb600d3dfb1dac6b2a9e",
+  "git_commit_object": "tree c4eff41c0430d717e2cc613c45588ace5bb9745f\nparent 780c91557ae6fc4c09e1fb614b1582f78387de39\nauthor daongocuong <pokedaichien2005@gmail.com> 1796310473 +0700\ncommitter daongocuong <pokedaichien2005@gmail.com> 1796310473 +0700\n\nPublish GP-DPDP research reports and supporting files\n",
+  "source_export": "git archive of dvrpsim at locked commit",
+  "run_id": "GP2T_F4_I17_T225_G10_seed42_r01"
+}

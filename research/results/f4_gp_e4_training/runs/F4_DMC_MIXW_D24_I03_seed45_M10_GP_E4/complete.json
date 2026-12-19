@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "completed_utc": "2026-12-19T14:20:49.971006+00:00",
+  "positions": 1000,
+  "configurations": 1,
+  "audit": "PASS",
+  "manifest_sha256": "365ca17712045b3c8d43cf5c65d42afb79619c960bd15ce2454639e5ce8f7002",
+  "selection_lock_sha256": "436751875536df7baaec37171c0d8bbf9caa4529856461fb5a41f8c846ba200f",
+  "top5_selection_lock_sha256": "24f62aa108e9d8e971692aae68aa313802c610de2f8c3a84890f1f9a8e5c9987"
+}

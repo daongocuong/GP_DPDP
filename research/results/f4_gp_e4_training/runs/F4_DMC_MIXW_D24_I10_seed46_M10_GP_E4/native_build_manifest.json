@@ -1,0 +1,37 @@
+{
+  "status": "NATIVE_WINDOWS_X64_BUILT",
+  "built_at_utc": "2026-12-17T12:33:36.939407+00:00",
+  "python_version": "3.13.17",
+  "python_abi": ".cp313-win_amd64.pyd",
+  "python_executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+  "architecture": "AMD64",
+  "compiler": {
+    "name": "MSVC",
+    "version": "19.44.35230",
+    "toolset": "14.44.35207",
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+    "windows_sdk": "10.0.22621.0"
+  },
+  "flags": {
+    "c": [
+      "/O2",
+      "/fp:strict"
+    ],
+    "cxx": [
+      "/O2",
+      "/std:c++17",
+      "/fp:strict"
+    ],
+    "fast_math": false
+  },
+  "source_hashes": {
+    "native/f4batch.cpp": "b7a2bc00dbdd65531f20d53b8f1a3a1e6cf108c1f631973c142b691dc04c143a",
+    "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+    "setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80"
+  },
+  "binary_hashes": {
+    "f4batch.cp313-win_amd64.pyd": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+    "fast_forecast.cp313-win_amd64.pyd": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+  }
+}

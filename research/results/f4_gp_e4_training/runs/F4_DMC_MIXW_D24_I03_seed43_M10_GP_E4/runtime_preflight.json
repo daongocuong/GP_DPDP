@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "pool_order": {
+    "status": "PASS",
+    "pool_workers": 12,
+    "probe_tasks": 8,
+    "delayed_completion_order": true,
+    "rng_independent_from_parent": true
+  },
+  "simulator_rollouts_dispatched": 0
+}
