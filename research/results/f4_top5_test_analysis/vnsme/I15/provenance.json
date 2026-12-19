@@ -1,0 +1,12 @@
+{
+  "source": "fresh exact Test25 VNSME simulation",
+  "reused": false,
+  "manifest_sha256": "ac01322604ab7c360f05074baf0d75ba1081e8d749e0a4861acda6d24567a6fa",
+  "orders_sha256": "4b41d585223c1e071d35253b7cf03537a09499bf9408481af963fbe6210cecae",
+  "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+  "search_budget_seconds": 1.0,
+  "simulator_seed": 0,
+  "contract_version": "dpdp-execution-commitment-v3",
+  "wall_seconds": 43.10435229999712,
+  "audit": "PASS"
+}

@@ -1,0 +1,8 @@
+{
+  "source": "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\vnsme\\I03\\test25",
+  "reused": true,
+  "orders_sha256": "372021f5713d21bd4c65c96b2dd9caf88720190fb3e3350fe64eabda5630a10a",
+  "initial_locations_sha256": "25e224738f54acf3be895a2e9cae0f284c247d23e836146bdca0c027b152fdfa",
+  "search_budget_seconds": 1.0,
+  "audit": "PASS"
+}

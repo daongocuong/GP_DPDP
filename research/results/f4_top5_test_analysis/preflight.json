@@ -1,0 +1,10 @@
+{
+  "candidate_rows": 800,
+  "runs": 160,
+  "all_top5_train_j_tied_runs": 43,
+  "rank1_matches_saved_champion": 160,
+  "source_candidates_sha256": "956aca54ba1adb1471d3953245271e22c7479d8a0d239d3c0072ddefc5606d79",
+  "champion_test_results_sha256": "7e4268dc52c4adbf6e6e96bb88dac25e762e2f8826f219a1406b39135644996f",
+  "champion_train_results_sha256": "2e73aa023e60d27bf08eecfe3d29399df66884a606d2583bf3cb3159274f8ae7",
+  "candidate_inventory_sha256": "98ae5c88d02ba2c9837780062562668ccdb3638fa9b10aa38f7b473c163f9be2"
+}

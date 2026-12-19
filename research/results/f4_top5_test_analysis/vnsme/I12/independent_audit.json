@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "decisions": 163,
+  "items": 87,
+  "physical_pickups": 87,
+  "physical_deliveries": 87,
+  "limits": [
+    "at-location future ETA is checked against the recorded pre-decision lock, not independently reforecast"
+  ]
+}

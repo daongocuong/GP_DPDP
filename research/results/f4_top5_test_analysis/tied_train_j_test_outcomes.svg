@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="340" viewBox="0 0 790 340">
+<rect width="100%" height="100%" fill="white"/>
+<title>Test25 outcomes in the 43 runs with all five Train J values tied</title>
+<style>text{font-family:Arial,sans-serif;fill:#17202a}</style>
+<text x="395.0" y="28" text-anchor="middle" font-size="18px" font-weight="bold">All-five Train J ties (n=43)</text>
+<text x="308" y="89" text-anchor="end" font-size="12px" font-weight="normal">Alternative Top2-Top5 has lower Test J</text>
+<rect x="320" y="70" width="35.3" height="28" rx="3" fill="#2878b5"/>
+<text x="365.3488372093023" y="89" text-anchor="start" font-size="12px" font-weight="normal">4/43 (9.3%)</text>
+<text x="308" y="151" text-anchor="end" font-size="12px" font-weight="normal">All five candidates have identical Test J</text>
+<rect x="320" y="132" width="309.3" height="28" rx="3" fill="#4a9b68"/>
+<text x="639.3023255813953" y="151" text-anchor="start" font-size="12px" font-weight="normal">35/43 (81.4%)</text>
+<text x="308" y="213" text-anchor="end" font-size="12px" font-weight="normal">Champion tied best; some other J differs</text>
+<rect x="320" y="194" width="35.3" height="28" rx="3" fill="#ed9b40"/>
+<text x="365.3488372093023" y="213" text-anchor="start" font-size="12px" font-weight="normal">4/43 (9.3%)</text>
+</svg>
