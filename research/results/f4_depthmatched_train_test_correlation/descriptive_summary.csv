@@ -1,0 +1,19 @@
+measure,value,unit
+run_pairs,160,count
+train_delay_nonzero_runs,62,of 160
+test_delay_nonzero_runs,54,of 160
+train_objective_delay_share,0.9875768594122726,ratio of aggregate Train J
+test_objective_delay_share,0.9963912284947033,ratio of aggregate Test J
+train_selected_test_best_tie_aware,7,of 32 instance-mutation groups
+train_selected_test_best_strict,7,of 32 instance-mutation groups
+instance_mutation_cell_spearman_mean,0.2104409153125,"32 cells, n=5 each"
+instance_mutation_cell_spearman_median,0.3,"32 cells, n=5 each"
+instance_mutation_cell_spearman_positive,21,of 32 cells
+instance_mutation_cell_spearman_negative,11,of 32 cells
+top5_saved_runs,160,of 160
+top5_saved_candidates,800,training-scored candidate pairs
+top5_all_equal_train_j,43,of 160 runs
+top5_train_j_range_median,2.509999999999998,"Train J, rank5 minus rank1"
+top5_test25_evaluated,0,no saved held-out score for Top5 candidates
+pooled_train_test_log1p_pearson,0.36361573620109305,log1p J
+mean_absolute_train_to_test_seed_rank_shift,1.3875,"rank positions, five seeds within instance-mutation"

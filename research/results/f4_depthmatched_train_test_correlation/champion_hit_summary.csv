@@ -1,0 +1,4 @@
+mutation,groups,tie_aware_hits,tie_aware_rate,strict_unique_hits,train_min_tied_groups
+5%,16,3,0.1875,3,1
+10%,16,4,0.25,4,0
+all_32,32,7,0.21875,7,1

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="760" viewBox="0 0 1150 760">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="575.0" y="32" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="bold">Train/Test J rank association within each instance and mutation</text>
+<text x="43" y="356" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#222" font-weight="normal">5% Mutation</text>
+<text x="43" y="384" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#222" font-weight="normal">10% Mutation</text>
+<text x="400" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#222" font-weight="normal">Spearman rho, n=5 seeds per cell</text>
+<rect x="105" y="100" width="46" height="30" rx="3" fill="#f5aba2" stroke="#fff"/>
+<text x="128.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.7</text>
+<text x="128.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I01</text>
+<rect x="105" y="132" width="46" height="30" rx="3" fill="#e7eef7" stroke="#fff"/>
+<text x="128.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.1</text>
+<rect x="153" y="100" width="46" height="30" rx="3" fill="#f28a7d" stroke="#fff"/>
+<text x="176.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-1.0</text>
+<text x="176.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I02</text>
+<rect x="153" y="132" width="46" height="30" rx="3" fill="#afc9ee" stroke="#fff"/>
+<text x="176.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.4</text>
+<rect x="201" y="100" width="46" height="30" rx="3" fill="#fbe9e5" stroke="#fff"/>
+<text x="224.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<text x="224.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I03</text>
+<rect x="201" y="132" width="46" height="30" rx="3" fill="#bfd4f0" stroke="#fff"/>
+<text x="224.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.3</text>
+<rect x="249" y="100" width="46" height="30" rx="3" fill="#6f9fe4" stroke="#fff"/>
+<text x="272.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.8</text>
+<text x="272.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I04</text>
+<rect x="249" y="132" width="46" height="30" rx="3" fill="#bfd4f0" stroke="#fff"/>
+<text x="272.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.3</text>
+<rect x="297" y="100" width="46" height="30" rx="3" fill="#95b8ea" stroke="#fff"/>
+<text x="320.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.6</text>
+<text x="320.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I05</text>
+<rect x="297" y="132" width="46" height="30" rx="3" fill="#fbe4e0" stroke="#fff"/>
+<text x="320.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<rect x="345" y="100" width="46" height="30" rx="3" fill="#9fbeec" stroke="#fff"/>
+<text x="368.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.5</text>
+<text x="368.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I06</text>
+<rect x="345" y="132" width="46" height="30" rx="3" fill="#6f9fe4" stroke="#fff"/>
+<text x="368.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.8</text>
+<rect x="393" y="100" width="46" height="30" rx="3" fill="#92b6ea" stroke="#fff"/>
+<text x="416.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.6</text>
+<text x="416.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I07</text>
+<rect x="393" y="132" width="46" height="30" rx="3" fill="#bfd4f0" stroke="#fff"/>
+<text x="416.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.3</text>
+<rect x="441" y="100" width="46" height="30" rx="3" fill="#f9d0ca" stroke="#fff"/>
+<text x="464.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.3</text>
+<text x="464.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I08</text>
+<rect x="441" y="132" width="46" height="30" rx="3" fill="#fbe4e0" stroke="#fff"/>
+<text x="464.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<rect x="489" y="100" width="46" height="30" rx="3" fill="#fbe4e0" stroke="#fff"/>
+<text x="512.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<text x="512.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I09</text>
+<rect x="489" y="132" width="46" height="30" rx="3" fill="#cfdef3" stroke="#fff"/>
+<text x="512.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.2</text>
+<rect x="537" y="100" width="46" height="30" rx="3" fill="#bfd4f0" stroke="#fff"/>
+<text x="560.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.3</text>
+<text x="560.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I10</text>
+<rect x="537" y="132" width="46" height="30" rx="3" fill="#dfe8f6" stroke="#fff"/>
+<text x="560.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.1</text>
+<rect x="585" y="100" width="46" height="30" rx="3" fill="#8fb4e9" stroke="#fff"/>
+<text x="608.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.6</text>
+<text x="608.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I11</text>
+<rect x="585" y="132" width="46" height="30" rx="3" fill="#7faae6" stroke="#fff"/>
+<text x="608.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.7</text>
+<rect x="633" y="100" width="46" height="30" rx="3" fill="#fbe4e0" stroke="#fff"/>
+<text x="656.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<text x="656.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I12</text>
+<rect x="633" y="132" width="46" height="30" rx="3" fill="#b6cdef" stroke="#fff"/>
+<text x="656.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.4</text>
+<rect x="681" y="100" width="46" height="30" rx="3" fill="#7faae6" stroke="#fff"/>
+<text x="704.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.7</text>
+<text x="704.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I13</text>
+<rect x="681" y="132" width="46" height="30" rx="3" fill="#fbe4e0" stroke="#fff"/>
+<text x="704.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.1</text>
+<rect x="729" y="100" width="46" height="30" rx="3" fill="#6f9fe4" stroke="#fff"/>
+<text x="752.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.8</text>
+<text x="752.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I14</text>
+<rect x="729" y="132" width="46" height="30" rx="3" fill="#fadad5" stroke="#fff"/>
+<text x="752.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.2</text>
+<rect x="777" y="100" width="46" height="30" rx="3" fill="#8fb4e9" stroke="#fff"/>
+<text x="800.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.6</text>
+<text x="800.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I15</text>
+<rect x="777" y="132" width="46" height="30" rx="3" fill="#bfd4f0" stroke="#fff"/>
+<text x="800.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.3</text>
+<rect x="825" y="100" width="46" height="30" rx="3" fill="#f8c6bf" stroke="#fff"/>
+<text x="848.0" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">-0.4</text>
+<text x="848.0" y="90" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">I16</text>
+<rect x="825" y="132" width="46" height="30" rx="3" fill="#8fb4e9" stroke="#fff"/>
+<text x="848.0" y="152" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#222" font-weight="normal">0.6</text>
+<text x="105" y="199" text-anchor="start" font-family="Arial,sans-serif" font-size="13" fill="#444" font-weight="normal">Values are exploratory because each cell contains five seeds. Positive rho means lower Train J tends to pair with lower Test J.</text>
+<rect x="390" y="255" width="55" height="20" fill="#f28a7d"/>
+<text x="417" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">-1.0</text>
+<rect x="465" y="255" width="55" height="20" fill="#f7bcb4"/>
+<text x="492" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">-0.5</text>
+<rect x="540" y="255" width="55" height="20" fill="#eff3f8"/>
+<text x="567" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">0.0</text>
+<rect x="615" y="255" width="55" height="20" fill="#9fbeec"/>
+<text x="642" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">0.5</text>
+<rect x="690" y="255" width="55" height="20" fill="#4f8adf"/>
+<text x="717" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#222" font-weight="normal">1.0</text>
+</svg>
