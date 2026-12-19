@@ -1,0 +1,81 @@
+{
+  "base_commit": "a4262f0af08ebc4945810632de512e63d9453b67",
+  "selection_order": [
+    "newly_late_orders ascending",
+    "predicted total tardiness seconds ascending",
+    "GP score ascending",
+    "existing deterministic tie-break"
+  ],
+  "rollout_count": 50,
+  "audit_pass": 50,
+  "simulator_seeds": [
+    0
+  ],
+  "unique_champion_hash_pairs": 50,
+  "native_python_s_candidates": 9045,
+  "native_python_s_groups": 900,
+  "s_tardiness_decisive_groups": 379,
+  "r_finalists_checked": 4500,
+  "r_tie_groups": 887,
+  "r_tardiness_decisive_groups": 28,
+  "r_finalists_rejected_by_tardiness": 61,
+  "native_python_parity_seconds": 0.8746018995298073,
+  "late_new_vs_e0": 0,
+  "late_new_vs_e4": 0,
+  "resolved_vs_e4": 0,
+  "e5_i10_adaptive_seed46": {
+    "J": "30949.08666666666666666666667",
+    "late": 1,
+    "delay_s": "11112.0",
+    "km": "412.1",
+    "seconds": 0.40521,
+    "new_late": 0,
+    "resolved": 2,
+    "delta_J": "21600.00000000000000000000000"
+  },
+  "inputs": {
+    "D:\\LA\\GP_DPDP\\research\\results\\f4_adaptive_multi_scenario\\baseline_pairs_audit.csv": "a4836018156fbad204940b7fae2df453b66e69f26e7d9a1ccc19b55b3e68f019",
+    "D:\\LA\\GP_DPDP\\research\\results\\f4_order_failure_analysis\\test_orders.csv": "b94ad7ffe6f004c1637e3a947fcdbb5100297e6e13516d10a6bcbefea40ae91c",
+    "D:\\LA\\experiments\\training\\f4_deadline_e5_publish\\research\\results\\f4_deadline_aware_selection\\rollouts.csv": "3df54ff1789394039ae1970171c7852c6b26f4f28e5a0fc5dafdcd842d777083",
+    "D:\\LA\\experiments\\training\\f4_deadline_e5_publish\\research\\results\\f4_deadline_aware_selection\\order_changes.csv": "0e24fb30a07bff6f9d5445e6bb875695c92c73c5581cdcd27af55de9217f8e0f",
+    "D:\\LA\\GP_DPDP\\research\\results\\f4_routing_feature_ablation\\evidence.zip": "1093e3a902f4ef6beb0343e7a22c7ff9987eb55ac7d95f1771c07a9e9f191279"
+  },
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "workers": 6,
+  "e4_run_metrics_identical": 50,
+  "e4_chosen_decision_sequences_identical": 50,
+  "e4_champion_hash_and_input_audits_identical": 50,
+  "e4_order_delay_vectors_identical": 50,
+  "e4_order_delay_cells_identical": 890,
+  "e4_order_delay_cells_total": 890,
+  "e4_order_delay_differences": 0,
+  "i10_adaptive_seed46_late_orders": [
+    {
+      "order_id": "2253360096",
+      "deadline_s": "96816",
+      "arrival_s": "107928.0",
+      "delay_s": "11112.0",
+      "status": "persistent"
+    }
+  ],
+  "source_sha256": {
+    "selection.py": "3fa58996c07ede07845f5aa14c8d49387981c98d4345672c80f20b8841178ea6",
+    "replay.py": "9bb0e6bfa1142b4445263fb727a37b8510553e2369dbe4c7fdf3678ed5ee53df",
+    "study.py": "2245e087e28e1a95526907bfcad0a6b3f6b6178ff37056bfbe4bfe8315cafcf2",
+    "audit_results.py": "ea8a0b42213bfacac15b1557add27f4f51a5ae943e808894e00fa77e605ca050",
+    "REPORT_TEMPLATE.md": "773b876879c28b8215332589a378455883917d793c65c1bc017c9a60673c5a39",
+    "native\\e5batch.cpp": "fff7e1c586fe331239f693f1cc803342c4668a3f99cf11c4600e1ae3fd719762",
+    "native\\segments.inc": "7023a84d6d198e71fa18d0d60c4bd04efbb6aec99f12393d246b4ba70b8c31d3",
+    "native\\setup.py": "56aeb998bf88c26c6536b1d07d3e281f8d2059f08845024d5c4b5df32da48167"
+  },
+  "native_binary_sha256": "6db9fcf7ee2555f1b47eb84436f778cd0284a846a10aca756c696c72b6fd0765",
+  "e4_rollout_metric_fields": [
+    "J",
+    "late",
+    "delay_s",
+    "km"
+  ],
+  "e4_chosen_decisions_identical": true,
+  "e4_order_level_delays_identical": true,
+  "e4_all_50_outcomes_identical": true
+}
