@@ -38,4 +38,9 @@ Transfer and binding outside the timed native batch accounted for about
 hot-loop costs in the normal benchmark. This profile does not establish
 totals for the full I57/G1_P87 rollout.
 
+`resume_profile.ps1` repeats those five timed-out profiles in a separate
+stage with an 1,800-second profiling budget. The A/C/D benchmark retains
+600 seconds for every rollout. The extended profile is queued after the
+benchmark to avoid CPU contention.
+
 The A/C/D benchmark and the 20% target are pending. The switches are experimental.
