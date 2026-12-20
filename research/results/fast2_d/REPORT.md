@@ -29,4 +29,13 @@ and 76.962 s for full FCFS. These instrumented timings support measuring
 the encoding change and show why S arithmetic alone cannot deliver a
 large improvement on this fixture.
 
+The instrumented replay covered three complete rollouts. Five hit the
+600-second cutoff. The partial I57/G1_P87 measured 116,709,718 S evaluations,
+172.714 s inside native S, 90.210 s inside delivery feasibility (including
+15.378 s of segment prefix advancement), and 55.127 s encoding S inputs.
+Transfer and binding outside the timed native batch accounted for about
+2.504 s. The instrumented costs identify where to investigate but overstate
+hot-loop costs in the normal benchmark. This profile does not establish
+totals for the full I57/G1_P87 rollout.
+
 The A/C/D benchmark and the 20% target are pending. The switches are experimental.

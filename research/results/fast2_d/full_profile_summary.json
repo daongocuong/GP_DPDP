@@ -1,0 +1,4642 @@
+[
+  {
+    "instance": 49,
+    "case": "G0_P3",
+    "status": "PASS",
+    "full_rollout": true,
+    "wall_s": 460.7568949999986,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 4.588374099635985,
+        "r_score_calls": 228300,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 2283,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 2283,
+        "batch_candidates": 228300,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.30321489862399176,
+        "ranking_candidates": 228300,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "terminal_values": {
+          "S.delta_distance_km": {
+            "count": 10112039,
+            "zero": 749854,
+            "min": -0.20000000001164153,
+            "max": 120.1000000000131
+          },
+          "S.delta_tardiness_seconds": {
+            "count": 10112039,
+            "zero": 226536,
+            "min": 0.0,
+            "max": 50964642.0
+          },
+          "S.delta_waiting_seconds": {
+            "count": 10112039,
+            "zero": 10112039,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "S.new_order_slack_seconds": {
+            "count": 10112039,
+            "zero": 3,
+            "min": -14293344.0,
+            "max": 12457.0
+          },
+          "S.min_residual_capacity": {
+            "count": 10112039,
+            "zero": 9885207,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "S.old_push_slots": {
+            "count": 10112039,
+            "zero": 230154,
+            "min": 0.0,
+            "max": 84706.78
+          },
+          "S.buffer_loss_slots": {
+            "count": 10112039,
+            "zero": 10111678,
+            "min": 0.0,
+            "max": 3.0
+          },
+          "S.max_old_push_slots": {
+            "count": 10112039,
+            "zero": 230154,
+            "min": 0.0,
+            "max": 41.58
+          },
+          "S.min_old_slack_slots": {
+            "count": 10112039,
+            "zero": 100,
+            "min": -23825.491666666665,
+            "max": 12.296666666666667
+          },
+          "S.mean_old_positive_slack_slots": {
+            "count": 10112039,
+            "zero": 10003832,
+            "min": 0.0,
+            "max": 12.296666666666667
+          },
+          "S.tight_old_fraction": {
+            "count": 10112039,
+            "zero": 406,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "S.old_late_order_count": {
+            "count": 10112039,
+            "zero": 409,
+            "min": 0.0,
+            "max": 2246.0
+          },
+          "S.max_old_tardiness_slots": {
+            "count": 10112039,
+            "zero": 409,
+            "min": 0.0,
+            "max": 23825.491666666665
+          },
+          "R.delta_distance_km": {
+            "count": 228300,
+            "zero": 34,
+            "min": 0.0,
+            "max": 119.30000000000109
+          },
+          "R.delta_tardiness_seconds": {
+            "count": 228300,
+            "zero": 224613,
+            "min": 0.0,
+            "max": 14620495.0
+          },
+          "R.delta_waiting_seconds": {
+            "count": 228300,
+            "zero": 228300,
+            "min": 0.0,
+            "max": 0.0
+          },
+          "R.new_order_slack_seconds": {
+            "count": 228300,
+            "zero": 0,
+            "min": -14293344.0,
+            "max": 12457.0
+          },
+          "R.min_residual_capacity": {
+            "count": 228300,
+            "zero": 5518,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "R.remaining_work_slots": {
+            "count": 228300,
+            "zero": 0,
+            "min": 6.24,
+            "max": 23849.328333333335
+          },
+          "R.finish_extension_slots": {
+            "count": 228300,
+            "zero": 0,
+            "min": 0.2,
+            "max": 41.86
+          },
+          "R.committed_remaining_slots": {
+            "count": 228300,
+            "zero": 223584,
+            "min": 0.0,
+            "max": 14.94
+          },
+          "R.route_remaining_distance_km": {
+            "count": 228300,
+            "zero": 0,
+            "min": 0.1,
+            "max": 39186.90000000074
+          },
+          "R.route_stop_count": {
+            "count": 228300,
+            "zero": 0,
+            "min": 2.0,
+            "max": 4514.0
+          },
+          "R.assigned_unfinished_order_count": {
+            "count": 228300,
+            "zero": 0,
+            "min": 1.0,
+            "max": 2247.0
+          },
+          "R.current_load_fraction": {
+            "count": 228300,
+            "zero": 225943,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "R.new_pickup_load_fraction": {
+            "count": 228300,
+            "zero": 0,
+            "min": 0.016666666666666666,
+            "max": 1.0
+          }
+        },
+        "candidate_sets": {
+          "R.delta_tardiness_seconds": {
+            "sets_ge2": 2283,
+            "different": 2280,
+            "range_sum": 16208445500.0
+          },
+          "R.delta_waiting_seconds": {
+            "sets_ge2": 2283,
+            "different": 0,
+            "range_sum": 0.0
+          },
+          "R.current_load_fraction": {
+            "sets_ge2": 2283,
+            "different": 2048,
+            "range_sum": 1371.5500000000013
+          },
+          "R.assigned_unfinished_order_count": {
+            "sets_ge2": 2283,
+            "different": 2282,
+            "range_sum": 2559520.0
+          },
+          "R.min_residual_capacity": {
+            "sets_ge2": 2283,
+            "different": 2248,
+            "range_sum": 30815.75
+          },
+          "R.route_remaining_distance_km": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 44879482.70000004
+          },
+          "R.delta_distance_km": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 95628.30000000221
+          },
+          "R.committed_remaining_slots": {
+            "sets_ge2": 2283,
+            "different": 2249,
+            "range_sum": 17547.740000000034
+          },
+          "R.remaining_work_slots": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 27333831.679999985
+          },
+          "R.new_order_slack_seconds": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 16169691697.0
+          },
+          "R.finish_extension_slots": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 19688.836666666517
+          },
+          "R.new_pickup_load_fraction": {
+            "sets_ge2": 2283,
+            "different": 709,
+            "range_sum": 122.2500000000012
+          },
+          "R.route_stop_count": {
+            "sets_ge2": 2283,
+            "different": 2282,
+            "range_sum": 5149052.0
+          },
+          "S.delta_tardiness_seconds": {
+            "sets_ge2": 4256,
+            "different": 2681,
+            "range_sum": 17740574345.0
+          },
+          "S.delta_waiting_seconds": {
+            "sets_ge2": 4256,
+            "different": 0,
+            "range_sum": 0.0
+          },
+          "S.old_push_slots": {
+            "sets_ge2": 4256,
+            "different": 2597,
+            "range_sum": 27090053.133333318
+          },
+          "S.max_old_tardiness_slots": {
+            "sets_ge2": 4256,
+            "different": 2282,
+            "range_sum": 29738.409999999945
+          },
+          "S.min_residual_capacity": {
+            "sets_ge2": 4256,
+            "different": 2004,
+            "range_sum": 1524.75
+          },
+          "S.delta_distance_km": {
+            "sets_ge2": 4256,
+            "different": 4206,
+            "range_sum": 76185.2000000056
+          },
+          "S.mean_old_positive_slack_slots": {
+            "sets_ge2": 4256,
+            "different": 474,
+            "range_sum": 122.96249800867595
+          },
+          "S.tight_old_fraction": {
+            "sets_ge2": 4256,
+            "different": 282,
+            "range_sum": 8.598096525931801
+          },
+          "S.buffer_loss_slots": {
+            "sets_ge2": 4256,
+            "different": 282,
+            "range_sum": 562.5183333333331
+          },
+          "S.new_order_slack_seconds": {
+            "sets_ge2": 4256,
+            "different": 4233,
+            "range_sum": 16146865222.0
+          },
+          "S.old_late_order_count": {
+            "sets_ge2": 4256,
+            "different": 150,
+            "range_sum": 150.0
+          },
+          "S.max_old_push_slots": {
+            "sets_ge2": 4256,
+            "different": 2597,
+            "range_sum": 32959.6633333331
+          },
+          "S.min_old_slack_slots": {
+            "sets_ge2": 4256,
+            "different": 2285,
+            "range_sum": 29792.503333333283
+          }
+        },
+        "candidate_count": 10112039,
+        "sequencing_evaluations": 10112039,
+        "routing_evaluations": 228300,
+        "feature_extraction_seconds": 166.24937200034037,
+        "s_input_marshal_seconds": 78.01222889963537,
+        "native_s_batch_call_seconds": 53.73833620274672,
+        "r_feature_projection_seconds": 5.653432002349291,
+        "r_feature_scale_seconds": 5.314544205379207
+      },
+      "fast2c": {
+        "rank_batch_calls": 2283,
+        "native_r_evaluations": 228300,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 4.3778417007415555,
+        "native_eval_seconds": 0.07052820000000005,
+        "cpp_call_wall_seconds": 0.12455730105284601,
+        "cpp_binding_seconds": 0.05402910105284595,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 228300,
+        "program_builds": 1,
+        "program_bind_reuses": 2282,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.40015189999999995,
+      "candidate_delivery_feasibility_s": 12.575291997734574,
+      "candidate_pickup_feasibility_s": 0.23100460000554643,
+      "capacity_rejected_candidates": 1222221607.0,
+      "fallback_candidate_s": 4.5525602000001015,
+      "fallback_candidates": 228547.0,
+      "fallback_features_s": 4.045844300000238,
+      "fallback_short_routes": 226031.0,
+      "fallback_trial_generation_s": 0.019550899999955657,
+      "feasible_candidates": 10112039.0,
+      "incremental_fcfs_attempt_s": 0.1602753000001056,
+      "incremental_fcfs_candidates": 228547.0,
+      "lifo_rejected_candidates": 6517487676.0,
+      "native_batch_s": 50.02883070000001,
+      "native_s_eval_s": 2.1625519996757068,
+      "segment_candidates": 9883492.0,
+      "segment_forecast_and_features_s": 10.08090619980686,
+      "segment_prefix_advance_s": 1.8871142002588275,
+      "python_native_call_s": 53.68852329987567
+    },
+    "S_binding_estimate_s": 3.6596925998756618,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 2283,
+        "own_s": 18.046985300000003,
+        "inclusive_s": 77.90845
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 5155143,
+        "own_s": 12.638852400000001,
+        "inclusive_s": 41.4482889
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 2284,
+        "own_s": 11.0205189,
+        "inclusive_s": 22.0484109
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 2284,
+        "own_s": 9.320638200000001,
+        "inclusive_s": 36.382512600000005
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 10540869,
+        "own_s": 8.398629300000001,
+        "inclusive_s": 26.1126752
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 228300,
+        "own_s": 8.0913269,
+        "inclusive_s": 11.524505600000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 2283,
+        "own_s": 6.546761900000001,
+        "inclusive_s": 8.695353200000001
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 230583,
+        "own_s": 5.8427892,
+        "inclusive_s": 204.0769376
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 21670745,
+        "own_s": 4.942038,
+        "inclusive_s": 4.942038
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 228300,
+        "own_s": 3.7325316,
+        "inclusive_s": 4.9658599
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 228300,
+        "own_s": 3.5955597000000004,
+        "inclusive_s": 4.952105
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 5353752,
+        "own_s": 2.6968598000000004,
+        "inclusive_s": 2.6968598000000004
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 447746,
+        "own_s": 1.27918,
+        "inclusive_s": 1.27918
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 228300,
+        "own_s": 1.1467955,
+        "inclusive_s": 3.1519382
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 444924,
+        "own_s": 0.6138216000000001,
+        "inclusive_s": 33.622616
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 107,
+        "own_s": 0.5959829,
+        "inclusive_s": 1.3593686
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 208623,
+        "own_s": 0.36019080000000003,
+        "inclusive_s": 1.0024407
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1598198,
+        "own_s": 0.35453470000000004,
+        "inclusive_s": 0.35453470000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 444924,
+        "own_s": 0.3229557,
+        "inclusive_s": 33.9455717
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 228300,
+        "own_s": 0.29246930000000004,
+        "inclusive_s": 0.6424567
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 6539,
+        "own_s": 0.24422670000000002,
+        "inclusive_s": 0.2832139
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 432468,
+        "own_s": 0.1291441,
+        "inclusive_s": 0.1291441
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 228300,
+        "own_s": 0.09871890000000001,
+        "inclusive_s": 0.09871890000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 222596,
+        "own_s": 0.093458,
+        "inclusive_s": 0.1396048
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.056248900000000004,
+        "inclusive_s": 0.056248900000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.042386200000000006,
+        "inclusive_s": 0.042386200000000006
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 228300,
+        "own_s": 0.0404829,
+        "inclusive_s": 0.0404829
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 8854,
+        "own_s": 0.0268946,
+        "inclusive_s": 0.0268946
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 4427,
+        "own_s": 0.0253972,
+        "inclusive_s": 0.0601128
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 7079,
+        "own_s": 0.009402500000000001,
+        "inclusive_s": 0.009402500000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 27,
+        "own_s": 0.0093264,
+        "inclusive_s": 0.012099100000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0073515,
+        "inclusive_s": 0.0073515
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 10302,
+        "own_s": 0.002954,
+        "inclusive_s": 0.002954
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 2283,
+        "own_s": 0.002581,
+        "inclusive_s": 0.002581
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 2283,
+        "own_s": 0.0023611,
+        "inclusive_s": 0.004035700000000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 103,
+        "own_s": 0.0020845,
+        "inclusive_s": 3.3730286
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0013345000000000002,
+        "inclusive_s": 0.0087005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 2708,
+        "own_s": 0.0012485,
+        "inclusive_s": 0.0012485
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1372,
+        "own_s": 0.00041150000000000003,
+        "inclusive_s": 0.0005496
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 36,
+        "own_s": 0.0002566,
+        "inclusive_s": 0.0002725
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 8.690000000000001e-05,
+        "inclusive_s": 0.00016600000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 396,
+        "own_s": 4.8e-05,
+        "inclusive_s": 4.8e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 4.4000000000000006e-05,
+        "inclusive_s": 0.0023611
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 4.18e-05,
+        "inclusive_s": 0.0007023
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 6,
+        "own_s": 3.74e-05,
+        "inclusive_s": 0.0005646000000000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 119,
+        "own_s": 3.52e-05,
+        "inclusive_s": 3.52e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 36,
+        "own_s": 3.52e-05,
+        "inclusive_s": 0.0001954
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 2,
+        "own_s": 2.96e-05,
+        "inclusive_s": 0.0013397
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.97e-05,
+        "inclusive_s": 0.00017460000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 6,
+        "own_s": 1.9e-05,
+        "inclusive_s": 0.0007507000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 24,
+        "own_s": 1.83e-05,
+        "inclusive_s": 2.04e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 4,
+        "own_s": 1.48e-05,
+        "inclusive_s": 0.00046760000000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 6.8e-06,
+        "inclusive_s": 2.72e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.4000000000000001e-06,
+        "inclusive_s": 1.4000000000000001e-06
+      }
+    ]
+  },
+  {
+    "instance": 49,
+    "case": "G0_P7",
+    "status": "PASS",
+    "full_rollout": true,
+    "wall_s": 240.44531990005635,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 4.546202902041841,
+        "r_score_calls": 228300,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 2283,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 2283,
+        "batch_candidates": 228300,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.3076867012423463,
+        "ranking_candidates": 228300,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "terminal_values": {
+          "S.delta_distance_km": {
+            "count": 1093508,
+            "zero": 33215,
+            "min": -0.1000000000003638,
+            "max": 155.60000000000218
+          },
+          "S.delta_tardiness_seconds": {
+            "count": 1093508,
+            "zero": 42086,
+            "min": -50082.0,
+            "max": 383621.0
+          },
+          "S.delta_waiting_seconds": {
+            "count": 1093508,
+            "zero": 186008,
+            "min": -47536.0,
+            "max": 50144.0
+          },
+          "S.new_order_slack_seconds": {
+            "count": 1093508,
+            "zero": 20,
+            "min": -55470.0,
+            "max": 12363.0
+          },
+          "S.min_residual_capacity": {
+            "count": 1093508,
+            "zero": 133332,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "S.old_push_slots": {
+            "count": 1093508,
+            "zero": 208702,
+            "min": 0.0,
+            "max": 819.495
+          },
+          "S.buffer_loss_slots": {
+            "count": 1093508,
+            "zero": 993308,
+            "min": 0.0,
+            "max": 25.52166666666667
+          },
+          "S.max_old_push_slots": {
+            "count": 1093508,
+            "zero": 208702,
+            "min": 0.0,
+            "max": 45.098333333333336
+          },
+          "S.min_old_slack_slots": {
+            "count": 1093508,
+            "zero": 100,
+            "min": -90.92666666666666,
+            "max": 19.696666666666665
+          },
+          "S.mean_old_positive_slack_slots": {
+            "count": 1093508,
+            "zero": 100,
+            "min": 0.0,
+            "max": 19.735833333333332
+          },
+          "S.tight_old_fraction": {
+            "count": 1093508,
+            "zero": 11494,
+            "min": 0.0,
+            "max": 0.9849435382685069
+          },
+          "S.old_late_order_count": {
+            "count": 1093508,
+            "zero": 11788,
+            "min": 0.0,
+            "max": 988.0
+          },
+          "S.max_old_tardiness_slots": {
+            "count": 1093508,
+            "zero": 11788,
+            "min": 0.0,
+            "max": 90.92666666666666
+          },
+          "R.delta_distance_km": {
+            "count": 228300,
+            "zero": 3181,
+            "min": -0.1000000000003638,
+            "max": 151.30000000000007
+          },
+          "R.delta_tardiness_seconds": {
+            "count": 228300,
+            "zero": 30921,
+            "min": -6996.0,
+            "max": 51629.0
+          },
+          "R.delta_waiting_seconds": {
+            "count": 228300,
+            "zero": 124304,
+            "min": -21084.0,
+            "max": 16872.0
+          },
+          "R.new_order_slack_seconds": {
+            "count": 228300,
+            "zero": 3,
+            "min": -52590.0,
+            "max": 12363.0
+          },
+          "R.min_residual_capacity": {
+            "count": 228300,
+            "zero": 28330,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "R.remaining_work_slots": {
+            "count": 228300,
+            "zero": 0,
+            "min": 6.38,
+            "max": 120.52
+          },
+          "R.finish_extension_slots": {
+            "count": 228300,
+            "zero": 237,
+            "min": -0.19833333333333333,
+            "max": 41.72
+          },
+          "R.committed_remaining_slots": {
+            "count": 228300,
+            "zero": 9022,
+            "min": 0.0,
+            "max": 37.12
+          },
+          "R.route_remaining_distance_km": {
+            "count": 228300,
+            "zero": 0,
+            "min": 0.6,
+            "max": 294.7
+          },
+          "R.route_stop_count": {
+            "count": 228300,
+            "zero": 0,
+            "min": 2.0,
+            "max": 15.0
+          },
+          "R.assigned_unfinished_order_count": {
+            "count": 228300,
+            "zero": 0,
+            "min": 1.0,
+            "max": 24.0
+          },
+          "R.current_load_fraction": {
+            "count": 228300,
+            "zero": 86017,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "R.new_pickup_load_fraction": {
+            "count": 228300,
+            "zero": 0,
+            "min": 0.016666666666666666,
+            "max": 1.0
+          }
+        },
+        "candidate_sets": {
+          "R.remaining_work_slots": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 70449.50833333326
+          },
+          "R.delta_waiting_seconds": {
+            "sets_ge2": 2283,
+            "different": 2224,
+            "range_sum": 15699424.0
+          },
+          "R.min_residual_capacity": {
+            "sets_ge2": 2283,
+            "different": 2247,
+            "range_sum": 29972.0
+          },
+          "R.delta_distance_km": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 91639.40000000037
+          },
+          "R.current_load_fraction": {
+            "sets_ge2": 2283,
+            "different": 2162,
+            "range_sum": 2064.633333333329
+          },
+          "R.finish_extension_slots": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 33739.711666666786
+          },
+          "R.committed_remaining_slots": {
+            "sets_ge2": 2283,
+            "different": 2249,
+            "range_sum": 58104.89500000044
+          },
+          "R.new_order_slack_seconds": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 47720213.0
+          },
+          "R.route_stop_count": {
+            "sets_ge2": 2283,
+            "different": 2282,
+            "range_sum": 12918.0
+          },
+          "R.route_remaining_distance_km": {
+            "sets_ge2": 2283,
+            "different": 2283,
+            "range_sum": 312746.0999999999
+          },
+          "R.new_pickup_load_fraction": {
+            "sets_ge2": 2283,
+            "different": 1196,
+            "range_sum": 299.4999999999992
+          },
+          "R.assigned_unfinished_order_count": {
+            "sets_ge2": 2283,
+            "different": 2282,
+            "range_sum": 32253.0
+          },
+          "R.delta_tardiness_seconds": {
+            "sets_ge2": 2283,
+            "different": 2254,
+            "range_sum": 41936025.0
+          },
+          "S.buffer_loss_slots": {
+            "sets_ge2": 190890,
+            "different": 57496,
+            "range_sum": 189862.5250000266
+          },
+          "S.delta_waiting_seconds": {
+            "sets_ge2": 190890,
+            "different": 184087,
+            "range_sum": 1369172689.0
+          },
+          "S.min_residual_capacity": {
+            "sets_ge2": 190890,
+            "different": 111130,
+            "range_sum": 92590.0
+          },
+          "S.delta_distance_km": {
+            "sets_ge2": 190890,
+            "different": 190240,
+            "range_sum": 2601229.500000269
+          },
+          "S.max_old_push_slots": {
+            "sets_ge2": 190890,
+            "different": 190869,
+            "range_sum": 3228558.51666657
+          },
+          "S.min_old_slack_slots": {
+            "sets_ge2": 190890,
+            "different": 104820,
+            "range_sum": 381398.5383333624
+          },
+          "S.old_push_slots": {
+            "sets_ge2": 190890,
+            "different": 190874,
+            "range_sum": 16591974.461666562
+          },
+          "S.mean_old_positive_slack_slots": {
+            "sets_ge2": 190890,
+            "different": 69264,
+            "range_sum": 2022.4194143247432
+          },
+          "S.old_late_order_count": {
+            "sets_ge2": 190890,
+            "different": 48149,
+            "range_sum": 80433.0
+          },
+          "S.new_order_slack_seconds": {
+            "sets_ge2": 190890,
+            "different": 189844,
+            "range_sum": 3050607018.0
+          },
+          "S.max_old_tardiness_slots": {
+            "sets_ge2": 190890,
+            "different": 103762,
+            "range_sum": 372500.2533333626
+          },
+          "S.tight_old_fraction": {
+            "sets_ge2": 190890,
+            "different": 32319,
+            "range_sum": 164.16184132984597
+          },
+          "S.delta_tardiness_seconds": {
+            "sets_ge2": 190890,
+            "different": 186619,
+            "range_sum": 6211671645.0
+          }
+        },
+        "candidate_count": 1093508,
+        "sequencing_evaluations": 1093508,
+        "routing_evaluations": 228300,
+        "feature_extraction_seconds": 137.62827790138545,
+        "s_input_marshal_seconds": 29.996635200921446,
+        "native_s_batch_call_seconds": 93.97633269894868,
+        "r_feature_projection_seconds": 6.837914903066121,
+        "r_feature_scale_seconds": 5.382998890709132
+      },
+      "fast2c": {
+        "rank_batch_calls": 2283,
+        "native_r_evaluations": 228300,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 4.357321498624515,
+        "native_eval_seconds": 0.04680500000000015,
+        "cpp_call_wall_seconds": 0.10216940141981468,
+        "cpp_binding_seconds": 0.05536440141981454,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 228300,
+        "program_builds": 1,
+        "program_bind_reuses": 2282,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.3558623000000005,
+      "candidate_delivery_feasibility_s": 0.1042917000019325,
+      "candidate_pickup_feasibility_s": 0.039354900000099745,
+      "capacity_rejected_candidates": 125406.0,
+      "fallback_candidate_s": 89.28424830000614,
+      "fallback_candidates": 1093508.0,
+      "fallback_dependency_routes": 226800.0,
+      "fallback_features_s": 10.676154800010144,
+      "fallback_short_routes": 1500.0,
+      "fallback_trial_generation_s": 0.23786890000281,
+      "feasible_candidates": 1093508.0,
+      "full_fcfs_incremental_failed_candidates": 838.0,
+      "full_fcfs_queued_candidates": 1087604.0,
+      "full_fcfs_s": 76.9616114999971,
+      "incremental_fcfs_attempt_s": 0.0011061999999999509,
+      "incremental_fcfs_candidates": 5066.0,
+      "lifo_rejected_candidates": 1578060.0,
+      "native_batch_s": 92.57506620000002,
+      "native_s_eval_s": 0.4110382000062701,
+      "python_native_call_s": 93.92679190135095
+    },
+    "S_binding_estimate_s": 1.3517257013509294,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 2283,
+        "own_s": 9.3134265,
+        "inclusive_s": 29.920861100000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 228300,
+        "own_s": 8.0589057,
+        "inclusive_s": 11.469093200000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 2284,
+        "own_s": 7.1152842000000005,
+        "inclusive_s": 13.9400823
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 230583,
+        "own_s": 7.115096800000001,
+        "inclusive_s": 181.903554
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 193173,
+        "own_s": 5.3141468000000005,
+        "inclusive_s": 6.3203383
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 2283,
+        "own_s": 4.0336786,
+        "inclusive_s": 5.028791200000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 228300,
+        "own_s": 3.7864683,
+        "inclusive_s": 5.012205300000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 228300,
+        "own_s": 3.7391459,
+        "inclusive_s": 5.0905646
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 1055608,
+        "own_s": 3.091448,
+        "inclusive_s": 10.2060609
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 5353752,
+        "own_s": 2.7626848,
+        "inclusive_s": 2.7626848
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 2284,
+        "own_s": 2.4391059,
+        "inclusive_s": 3.1777726000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 8138770,
+        "own_s": 2.0401094,
+        "inclusive_s": 2.0401094
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 2341799,
+        "own_s": 1.9595221,
+        "inclusive_s": 7.1841103
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 428020,
+        "own_s": 1.3293519,
+        "inclusive_s": 1.3293519
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 228300,
+        "own_s": 0.9225793000000001,
+        "inclusive_s": 4.0281762
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 214010,
+        "own_s": 0.8930151000000001,
+        "inclusive_s": 2.5921811000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 228300,
+        "own_s": 0.5901703,
+        "inclusive_s": 1.0178429
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 107,
+        "own_s": 0.5761119,
+        "inclusive_s": 1.1248121
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1598198,
+        "own_s": 0.3632185,
+        "inclusive_s": 0.3632185
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 444924,
+        "own_s": 0.33261110000000005,
+        "inclusive_s": 13.092996000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 444924,
+        "own_s": 0.24911650000000002,
+        "inclusive_s": 12.7603849
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 590612,
+        "own_s": 0.14907310000000001,
+        "inclusive_s": 0.14907310000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 228300,
+        "own_s": 0.10368730000000001,
+        "inclusive_s": 0.10368730000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 222596,
+        "own_s": 0.0934954,
+        "inclusive_s": 0.1393739
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 39508,
+        "own_s": 0.08212570000000001,
+        "inclusive_s": 0.28533600000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 28580,
+        "own_s": 0.0627516,
+        "inclusive_s": 0.0627516
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.058615600000000004,
+        "inclusive_s": 0.058615600000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.044730900000000004,
+        "inclusive_s": 0.044730900000000004
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 112048,
+        "own_s": 0.0427026,
+        "inclusive_s": 0.0427026
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 228300,
+        "own_s": 0.0401872,
+        "inclusive_s": 0.0401872
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 27,
+        "own_s": 0.010917000000000001,
+        "inclusive_s": 0.0072840000000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 7079,
+        "own_s": 0.0092224,
+        "inclusive_s": 0.0092224
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 26851,
+        "own_s": 0.0051779,
+        "inclusive_s": 0.0051779
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0048609000000000005,
+        "inclusive_s": 0.0048609000000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 10302,
+        "own_s": 0.0036449000000000004,
+        "inclusive_s": 0.0036449000000000004
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 2283,
+        "own_s": 0.0033377000000000003,
+        "inclusive_s": 0.0033377000000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 2283,
+        "own_s": 0.002364,
+        "inclusive_s": 0.0038252000000000004
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 103,
+        "own_s": 0.0015564,
+        "inclusive_s": 1.4281451
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007925,
+        "inclusive_s": 0.0056617
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1372,
+        "own_s": 0.0002423,
+        "inclusive_s": 0.0003327
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 36,
+        "own_s": 0.00021810000000000002,
+        "inclusive_s": 0.0002313
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 6,
+        "own_s": 7.24e-05,
+        "inclusive_s": 0.0005492
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 608,
+        "own_s": 5.92e-05,
+        "inclusive_s": 5.92e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 5.6000000000000006e-05,
+        "inclusive_s": 0.0001022
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 4.0900000000000005e-05,
+        "inclusive_s": 0.0005863
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 3.5600000000000005e-05,
+        "inclusive_s": 0.0018152
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 36,
+        "own_s": 3.47e-05,
+        "inclusive_s": 0.00019170000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 2,
+        "own_s": 3.07e-05,
+        "inclusive_s": 0.0014615000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 82,
+        "own_s": 2.43e-05,
+        "inclusive_s": 2.6000000000000002e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 6,
+        "own_s": 2.23e-05,
+        "inclusive_s": 0.0006868
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 4,
+        "own_s": 1.67e-05,
+        "inclusive_s": 0.0004933
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.3100000000000002e-05,
+        "inclusive_s": 0.0001283
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 5.8e-06,
+        "inclusive_s": 3.18e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.8000000000000001e-06,
+        "inclusive_s": 1.8000000000000001e-06
+      }
+    ]
+  },
+  {
+    "instance": 49,
+    "case": "G0_P97",
+    "status": "TIMEOUT",
+    "full_rollout": false,
+    "wall_s": 600.1351925000199,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 4.535679300490301,
+        "r_score_calls": 228300,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 2283,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 2283,
+        "batch_candidates": 228300,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.30031460407190025,
+        "ranking_candidates": 228300,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "candidate_count": 140243425,
+        "sequencing_evaluations": 140243425,
+        "routing_evaluations": 228300,
+        "feature_extraction_seconds": 477.64613749762066,
+        "s_input_marshal_seconds": 77.2488056991715,
+        "native_s_batch_call_seconds": 367.1225863993168,
+        "r_feature_projection_seconds": 5.52278642624151,
+        "r_feature_scale_seconds": 5.293683103052899
+      },
+      "fast2c": {
+        "rank_batch_calls": 2283,
+        "native_r_evaluations": 228300,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 4.352737401204649,
+        "native_eval_seconds": 0.04299459999999993,
+        "cpp_call_wall_seconds": 0.09826319990679622,
+        "cpp_binding_seconds": 0.05526859990679628,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 228300,
+        "program_builds": 1,
+        "program_bind_reuses": 2282,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.37434980000000034,
+      "candidate_delivery_feasibility_s": 106.72745061562739,
+      "candidate_pickup_feasibility_s": 0.22584540000540707,
+      "capacity_rejected_candidates": 3309718117.0,
+      "fallback_candidate_s": 4.076489400000386,
+      "fallback_candidates": 226491.0,
+      "fallback_features_s": 3.6147828000002034,
+      "fallback_short_routes": 226030.0,
+      "fallback_trial_generation_s": 0.01782459999995746,
+      "feasible_candidates": 140243425.0,
+      "incremental_fcfs_attempt_s": 0.1600795000001303,
+      "incremental_fcfs_candidates": 226491.0,
+      "lifo_rejected_candidates": 3798862596.0,
+      "native_batch_s": 363.6060655999999,
+      "native_s_eval_s": 33.11378568458704,
+      "segment_candidates": 140016934.0,
+      "segment_forecast_and_features_s": 80.11714512529468,
+      "segment_prefix_advance_s": 18.11527228464922,
+      "python_native_call_s": 367.0711542008794
+    },
+    "S_binding_estimate_s": 3.465088600879483,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 2283,
+        "own_s": 17.699153900000002,
+        "inclusive_s": 77.1419102
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 4983418,
+        "own_s": 12.3576963,
+        "inclusive_s": 40.895202100000006
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 2284,
+        "own_s": 10.419333700000001,
+        "inclusive_s": 21.1152224
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 2284,
+        "own_s": 9.1592547,
+        "inclusive_s": 35.2364845
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 228300,
+        "own_s": 8.1261541,
+        "inclusive_s": 11.510152000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 10197419,
+        "own_s": 8.1161566,
+        "inclusive_s": 25.9054524
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 2283,
+        "own_s": 6.5408420000000005,
+        "inclusive_s": 8.695791700000001
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 230583,
+        "own_s": 5.8059349000000005,
+        "inclusive_s": 515.0125658000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 21317676,
+        "own_s": 4.9125097,
+        "inclusive_s": 4.9125097
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 228300,
+        "own_s": 3.6952909000000003,
+        "inclusive_s": 4.9438579
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 228300,
+        "own_s": 3.5801841000000003,
+        "inclusive_s": 4.9203273
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 5353752,
+        "own_s": 2.6909118000000003,
+        "inclusive_s": 2.6909118000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 452102,
+        "own_s": 1.2829979,
+        "inclusive_s": 1.2829979
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 228300,
+        "own_s": 1.0273962,
+        "inclusive_s": 3.0315943
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 444924,
+        "own_s": 0.5546048,
+        "inclusive_s": 32.3932029
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 107,
+        "own_s": 0.5125373000000001,
+        "inclusive_s": 1.2326244000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1598198,
+        "own_s": 0.37622910000000004,
+        "inclusive_s": 0.37622910000000004
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 201862,
+        "own_s": 0.36469060000000003,
+        "inclusive_s": 1.0235882
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 444924,
+        "own_s": 0.3160502,
+        "inclusive_s": 32.709253100000005
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 228300,
+        "own_s": 0.2873505,
+        "inclusive_s": 0.6315614
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 4565,
+        "own_s": 0.18180970000000002,
+        "inclusive_s": 0.2090409
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 426805,
+        "own_s": 0.1330993,
+        "inclusive_s": 0.1330993
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 228300,
+        "own_s": 0.0977448,
+        "inclusive_s": 0.0977448
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 222596,
+        "own_s": 0.0920633,
+        "inclusive_s": 0.137041
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.0580871,
+        "inclusive_s": 0.0580871
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 225918,
+        "own_s": 0.0438247,
+        "inclusive_s": 0.0438247
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 228300,
+        "own_s": 0.040664900000000004,
+        "inclusive_s": 0.040664900000000004
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 2249,
+        "own_s": 0.022579600000000002,
+        "inclusive_s": 0.035782
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 27,
+        "own_s": 0.0122092,
+        "inclusive_s": 0.012296000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 4498,
+        "own_s": 0.009942000000000001,
+        "inclusive_s": 0.009942000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 7079,
+        "own_s": 0.009546800000000001,
+        "inclusive_s": 0.009546800000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0049088000000000005,
+        "inclusive_s": 0.0049088000000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 10302,
+        "own_s": 0.003059,
+        "inclusive_s": 0.003059
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 2283,
+        "own_s": 0.0026711,
+        "inclusive_s": 0.0026711
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 2283,
+        "own_s": 0.0023965,
+        "inclusive_s": 0.0038885
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 103,
+        "own_s": 0.0020909,
+        "inclusive_s": 3.3970670000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 2317,
+        "own_s": 0.0014654000000000002,
+        "inclusive_s": 0.0014654000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007905000000000001,
+        "inclusive_s": 0.0057082
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1372,
+        "own_s": 0.0007293,
+        "inclusive_s": 0.0009795000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 30,
+        "own_s": 0.0001633,
+        "inclusive_s": 0.00017370000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 399,
+        "own_s": 8.230000000000001e-05,
+        "inclusive_s": 8.230000000000001e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 5.6000000000000006e-05,
+        "inclusive_s": 0.00010360000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 3.6700000000000004e-05,
+        "inclusive_s": 0.0005599
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 103,
+        "own_s": 3.47e-05,
+        "inclusive_s": 3.47e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 3.2800000000000004e-05,
+        "inclusive_s": 0.0013221
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 4,
+        "own_s": 2.54e-05,
+        "inclusive_s": 0.0002323
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 24,
+        "own_s": 2.0700000000000002e-05,
+        "inclusive_s": 0.00011520000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.98e-05,
+        "inclusive_s": 0.0001442
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 24,
+        "own_s": 1.7800000000000002e-05,
+        "inclusive_s": 1.98e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 1,
+        "own_s": 1.46e-05,
+        "inclusive_s": 0.0004398
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 4,
+        "own_s": 1.25e-05,
+        "inclusive_s": 0.0003132
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 2,
+        "own_s": 6.7e-06,
+        "inclusive_s": 0.00015140000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 6.5000000000000004e-06,
+        "inclusive_s": 2.6300000000000002e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 2.4000000000000003e-06,
+        "inclusive_s": 2.4000000000000003e-06
+      }
+    ]
+  },
+  {
+    "instance": 49,
+    "case": "G1_P87",
+    "status": "TIMEOUT",
+    "full_rollout": false,
+    "wall_s": 601.0565519999946,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 4.064073101209942,
+        "r_score_calls": 204300,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 2043,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 2043,
+        "batch_candidates": 204300,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.2747804169775918,
+        "ranking_candidates": 204300,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "candidate_count": 110122215,
+        "sequencing_evaluations": 110122215,
+        "routing_evaluations": 204300,
+        "feature_extraction_seconds": 512.616468299937,
+        "s_input_marshal_seconds": 61.74390199931804,
+        "native_s_batch_call_seconds": 423.9851665981696,
+        "r_feature_projection_seconds": 5.008263192488812,
+        "r_feature_scale_seconds": 4.739402504521422
+      },
+      "fast2c": {
+        "rank_batch_calls": 2043,
+        "native_r_evaluations": 204300,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 3.877157401002478,
+        "native_eval_seconds": 0.061444600000000016,
+        "cpp_call_wall_seconds": 0.11073010036488995,
+        "cpp_binding_seconds": 0.04928550036488994,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 204300,
+        "program_builds": 1,
+        "program_bind_reuses": 2042,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.3192400000000003,
+      "candidate_delivery_feasibility_s": 83.2788773628666,
+      "candidate_pickup_feasibility_s": 0.1801416000041036,
+      "capacity_rejected_candidates": 2330583290.0,
+      "fallback_candidate_s": 3.528583600000266,
+      "fallback_candidates": 203232.0,
+      "fallback_features_s": 3.1237646000001917,
+      "fallback_short_routes": 202275.0,
+      "fallback_trial_generation_s": 0.01700289999996671,
+      "feasible_candidates": 110122215.0,
+      "incremental_fcfs_attempt_s": 0.13295960000009227,
+      "incremental_fcfs_candidates": 203232.0,
+      "lifo_rejected_candidates": 2694559288.0,
+      "native_batch_s": 421.22021899999964,
+      "native_s_eval_s": 162.50653482339794,
+      "segment_candidates": 109918983.0,
+      "segment_forecast_and_features_s": 61.633672593943054,
+      "segment_prefix_advance_s": 14.2388803709195,
+      "python_native_call_s": 423.9389049022575
+    },
+    "S_binding_estimate_s": 2.718685902257846,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 2043,
+        "own_s": 14.3061115,
+        "inclusive_s": 61.660005000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 3964033,
+        "own_s": 9.8722847,
+        "inclusive_s": 32.4009858
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 2044,
+        "own_s": 8.3906383,
+        "inclusive_s": 17.131793300000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 2044,
+        "own_s": 7.4812175000000005,
+        "inclusive_s": 28.6437981
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 204300,
+        "own_s": 7.1149146000000005,
+        "inclusive_s": 10.160868500000001
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 8134409,
+        "own_s": 6.5442743000000005,
+        "inclusive_s": 20.438471200000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 2043,
+        "own_s": 5.2588378,
+        "inclusive_s": 6.9518199
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 206343,
+        "own_s": 5.1460561,
+        "inclusive_s": 545.6230155000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 17012291,
+        "own_s": 3.8977991000000003,
+        "inclusive_s": 3.8977991000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 204300,
+        "own_s": 3.326547,
+        "inclusive_s": 4.4265317
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 204300,
+        "own_s": 3.1763734,
+        "inclusive_s": 4.384703
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 4278186,
+        "own_s": 2.1421759000000002,
+        "inclusive_s": 2.1421759000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 403586,
+        "own_s": 1.1511887,
+        "inclusive_s": 1.1511887
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 204300,
+        "own_s": 0.9812945000000001,
+        "inclusive_s": 2.7640860000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 101,
+        "own_s": 0.4490576,
+        "inclusive_s": 1.10395
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 397188,
+        "own_s": 0.44904340000000004,
+        "inclusive_s": 26.102237900000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 175443,
+        "own_s": 0.32309770000000004,
+        "inclusive_s": 0.8938606
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1430198,
+        "own_s": 0.3157672,
+        "inclusive_s": 0.3157672
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 397188,
+        "own_s": 0.2834103,
+        "inclusive_s": 26.385648200000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 204300,
+        "own_s": 0.2595517,
+        "inclusive_s": 0.5688135000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 4319,
+        "own_s": 0.1708638,
+        "inclusive_s": 0.1955407
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 371561,
+        "own_s": 0.11377400000000001,
+        "inclusive_s": 0.11377400000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 204300,
+        "own_s": 0.08888850000000001,
+        "inclusive_s": 0.08888850000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 195155,
+        "own_s": 0.0807075,
+        "inclusive_s": 0.1201209
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 198061,
+        "own_s": 0.0517209,
+        "inclusive_s": 0.0517209
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 198061,
+        "own_s": 0.0397659,
+        "inclusive_s": 0.0397659
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 204300,
+        "own_s": 0.036642,
+        "inclusive_s": 0.036642
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 2507,
+        "own_s": 0.014876200000000001,
+        "inclusive_s": 0.0328993
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 5014,
+        "own_s": 0.014332500000000001,
+        "inclusive_s": 0.014332500000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 27,
+        "own_s": 0.010742400000000001,
+        "inclusive_s": 0.0119243
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 6417,
+        "own_s": 0.008791700000000001,
+        "inclusive_s": 0.008791700000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.004603100000000001,
+        "inclusive_s": 0.004603100000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 9696,
+        "own_s": 0.0029103,
+        "inclusive_s": 0.0029103
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 2043,
+        "own_s": 0.0024658,
+        "inclusive_s": 0.0024658
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 2043,
+        "own_s": 0.0021753000000000002,
+        "inclusive_s": 0.0035444
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 3535,
+        "own_s": 0.0018132,
+        "inclusive_s": 0.0018132
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 97,
+        "own_s": 0.0015733000000000001,
+        "inclusive_s": 2.9899315
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007686,
+        "inclusive_s": 0.005380500000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1372,
+        "own_s": 0.0006354,
+        "inclusive_s": 0.0008618
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 30,
+        "own_s": 0.0001795,
+        "inclusive_s": 0.00019170000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 896,
+        "own_s": 0.000165,
+        "inclusive_s": 0.00017480000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 423,
+        "own_s": 8.38e-05,
+        "inclusive_s": 8.38e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 8.19e-05,
+        "inclusive_s": 0.0001622
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 176,
+        "own_s": 5.36e-05,
+        "inclusive_s": 5.36e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 4.66e-05,
+        "inclusive_s": 0.0025845
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 4.57e-05,
+        "inclusive_s": 0.0007019000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 4,
+        "own_s": 2.3400000000000003e-05,
+        "inclusive_s": 0.0006203000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 2.11e-05,
+        "inclusive_s": 0.00019590000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 24,
+        "own_s": 1.76e-05,
+        "inclusive_s": 9.76e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.63e-05,
+        "inclusive_s": 0.0003818
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 1,
+        "own_s": 1.13e-05,
+        "inclusive_s": 0.0012844
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 4,
+        "own_s": 1.1200000000000001e-05,
+        "inclusive_s": 0.0007123
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 2,
+        "own_s": 4.3e-06,
+        "inclusive_s": 0.00042730000000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.6000000000000001e-06,
+        "inclusive_s": 1.6000000000000001e-06
+      }
+    ]
+  },
+  {
+    "instance": 57,
+    "case": "G0_P3",
+    "status": "TIMEOUT",
+    "full_rollout": false,
+    "wall_s": 600.1483235000051,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 6.1529796027462,
+        "r_score_calls": 303100,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 3031,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 3031,
+        "batch_candidates": 303100,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.40357200178550556,
+        "ranking_candidates": 303100,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "candidate_count": 18262926,
+        "sequencing_evaluations": 18262926,
+        "routing_evaluations": 303100,
+        "feature_extraction_seconds": 286.70141370256897,
+        "s_input_marshal_seconds": 138.6748956000083,
+        "native_s_batch_call_seconds": 86.54529030038975,
+        "r_feature_projection_seconds": 7.5219940022798255,
+        "r_feature_scale_seconds": 7.092228496563621
+      },
+      "fast2c": {
+        "rank_batch_calls": 3031,
+        "native_r_evaluations": 303100,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 5.860747900325805,
+        "native_eval_seconds": 0.0951833000000003,
+        "cpp_call_wall_seconds": 0.16788609937066212,
+        "cpp_binding_seconds": 0.0727027993706618,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 303100,
+        "program_builds": 1,
+        "program_bind_reuses": 3030,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.6528373000000004,
+      "candidate_delivery_feasibility_s": 21.551915601997113,
+      "candidate_pickup_feasibility_s": 0.40452780001049454,
+      "capacity_rejected_candidates": 2424372302.0,
+      "fallback_candidate_s": 7.151502899999171,
+      "fallback_candidates": 302374.0,
+      "fallback_features_s": 6.468210399999307,
+      "fallback_short_routes": 300085.0,
+      "fallback_trial_generation_s": 0.025934899999920012,
+      "feasible_candidates": 18262926.0,
+      "incremental_fcfs_attempt_s": 0.279686299999864,
+      "incremental_fcfs_candidates": 302374.0,
+      "lifo_rejected_candidates": 15716441001.0,
+      "native_batch_s": 80.34757390000001,
+      "native_s_eval_s": 3.902653400085759,
+      "segment_candidates": 17960552.0,
+      "segment_forecast_and_features_s": 12.000631199199331,
+      "segment_prefix_advance_s": 3.759533497500934,
+      "python_native_call_s": 86.4765197011875
+    },
+    "S_binding_estimate_s": 6.128945801187484,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 3031,
+        "own_s": 31.752002500000003,
+        "inclusive_s": 138.4889309
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 9090051,
+        "own_s": 22.442344900000002,
+        "inclusive_s": 74.4929628
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 3032,
+        "own_s": 19.349239700000002,
+        "inclusive_s": 38.347820500000005
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 3032,
+        "own_s": 16.7967555,
+        "inclusive_s": 63.64655320000001
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 18486233,
+        "own_s": 14.7680772,
+        "inclusive_s": 46.9900321
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 3031,
+        "own_s": 11.5508524,
+        "inclusive_s": 15.480748100000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 303100,
+        "own_s": 10.794037600000001,
+        "inclusive_s": 15.356172
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 37593710,
+        "own_s": 8.824678500000001,
+        "inclusive_s": 8.824678500000001
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 306131,
+        "own_s": 8.1449689,
+        "inclusive_s": 338.59366750000004
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 303100,
+        "own_s": 4.9928469,
+        "inclusive_s": 6.624792
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 303100,
+        "own_s": 4.843772400000001,
+        "inclusive_s": 6.6338439000000005
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 9346227,
+        "own_s": 4.821810200000001,
+        "inclusive_s": 4.821810200000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 594028,
+        "own_s": 1.6901085,
+        "inclusive_s": 1.6901085
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 303100,
+        "own_s": 1.5320751000000001,
+        "inclusive_s": 4.163393200000001
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 597720,
+        "own_s": 1.0720719,
+        "inclusive_s": 60.0699504
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 106,
+        "own_s": 0.6860887,
+        "inclusive_s": 1.6055487000000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 277737,
+        "own_s": 0.5116646,
+        "inclusive_s": 1.4205317000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 2121798,
+        "own_s": 0.46901420000000005,
+        "inclusive_s": 0.46901420000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 597720,
+        "own_s": 0.43095510000000004,
+        "inclusive_s": 60.5009055
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 303100,
+        "own_s": 0.39636520000000003,
+        "inclusive_s": 0.8637209
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 7815,
+        "own_s": 0.30242800000000003,
+        "inclusive_s": 0.34949600000000003
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 568627,
+        "own_s": 0.18581240000000002,
+        "inclusive_s": 0.18581240000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 303100,
+        "own_s": 0.1319408,
+        "inclusive_s": 0.1319408
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 290564,
+        "own_s": 0.12616850000000002,
+        "inclusive_s": 0.18779300000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 294878,
+        "own_s": 0.0789085,
+        "inclusive_s": 0.0789085
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 294878,
+        "own_s": 0.058946500000000006,
+        "inclusive_s": 0.058946500000000006
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 303100,
+        "own_s": 0.0524224,
+        "inclusive_s": 0.0524224
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 6086,
+        "own_s": 0.0457296,
+        "inclusive_s": 0.0872981
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 12172,
+        "own_s": 0.0322592,
+        "inclusive_s": 0.0322592
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 9186,
+        "own_s": 0.013122100000000001,
+        "inclusive_s": 0.013122100000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 21,
+        "own_s": 0.0092867,
+        "inclusive_s": 0.0070353
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 16536,
+        "own_s": 0.0062997,
+        "inclusive_s": 0.0062997
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0048014,
+        "inclusive_s": 0.0048014
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 3031,
+        "own_s": 0.0036006000000000002,
+        "inclusive_s": 0.0036006000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 3031,
+        "own_s": 0.0034161,
+        "inclusive_s": 0.0052986000000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 10201,
+        "own_s": 0.0029942000000000002,
+        "inclusive_s": 0.0029942000000000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 102,
+        "own_s": 0.0029912000000000003,
+        "inclusive_s": 4.6479555
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1740,
+        "own_s": 0.0007387,
+        "inclusive_s": 0.0009804
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007225,
+        "inclusive_s": 0.0055323
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 548,
+        "own_s": 0.0001441,
+        "inclusive_s": 0.0001441
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 30,
+        "own_s": 0.0001316,
+        "inclusive_s": 0.0001404
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 396,
+        "own_s": 6.2e-05,
+        "inclusive_s": 6.2e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 5.55e-05,
+        "inclusive_s": 0.00010180000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 4.2000000000000004e-05,
+        "inclusive_s": 0.0006927000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 3.0200000000000002e-05,
+        "inclusive_s": 0.0015153
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 4,
+        "own_s": 1.93e-05,
+        "inclusive_s": 0.0002544
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.66e-05,
+        "inclusive_s": 0.0001542
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 24,
+        "own_s": 1.45e-05,
+        "inclusive_s": 7.960000000000001e-05
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 24,
+        "own_s": 1.3500000000000001e-05,
+        "inclusive_s": 1.4900000000000001e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 1,
+        "own_s": 9.5e-06,
+        "inclusive_s": 0.00033130000000000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 4,
+        "own_s": 9.100000000000001e-06,
+        "inclusive_s": 0.0003399
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 5.7000000000000005e-06,
+        "inclusive_s": 2.0600000000000003e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 2,
+        "own_s": 3.6000000000000003e-06,
+        "inclusive_s": 0.0001218
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.1e-06,
+        "inclusive_s": 1.1e-06
+      }
+    ]
+  },
+  {
+    "instance": 57,
+    "case": "G0_P7",
+    "status": "PASS",
+    "full_rollout": true,
+    "wall_s": 492.58071890001884,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 6.048380001971964,
+        "r_score_calls": 303100,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 3031,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 3031,
+        "batch_candidates": 303100,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.409544286201708,
+        "ranking_candidates": 303100,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "terminal_values": {
+          "S.delta_distance_km": {
+            "count": 2121030,
+            "zero": 68072,
+            "min": -0.10000000000218279,
+            "max": 149.59999999999854
+          },
+          "S.delta_tardiness_seconds": {
+            "count": 2121030,
+            "zero": 40342,
+            "min": -156211.0,
+            "max": 733516.0
+          },
+          "S.delta_waiting_seconds": {
+            "count": 2121030,
+            "zero": 231923,
+            "min": -59964.0,
+            "max": 64284.0
+          },
+          "S.new_order_slack_seconds": {
+            "count": 2121030,
+            "zero": 30,
+            "min": -66021.0,
+            "max": 12431.0
+          },
+          "S.min_residual_capacity": {
+            "count": 2121030,
+            "zero": 255144,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "S.old_push_slots": {
+            "count": 2121030,
+            "zero": 277983,
+            "min": 0.0,
+            "max": 1624.68
+          },
+          "S.buffer_loss_slots": {
+            "count": 2121030,
+            "zero": 2038488,
+            "min": 0.0,
+            "max": 45.16
+          },
+          "S.max_old_push_slots": {
+            "count": 2121030,
+            "zero": 277983,
+            "min": 0.0,
+            "max": 49.76
+          },
+          "S.min_old_slack_slots": {
+            "count": 2121030,
+            "zero": 100,
+            "min": -118.06833333333333,
+            "max": 19.375
+          },
+          "S.mean_old_positive_slack_slots": {
+            "count": 2121030,
+            "zero": 100,
+            "min": 0.0,
+            "max": 19.595833333333335
+          },
+          "S.tight_old_fraction": {
+            "count": 2121030,
+            "zero": 19294,
+            "min": 0.0,
+            "max": 0.9985141158989599
+          },
+          "S.old_late_order_count": {
+            "count": 2121030,
+            "zero": 24950,
+            "min": 0.0,
+            "max": 1582.0
+          },
+          "S.max_old_tardiness_slots": {
+            "count": 2121030,
+            "zero": 24950,
+            "min": 0.0,
+            "max": 118.06833333333333
+          },
+          "R.delta_distance_km": {
+            "count": 303100,
+            "zero": 4544,
+            "min": -0.1000000000003638,
+            "max": 121.30000000000064
+          },
+          "R.delta_tardiness_seconds": {
+            "count": 303100,
+            "zero": 27671,
+            "min": -5412.0,
+            "max": 66021.0
+          },
+          "R.delta_waiting_seconds": {
+            "count": 303100,
+            "zero": 165225,
+            "min": -21444.0,
+            "max": 20651.0
+          },
+          "R.new_order_slack_seconds": {
+            "count": 303100,
+            "zero": 1,
+            "min": -66021.0,
+            "max": 12431.0
+          },
+          "R.min_residual_capacity": {
+            "count": 303100,
+            "zero": 39025,
+            "min": 0.0,
+            "max": 14.75
+          },
+          "R.remaining_work_slots": {
+            "count": 303100,
+            "zero": 0,
+            "min": 6.36,
+            "max": 136.62
+          },
+          "R.finish_extension_slots": {
+            "count": 303100,
+            "zero": 476,
+            "min": -2.2,
+            "max": 41.48
+          },
+          "R.committed_remaining_slots": {
+            "count": 303100,
+            "zero": 8791,
+            "min": 0.0,
+            "max": 38.8
+          },
+          "R.route_remaining_distance_km": {
+            "count": 303100,
+            "zero": 0,
+            "min": 0.4,
+            "max": 368.09999999999997
+          },
+          "R.route_stop_count": {
+            "count": 303100,
+            "zero": 0,
+            "min": 2.0,
+            "max": 21.0
+          },
+          "R.assigned_unfinished_order_count": {
+            "count": 303100,
+            "zero": 0,
+            "min": 1.0,
+            "max": 40.0
+          },
+          "R.current_load_fraction": {
+            "count": 303100,
+            "zero": 89878,
+            "min": 0.0,
+            "max": 1.0
+          },
+          "R.new_pickup_load_fraction": {
+            "count": 303100,
+            "zero": 0,
+            "min": 0.016666666666666666,
+            "max": 1.0
+          }
+        },
+        "candidate_sets": {
+          "R.remaining_work_slots": {
+            "sets_ge2": 3031,
+            "different": 3031,
+            "range_sum": 87832.97666666687
+          },
+          "R.delta_waiting_seconds": {
+            "sets_ge2": 3031,
+            "different": 2969,
+            "range_sum": 21184952.0
+          },
+          "R.assigned_unfinished_order_count": {
+            "sets_ge2": 3031,
+            "different": 3030,
+            "range_sum": 65540.0
+          },
+          "R.delta_distance_km": {
+            "sets_ge2": 3031,
+            "different": 3031,
+            "range_sum": 122463.60000000041
+          },
+          "R.committed_remaining_slots": {
+            "sets_ge2": 3031,
+            "different": 2995,
+            "range_sum": 72387.95166666621
+          },
+          "R.route_remaining_distance_km": {
+            "sets_ge2": 3031,
+            "different": 3031,
+            "range_sum": 471268.099999998
+          },
+          "R.route_stop_count": {
+            "sets_ge2": 3031,
+            "different": 3030,
+            "range_sum": 19042.0
+          },
+          "R.min_residual_capacity": {
+            "sets_ge2": 3031,
+            "different": 2993,
+            "range_sum": 39826.5
+          },
+          "R.delta_tardiness_seconds": {
+            "sets_ge2": 3031,
+            "different": 3021,
+            "range_sum": 55750290.0
+          },
+          "R.new_pickup_load_fraction": {
+            "sets_ge2": 3031,
+            "different": 1705,
+            "range_sum": 473.5166666666654
+          },
+          "R.new_order_slack_seconds": {
+            "sets_ge2": 3031,
+            "different": 3031,
+            "range_sum": 61441215.0
+          },
+          "R.finish_extension_slots": {
+            "sets_ge2": 3031,
+            "different": 3031,
+            "range_sum": 43567.77333333326
+          },
+          "R.current_load_fraction": {
+            "sets_ge2": 3031,
+            "different": 2856,
+            "range_sum": 2621.433333333352
+          },
+          "S.max_old_tardiness_slots": {
+            "sets_ge2": 270245,
+            "different": 217374,
+            "range_sum": 1040306.3766666115
+          },
+          "S.max_old_push_slots": {
+            "sets_ge2": 270245,
+            "different": 270221,
+            "range_sum": 4989995.071666662
+          },
+          "S.delta_waiting_seconds": {
+            "sets_ge2": 270245,
+            "different": 266072,
+            "range_sum": 2752296695.0
+          },
+          "S.min_old_slack_slots": {
+            "sets_ge2": 270245,
+            "different": 219247,
+            "range_sum": 1057876.5033332831
+          },
+          "S.delta_distance_km": {
+            "sets_ge2": 270245,
+            "different": 269591,
+            "range_sum": 4234979.600000086
+          },
+          "S.min_residual_capacity": {
+            "sets_ge2": 270245,
+            "different": 160821,
+            "range_sum": 139118.0
+          },
+          "S.delta_tardiness_seconds": {
+            "sets_ge2": 270245,
+            "different": 266487,
+            "range_sum": 17654502886.0
+          },
+          "S.buffer_loss_slots": {
+            "sets_ge2": 270245,
+            "different": 52809,
+            "range_sum": 255891.39499999484
+          },
+          "S.new_order_slack_seconds": {
+            "sets_ge2": 270245,
+            "different": 269854,
+            "range_sum": 6627658595.0
+          },
+          "S.old_late_order_count": {
+            "sets_ge2": 270245,
+            "different": 49518,
+            "range_sum": 106292.0
+          },
+          "S.old_push_slots": {
+            "sets_ge2": 270245,
+            "different": 270221,
+            "range_sum": 60347556.901666686
+          },
+          "S.mean_old_positive_slack_slots": {
+            "sets_ge2": 270245,
+            "different": 61980,
+            "range_sum": 2394.55925790665
+          },
+          "S.tight_old_fraction": {
+            "sets_ge2": 270245,
+            "different": 37742,
+            "range_sum": 199.92603101617414
+          }
+        },
+        "candidate_count": 2121030,
+        "sequencing_evaluations": 2121030,
+        "routing_evaluations": 303100,
+        "feature_extraction_seconds": 353.9841366012115,
+        "s_input_marshal_seconds": 55.719255898031406,
+        "native_s_batch_call_seconds": 274.93184220057447,
+        "r_feature_projection_seconds": 10.093651597271673,
+        "r_feature_scale_seconds": 7.183539588353597
+      },
+      "fast2c": {
+        "rank_batch_calls": 3031,
+        "native_r_evaluations": 303100,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 5.795059400843456,
+        "native_eval_seconds": 0.06231590000000007,
+        "cpp_call_wall_seconds": 0.13780910021159798,
+        "cpp_binding_seconds": 0.07549320021159785,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 303100,
+        "program_builds": 1,
+        "program_bind_reuses": 3030,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.6053948999999996,
+      "candidate_delivery_feasibility_s": 0.23068170000551466,
+      "candidate_pickup_feasibility_s": 0.07508080000110791,
+      "capacity_rejected_candidates": 283477.0,
+      "fallback_candidate_s": 265.8809257999888,
+      "fallback_candidates": 2121030.0,
+      "fallback_dependency_routes": 302400.0,
+      "fallback_features_s": 32.674537100081565,
+      "fallback_short_routes": 700.0,
+      "fallback_trial_generation_s": 0.5116202000089202,
+      "feasible_candidates": 2121030.0,
+      "full_fcfs_incremental_failed_candidates": 798.0,
+      "full_fcfs_queued_candidates": 2116769.0,
+      "full_fcfs_s": 229.85418050000968,
+      "incremental_fcfs_attempt_s": 0.0007192999999999805,
+      "incremental_fcfs_candidates": 3463.0,
+      "lifo_rejected_candidates": 4679859.0,
+      "native_batch_s": 272.0265106999999,
+      "native_s_eval_s": 0.8190228999991312,
+      "python_native_call_s": 274.8643491031253
+    },
+    "S_binding_estimate_s": 2.8378384031253745,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 3031,
+        "own_s": 16.810544200000002,
+        "inclusive_s": 55.573600600000006
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 3032,
+        "own_s": 12.205053000000001,
+        "inclusive_s": 23.4500314
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 303100,
+        "own_s": 10.565847600000001,
+        "inclusive_s": 15.099802400000002
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 306131,
+        "own_s": 9.985317100000001,
+        "inclusive_s": 415.3975909
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 273276,
+        "own_s": 7.853383900000001,
+        "inclusive_s": 9.284421100000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 3031,
+        "own_s": 7.642400100000001,
+        "inclusive_s": 9.719357800000001
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 1895634,
+        "own_s": 5.617937400000001,
+        "inclusive_s": 19.1634892
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 303100,
+        "own_s": 5.077069900000001,
+        "inclusive_s": 6.6914973
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 303100,
+        "own_s": 5.0525137,
+        "inclusive_s": 6.8601523
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 9346227,
+        "own_s": 4.8670882,
+        "inclusive_s": 4.8670882
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 3032,
+        "own_s": 4.1498983,
+        "inclusive_s": 5.1803391
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 15313273,
+        "own_s": 3.8496721000000003,
+        "inclusive_s": 3.8496721000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 4097399,
+        "own_s": 3.3862476000000004,
+        "inclusive_s": 13.555358900000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 579502,
+        "own_s": 1.8170287,
+        "inclusive_s": 1.8170287
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 289751,
+        "own_s": 1.4717368000000002,
+        "inclusive_s": 4.2804924
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 303100,
+        "own_s": 1.3181276000000002,
+        "inclusive_s": 6.2638881
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 303100,
+        "own_s": 0.7915016,
+        "inclusive_s": 1.3745100000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 106,
+        "own_s": 0.7187504,
+        "inclusive_s": 1.4231318000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 2121798,
+        "own_s": 0.46358710000000003,
+        "inclusive_s": 0.46358710000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 597720,
+        "own_s": 0.456008,
+        "inclusive_s": 22.3788085
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 597720,
+        "own_s": 0.40703120000000004,
+        "inclusive_s": 21.9228005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1039058,
+        "own_s": 0.2652953,
+        "inclusive_s": 0.2652953
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 303100,
+        "own_s": 0.14086800000000002,
+        "inclusive_s": 0.14086800000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 290564,
+        "own_s": 0.12012590000000001,
+        "inclusive_s": 0.18008890000000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 55325,
+        "own_s": 0.1126616,
+        "inclusive_s": 0.41684720000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 294878,
+        "own_s": 0.0775907,
+        "inclusive_s": 0.0775907
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 173538,
+        "own_s": 0.0680179,
+        "inclusive_s": 0.0680179
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 294878,
+        "own_s": 0.0568482,
+        "inclusive_s": 0.0568482
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 26698,
+        "own_s": 0.054919100000000005,
+        "inclusive_s": 0.054919100000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 303100,
+        "own_s": 0.0534916,
+        "inclusive_s": 0.0534916
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 9186,
+        "own_s": 0.0127133,
+        "inclusive_s": 0.0127133
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 21,
+        "own_s": 0.010864200000000001,
+        "inclusive_s": 0.0073847
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.006753,
+        "inclusive_s": 0.006753
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 34364,
+        "own_s": 0.0066211,
+        "inclusive_s": 0.0066211
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 3031,
+        "own_s": 0.0039934,
+        "inclusive_s": 0.0039934
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 10201,
+        "own_s": 0.0039011000000000002,
+        "inclusive_s": 0.0039011000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 3031,
+        "own_s": 0.0032727000000000003,
+        "inclusive_s": 0.005193000000000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 102,
+        "own_s": 0.0022194000000000003,
+        "inclusive_s": 1.9335619000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1740,
+        "own_s": 0.000808,
+        "inclusive_s": 0.0011114
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007649,
+        "inclusive_s": 0.0075320000000000005
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 36,
+        "own_s": 0.00025760000000000003,
+        "inclusive_s": 0.0002747
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 713,
+        "own_s": 0.00018600000000000002,
+        "inclusive_s": 0.00018600000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 8.690000000000001e-05,
+        "inclusive_s": 0.0001662
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 4.66e-05,
+        "inclusive_s": 0.0020553
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 3.8100000000000005e-05,
+        "inclusive_s": 0.0005803000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 6,
+        "own_s": 3.8100000000000005e-05,
+        "inclusive_s": 0.0005296000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 36,
+        "own_s": 3.4200000000000005e-05,
+        "inclusive_s": 0.0002023
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 2,
+        "own_s": 2.8000000000000003e-05,
+        "inclusive_s": 0.0014138
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 82,
+        "own_s": 2.46e-05,
+        "inclusive_s": 2.6600000000000003e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 6,
+        "own_s": 2.12e-05,
+        "inclusive_s": 0.000718
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.62e-05,
+        "inclusive_s": 0.0001483
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 4,
+        "own_s": 1.54e-05,
+        "inclusive_s": 0.00048800000000000004
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 6.5000000000000004e-06,
+        "inclusive_s": 3.3100000000000005e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.2000000000000002e-06,
+        "inclusive_s": 1.2000000000000002e-06
+      }
+    ]
+  },
+  {
+    "instance": 57,
+    "case": "G0_P97",
+    "status": "TIMEOUT",
+    "full_rollout": false,
+    "wall_s": 600.2361004000413,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 4.349541100091301,
+        "r_score_calls": 219500,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 2196,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 2195,
+        "batch_candidates": 219500,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.2887900028144941,
+        "ranking_candidates": 219500,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "candidate_count": 157666295,
+        "sequencing_evaluations": 157666295,
+        "routing_evaluations": 219500,
+        "feature_extraction_seconds": 510.15772630053107,
+        "s_input_marshal_seconds": 70.46071600262076,
+        "native_s_batch_call_seconds": 408.7084183988627,
+        "r_feature_projection_seconds": 5.354075983806979,
+        "r_feature_scale_seconds": 5.04920480796136
+      },
+      "fast2c": {
+        "rank_batch_calls": 2195,
+        "native_r_evaluations": 219500,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 4.169097398291342,
+        "native_eval_seconds": 0.04113369999999989,
+        "cpp_call_wall_seconds": 0.09413870028220117,
+        "cpp_binding_seconds": 0.05300500028220131,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 219500,
+        "program_builds": 1,
+        "program_bind_reuses": 2194,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.35110410000000036,
+      "candidate_delivery_feasibility_s": 120.58026610183393,
+      "candidate_pickup_feasibility_s": 0.2082700000048863,
+      "capacity_rejected_candidates": 2839701739.0,
+      "fallback_candidate_s": 3.825093900000432,
+      "fallback_candidates": 217610.0,
+      "fallback_features_s": 3.3825056000002127,
+      "fallback_short_routes": 217318.0,
+      "fallback_trial_generation_s": 0.01735219999995922,
+      "feasible_candidates": 157666295.0,
+      "incremental_fcfs_attempt_s": 0.15445430000011143,
+      "incremental_fcfs_candidates": 217610.0,
+      "lifo_rejected_candidates": 3417568043.0,
+      "native_batch_s": 405.51193329999967,
+      "native_s_eval_s": 37.12541713003667,
+      "segment_candidates": 157448685.0,
+      "segment_forecast_and_features_s": 88.94850963002047,
+      "segment_prefix_advance_s": 20.47007231174949,
+      "python_native_call_s": 408.6592065996374
+    },
+    "S_binding_estimate_s": 3.1472732996377317,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 2195,
+        "own_s": 16.230538300000003,
+        "inclusive_s": 70.36024280000001
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 4594113,
+        "own_s": 11.2425887,
+        "inclusive_s": 37.052629700000004
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 2196,
+        "own_s": 9.6835202,
+        "inclusive_s": 19.541921600000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 2196,
+        "own_s": 8.4900658,
+        "inclusive_s": 32.5045269
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 219500,
+        "own_s": 7.5305996,
+        "inclusive_s": 10.740796600000001
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 9409921,
+        "own_s": 7.456983200000001,
+        "inclusive_s": 23.470963
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 2195,
+        "own_s": 6.0010297,
+        "inclusive_s": 7.975931500000001
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 221696,
+        "own_s": 5.4964958,
+        "inclusive_s": 545.4954432000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 19577351,
+        "own_s": 4.4718119000000005,
+        "inclusive_s": 4.4718119000000005
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 219500,
+        "own_s": 3.5531308000000004,
+        "inclusive_s": 4.71504
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 219500,
+        "own_s": 3.4264891000000004,
+        "inclusive_s": 4.7020025
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 4906341,
+        "own_s": 2.4674019,
+        "inclusive_s": 2.4674019
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 434682,
+        "own_s": 1.2258255,
+        "inclusive_s": 1.2258255
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 219500,
+        "own_s": 1.0997302,
+        "inclusive_s": 2.9902477000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 87,
+        "own_s": 0.5487864,
+        "inclusive_s": 1.1718884
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 430848,
+        "own_s": 0.5133072000000001,
+        "inclusive_s": 30.160867500000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1536598,
+        "own_s": 0.33175570000000004,
+        "inclusive_s": 0.33175570000000004
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 177070,
+        "own_s": 0.32017270000000003,
+        "inclusive_s": 0.8862487
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 430848,
+        "own_s": 0.3045272,
+        "inclusive_s": 30.4653947
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 219500,
+        "own_s": 0.27957160000000003,
+        "inclusive_s": 0.6071500000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 4389,
+        "own_s": 0.1782753,
+        "inclusive_s": 0.20569610000000002
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 371842,
+        "own_s": 0.11381260000000001,
+        "inclusive_s": 0.11381260000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 219500,
+        "own_s": 0.09402680000000001,
+        "inclusive_s": 0.09402680000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 193184,
+        "own_s": 0.08493400000000001,
+        "inclusive_s": 0.1260047
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 196036,
+        "own_s": 0.049648300000000006,
+        "inclusive_s": 0.049648300000000006
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 219500,
+        "own_s": 0.0380717,
+        "inclusive_s": 0.0380717
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 196036,
+        "own_s": 0.0374046,
+        "inclusive_s": 0.0374046
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 2159,
+        "own_s": 0.0217577,
+        "inclusive_s": 0.0349347
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 21,
+        "own_s": 0.011506500000000001,
+        "inclusive_s": 0.0115359
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 4318,
+        "own_s": 0.0095984,
+        "inclusive_s": 0.0095984
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 6846,
+        "own_s": 0.009068000000000001,
+        "inclusive_s": 0.009068000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0044235,
+        "inclusive_s": 0.0044235
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 7400,
+        "own_s": 0.0028966,
+        "inclusive_s": 0.0028966
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 2195,
+        "own_s": 0.0025323000000000003,
+        "inclusive_s": 0.0025323000000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 2195,
+        "own_s": 0.0023945000000000004,
+        "inclusive_s": 0.0038744
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 8383,
+        "own_s": 0.0023821000000000003,
+        "inclusive_s": 0.0023821000000000003
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 84,
+        "own_s": 0.0016483000000000001,
+        "inclusive_s": 2.8564334000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1740,
+        "own_s": 0.0009523000000000001,
+        "inclusive_s": 0.001242
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0006311,
+        "inclusive_s": 0.005063000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 30,
+        "own_s": 0.00020830000000000002,
+        "inclusive_s": 0.000221
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 9.130000000000001e-05,
+        "inclusive_s": 0.00018
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 399,
+        "own_s": 7.88e-05,
+        "inclusive_s": 7.88e-05
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 229,
+        "own_s": 5.6800000000000005e-05,
+        "inclusive_s": 5.6800000000000005e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 4.7300000000000005e-05,
+        "inclusive_s": 0.0018766000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 3.72e-05,
+        "inclusive_s": 0.0005591
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 4,
+        "own_s": 2.8000000000000003e-05,
+        "inclusive_s": 0.0002481
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 24,
+        "own_s": 2.2400000000000002e-05,
+        "inclusive_s": 0.00012030000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 2.1400000000000002e-05,
+        "inclusive_s": 0.00014920000000000002
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 24,
+        "own_s": 1.87e-05,
+        "inclusive_s": 2.08e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 1,
+        "own_s": 1.43e-05,
+        "inclusive_s": 0.0004359
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 4,
+        "own_s": 1.3500000000000001e-05,
+        "inclusive_s": 0.000335
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 9.100000000000001e-06,
+        "inclusive_s": 2.9900000000000002e-05
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 2,
+        "own_s": 6.300000000000001e-06,
+        "inclusive_s": 0.0001462
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.6000000000000001e-06,
+        "inclusive_s": 1.6000000000000001e-06
+      }
+    ]
+  },
+  {
+    "instance": 57,
+    "case": "G1_P87",
+    "status": "TIMEOUT",
+    "full_rollout": false,
+    "wall_s": 600.4511846000096,
+    "binaries": {
+      "fast_forecast": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+        "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      },
+      "f4batch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+        "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+      },
+      "f4rbatch": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4rbatch.cp313-win_amd64.pyd",
+        "sha256": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+      },
+      "f4batch_profile": {
+        "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\profile_native\\f4batch_profile.cp313-win_amd64.pyd",
+        "sha256": "dced9c6e73fce9a453f1191606662c60f8f59fce92e39feb67f93a9145b3ef11"
+      }
+    },
+    "phase_profile": {
+      "rank_phase": {
+        "r_score_path_wall_seconds": 3.9150788994156756,
+        "r_score_calls": 194700,
+        "protected_divisions": 0,
+        "saturations": 0
+      },
+      "insertion": {
+        "batch_groups": 1948,
+        "batch_fallback_groups": 0,
+        "batch_fallback_reasons": {},
+        "batch_calls": 1947,
+        "batch_candidates": 194700,
+        "largest_batch": 100,
+        "ranking_selection_seconds": 0.26004760211799294,
+        "ranking_candidates": 194700,
+        "selection_profile_enabled": true
+      },
+      "feature_diagnostics": {
+        "candidate_count": 116709718,
+        "sequencing_evaluations": 116709718,
+        "routing_evaluations": 194700,
+        "feature_extraction_seconds": 526.6115143992356,
+        "s_input_marshal_seconds": 55.12728259823052,
+        "native_s_batch_call_seconds": 447.02730200090446,
+        "r_feature_projection_seconds": 4.819049093814101,
+        "r_feature_scale_seconds": 4.542027499643154
+      },
+      "fast2c": {
+        "rank_batch_calls": 1947,
+        "native_r_evaluations": 194700,
+        "protected_divisions": 0,
+        "saturations": 0,
+        "array_pack_seconds": 3.735872800461948,
+        "native_eval_seconds": 0.05860750000000002,
+        "cpp_call_wall_seconds": 0.105478800018318,
+        "cpp_binding_seconds": 0.046871300018318,
+        "largest_rank_batch": 100,
+        "rank_batch_rows": 194700,
+        "program_builds": 1,
+        "program_bind_reuses": 1946,
+        "native_tree_program_cache_entries": 1
+      }
+    },
+    "native_profile": {
+      "base_fcfs_s": 0.2724135000000005,
+      "candidate_delivery_feasibility_s": 90.21011570814177,
+      "candidate_pickup_feasibility_s": 0.16444380000364653,
+      "capacity_rejected_candidates": 1923952132.0,
+      "fallback_candidate_s": 3.222482900000262,
+      "fallback_candidates": 193890.0,
+      "fallback_features_s": 2.8395190000000565,
+      "fallback_short_routes": 192775.0,
+      "fallback_trial_generation_s": 0.016419699999966102,
+      "feasible_candidates": 116709718.0,
+      "incremental_fcfs_attempt_s": 0.12023590000007045,
+      "incremental_fcfs_candidates": 193890.0,
+      "lifo_rejected_candidates": 2361902006.0,
+      "native_batch_s": 444.4798748999997,
+      "native_s_eval_s": 172.71361869926685,
+      "segment_candidates": 116515828.0,
+      "segment_forecast_and_features_s": 61.63681987991343,
+      "segment_prefix_advance_s": 15.378319764157677,
+      "python_native_call_s": 446.9837814004277
+    },
+    "S_binding_estimate_s": 2.503906500428002,
+    "python_functions": [
+      {
+        "file": "speed.py",
+        "name": "encode",
+        "calls": 1947,
+        "own_s": 12.9287097,
+        "inclusive_s": 55.049256500000006
+      },
+      {
+        "file": "speed.py",
+        "name": "node",
+        "calls": 3581653,
+        "own_s": 8.8140753,
+        "inclusive_s": 28.841981
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "forecast",
+        "calls": 1949,
+        "own_s": 7.6355196,
+        "inclusive_s": 15.362346800000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_terminal_values",
+        "calls": 194700,
+        "own_s": 6.855868900000001,
+        "inclusive_s": 9.799950500000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "compact_metrics",
+        "calls": 1949,
+        "own_s": 6.698923400000001,
+        "inclusive_s": 25.5965127
+      },
+      {
+        "file": "speed.py",
+        "name": "total",
+        "calls": 7359953,
+        "own_s": 5.8543704000000005,
+        "inclusive_s": 18.222838
+      },
+      {
+        "file": "speed.py",
+        "name": "generate",
+        "calls": 196648,
+        "own_s": 4.8914732,
+        "inclusive_s": 558.2971098
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_old_orders",
+        "calls": 1947,
+        "own_s": 4.616285100000001,
+        "inclusive_s": 6.131584200000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 15200321,
+        "own_s": 3.4632434,
+        "inclusive_s": 3.4632434
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "scale_features",
+        "calls": 194700,
+        "own_s": 3.1887630000000002,
+        "inclusive_s": 4.2435739
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_add_to_set_accumulator",
+        "calls": 194700,
+        "own_s": 3.1529920000000002,
+        "inclusive_s": 4.314400200000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 3870850,
+        "own_s": 1.9305611,
+        "inclusive_s": 1.9305611
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 383244,
+        "own_s": 1.0971021,
+        "inclusive_s": 1.0971021
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_committed_remaining",
+        "calls": 194700,
+        "own_s": 0.9957217,
+        "inclusive_s": 2.6643996000000003
+      },
+      {
+        "file": "speed.py",
+        "name": "materialize",
+        "calls": 382908,
+        "own_s": 0.4165412,
+        "inclusive_s": 23.8040655
+      },
+      {
+        "file": "speed.py",
+        "name": "fast_trace",
+        "calls": 75,
+        "own_s": 0.32074810000000004,
+        "inclusive_s": 0.7715887
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_is_scaled_count",
+        "calls": 1362998,
+        "own_s": 0.3059947,
+        "inclusive_s": 0.3059947
+      },
+      {
+        "file": "speed.py",
+        "name": "__getitem__",
+        "calls": 382908,
+        "own_s": 0.2774604,
+        "inclusive_s": 24.081525900000003
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_route_tail",
+        "calls": 194700,
+        "own_s": 0.2519036,
+        "inclusive_s": 0.5517741
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "encode",
+        "calls": 128961,
+        "own_s": 0.23508520000000002,
+        "inclusive_s": 0.6637254
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_record_set_variation",
+        "calls": 4200,
+        "own_s": 0.16185780000000002,
+        "inclusive_s": 0.185334
+      },
+      {
+        "file": "speed.py",
+        "name": "__init__",
+        "calls": 194700,
+        "own_s": 0.0862508,
+        "inclusive_s": 0.0862508
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 268820,
+        "own_s": 0.08523090000000001,
+        "inclusive_s": 0.08523090000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 141532,
+        "own_s": 0.060233400000000006,
+        "inclusive_s": 0.08947000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 139720,
+        "own_s": 0.0369388,
+        "inclusive_s": 0.0369388
+      },
+      {
+        "file": "speed.py",
+        "name": "<lambda>",
+        "calls": 194700,
+        "own_s": 0.0341535,
+        "inclusive_s": 0.0341535
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 139720,
+        "own_s": 0.0274153,
+        "inclusive_s": 0.0274153
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "<genexpr>",
+        "calls": 6156,
+        "own_s": 0.0162699,
+        "inclusive_s": 0.0162699
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_row_offset",
+        "calls": 3078,
+        "own_s": 0.0157068,
+        "inclusive_s": 0.0351654
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 6076,
+        "own_s": 0.0080367,
+        "inclusive_s": 0.0080367
+      },
+      {
+        "file": "speed.py",
+        "name": "decide",
+        "calls": 18,
+        "own_s": 0.0076563,
+        "inclusive_s": 0.0072271
+      },
+      {
+        "file": "speed.py",
+        "name": "matrix",
+        "calls": 2,
+        "own_s": 0.0049494000000000005,
+        "inclusive_s": 0.0049494000000000005
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 8997,
+        "own_s": 0.0031286,
+        "inclusive_s": 0.0031286
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "_new_set_accumulator",
+        "calls": 1947,
+        "own_s": 0.0024618,
+        "inclusive_s": 0.0024618
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 7070,
+        "own_s": 0.0021207,
+        "inclusive_s": 0.0021207
+      },
+      {
+        "file": "speed.py",
+        "name": "snapshot_changed",
+        "calls": 1947,
+        "own_s": 0.0021106000000000002,
+        "inclusive_s": 0.0037076
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "metrics",
+        "calls": 72,
+        "own_s": 0.001275,
+        "inclusive_s": 2.2085425
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 1740,
+        "own_s": 0.0009145000000000001,
+        "inclusive_s": 0.0012136
+      },
+      {
+        "file": "speed.py",
+        "name": "prepare_graph",
+        "calls": 1,
+        "own_s": 0.0007227000000000001,
+        "inclusive_s": 0.00568
+      },
+      {
+        "file": "speed.py",
+        "name": "postfix",
+        "calls": 896,
+        "own_s": 0.00016230000000000001,
+        "inclusive_s": 0.00017250000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "schema_for",
+        "calls": 30,
+        "own_s": 0.0001496,
+        "inclusive_s": 0.0001594
+      },
+      {
+        "file": "speed.py",
+        "name": "<genexpr>",
+        "calls": 449,
+        "own_s": 0.00010140000000000001,
+        "inclusive_s": 0.00010140000000000001
+      },
+      {
+        "file": "next_adapter.py",
+        "name": "<genexpr>",
+        "calls": 401,
+        "own_s": 0.0001011,
+        "inclusive_s": 0.0001011
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "effective_units",
+        "calls": 14,
+        "own_s": 5.5400000000000005e-05,
+        "inclusive_s": 0.0001038
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "load_role",
+        "calls": 1,
+        "own_s": 4.02e-05,
+        "inclusive_s": 0.0007053000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "save_role",
+        "calls": 1,
+        "own_s": 3.21e-05,
+        "inclusive_s": 0.0016587000000000001
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "validate_tree",
+        "calls": 4,
+        "own_s": 2.3100000000000002e-05,
+        "inclusive_s": 0.0006496000000000001
+      },
+      {
+        "file": "speed.py",
+        "name": "make_source",
+        "calls": 1,
+        "own_s": 2.11e-05,
+        "inclusive_s": 0.00019360000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "role_scope",
+        "calls": 24,
+        "own_s": 1.86e-05,
+        "inclusive_s": 0.0001005
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "__init__",
+        "calls": 2,
+        "own_s": 1.69e-05,
+        "inclusive_s": 0.0003792
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "pair_info",
+        "calls": 1,
+        "own_s": 1.4700000000000002e-05,
+        "inclusive_s": 0.0016775000000000002
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "tree_hash",
+        "calls": 4,
+        "own_s": 1.23e-05,
+        "inclusive_s": 0.0007035
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "canonical",
+        "calls": 2,
+        "own_s": 6.6e-06,
+        "inclusive_s": 0.0007251
+      },
+      {
+        "file": "gp2t_core.py",
+        "name": "new_job",
+        "calls": 1,
+        "own_s": 1.9e-06,
+        "inclusive_s": 1.9e-06
+      }
+    ]
+  }
+]
