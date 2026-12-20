@@ -50,6 +50,11 @@ def summarize(directory):
             binaries=data.get("binaries"), phase_profile=data.get("phase_profile"),
             native_profile=phases,
             exclusive_estimates=breakdown,
+            sampled_fcfs_reusable_event_fraction=(
+                phases.get("checkpoint_sample_reusable_events", 0) /
+                phases["checkpoint_sample_baseline_events"]
+                if phases.get("checkpoint_sample_baseline_events") else None
+            ),
             S_binding_estimate_s=phases["python_native_call_s"] - phases["native_batch_s"]
             if {"python_native_call_s", "native_batch_s"} <= phases.keys() else None,
             python_functions=sorted(functions, key=lambda row: row["own_s"], reverse=True),

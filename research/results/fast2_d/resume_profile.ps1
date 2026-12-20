@@ -34,8 +34,8 @@ $common = @('--bundle', $Bundle, '--main-stage', $stage, '--mode', 'main-fast2c'
             '--native-profile', $native,
             '--single-rollout', '--no-parity-trace')
 $summary = Join-Path $PSScriptRoot 'summarize_profile.py'
-foreach ($instance in @(49, 57)) {
-    $cases = if ($instance -eq 49) { @('G1_P87', 'G0_P97') } else { @('G1_P87', 'G0_P3', 'G0_P97') }
+foreach ($instance in @(57, 49)) {
+    $cases = if ($instance -eq 49) { @('G1_P87', 'G0_P97') } else { @('G0_P7', 'G1_P87', 'G0_P3', 'G0_P97') }
     $out = Join-Path $run "I$instance"
     & $Python $replay @common --instances $instance --cases $cases --out $out
     if ($LASTEXITCODE -ne 0) { throw "Profiling I$instance failed. Inspect $out." }
