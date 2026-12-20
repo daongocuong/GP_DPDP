@@ -91,6 +91,11 @@ def lane(config, instance, cases, submitted, lane_id):
     mode = config["mode"]
     latest = mode.startswith("main-")
     native = latest or mode in ("batch", "fast2-a")
+    policy_overlay = mode == "main-fast2c" or (mode == "main-fast2-a" and config["profile"])
+    if policy_overlay:
+        os.environ["GP2T_FAST2C_POLICY_OVERLAY"] = "1"
+    else:
+        os.environ.pop("GP2T_FAST2C_POLICY_OVERLAY", None)
     started = time.perf_counter()
     stage = Path(config["main_stage"]) if latest else bench
     if latest:
@@ -103,13 +108,13 @@ def lane(config, instance, cases, submitted, lane_id):
     import next_adapter
     modules = [forecast]
     cache = StaticInputs()
-    if mode in ("static-new10", "fast2-a", "main-fast2-a"):
+    if mode in ("static-new10", "fast2-a", "main-fast2-a", "main-fast2c"):
         import dpdp_problemdata
         cache.install(dpdp_problemdata)
     if native:
         import speed
         modules.append(speed.f4batch)
-        if mode in ("fast2-a", "main-fast2-a"):
+        if mode in ("fast2-a", "main-fast2-a", "main-fast2c"):
             speed.prepare_graph = cache.graph_factory(speed.prepare_graph)
         prepare_graph = speed.prepare_graph
         batch_digest = None
@@ -122,7 +127,13 @@ def lane(config, instance, cases, submitted, lane_id):
             sys.path.insert(0, profile_backend)
             import f4batch_profile
             speed.f4batch = f4batch_profile
+    fast2c_native = None
+    if mode == "main-fast2c":
+        import fast2c_native
+        fast2c_native.install(a._E04)
+        modules.append(fast2c_native.f4rbatch)
 
+    if native:
         class ObservedGraph:
             def __init__(self, graph):
                 self.graph = graph
@@ -189,10 +200,25 @@ def lane(config, instance, cases, submitted, lane_id):
                     setup_s=setup, dispatch_wait_s=started - submitted, pid=os.getpid(),
                     trees=hashes, binaries=binaries, timeout_s=600,
                     evaluator={name: sha(stage / name) for name in
-                               ("round_a_runner.py", "gp2t_core.py", "next_adapter.py", "speed.py")},
+                               ("round_a_runner.py", "gp2t_core.py", "dpdp_insertion.py",
+                                "next_adapter.py", "speed.py")},
                     partition_sha256=part["partition_orders_sha256"], status="RUNNING")
+        if (stage / "fast2c_native.py").is_file():
+            data["evaluator"]["fast2c_native.py"] = sha(stage / "fast2c_native.py")
+        if hasattr(a._E04.insertion, "fast2c_profile_snapshot"):
+            insertion_path = Path(a._E04.insertion.__file__).resolve()
+            data["evaluator"]["runtime_dpdp_insertion.py"] = sha(insertion_path)
+            data["runtime_dpdp_insertion_path"] = str(insertion_path)
         path = prefix.with_suffix(".json")
         path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+        if fast2c_native is not None:
+            fast2c_native.reset_stats()
+        insertion_profile_reset = getattr(a._E04.insertion, "fast2c_profile_reset", None)
+        if callable(insertion_profile_reset):
+            insertion_profile_reset(selection_profile_enabled=bool(config["profile"]))
+        set_phase_profile = getattr(a._E04.insertion, "set_phase_profile", None)
+        if callable(set_phase_profile):
+            set_phase_profile(True, reset=True)
 
         def timed_audit(*args, **kwargs):
             audit_started = time.perf_counter()
@@ -221,17 +247,50 @@ def lane(config, instance, cases, submitted, lane_id):
         rank_digest = hashlib.sha256()
         batch_digest = hashlib.sha256()
         rank_counts = {}
+        rank_phase = {"r_score_path_wall_seconds": 0.0, "r_score_calls": 0,
+                      "protected_divisions": 0, "saturations": 0}
         ranker = a._E04.gp.TreeRanker
         rank_call = ranker.__call__
 
-        def ranked(self, features, vehicle_num=None):
-            score = rank_call(self, features, vehicle_num)
+        def record_rank(self, features, score):
             rank_counts[self.role] = rank_counts.get(self.role, 0) + 1
             rank_digest.update(pickle.dumps((self.role, tuple(sorted(features.items())), score), protocol=4))
+
+        def ranked(self, features, vehicle_num=None):
+            started_rank = time.perf_counter()
+            div_before = self.stats["protected_divisions"]
+            sat_before = self.stats["saturations"]
+            score = rank_call(self, features, vehicle_num)
+            if self.role == "R":
+                rank_phase["r_score_path_wall_seconds"] += time.perf_counter() - started_rank
+                rank_phase["r_score_calls"] += 1
+                rank_phase["protected_divisions"] += self.stats["protected_divisions"] - div_before
+                rank_phase["saturations"] += self.stats["saturations"] - sat_before
+            if config["parity_trace"]:
+                record_rank(self, features, score)
             return score
 
-        if config["parity_trace"]:
-            ranker.__call__ = ranked
+        ranker.__call__ = ranked
+        rank_many = None
+        if fast2c_native is not None:
+            rank_many = ranker.rank_many
+
+            def ranked_many(self, feature_rows, vehicle_num=None):
+                started_rank = time.perf_counter()
+                div_before = self.stats["protected_divisions"]
+                sat_before = self.stats["saturations"]
+                scores = rank_many(self, feature_rows, vehicle_num)
+                if self.role == "R":
+                    rank_phase["r_score_path_wall_seconds"] += time.perf_counter() - started_rank
+                    rank_phase["r_score_calls"] += len(feature_rows)
+                    rank_phase["protected_divisions"] += self.stats["protected_divisions"] - div_before
+                    rank_phase["saturations"] += self.stats["saturations"] - sat_before
+                if config["parity_trace"]:
+                    for features, score in zip(feature_rows, scores):
+                        record_rank(self, features, score)
+                return scores
+
+            ranker.rank_many = ranked_many
         profiler = cProfile.Profile() if config["profile"] else None
         before, cpu = time.perf_counter(), time.process_time()
         try:
@@ -263,6 +322,8 @@ def lane(config, instance, cases, submitted, lane_id):
             a._E04.audit = audit
             policy.decide = original_decide
             ranker.__call__ = rank_call
+            if rank_many is not None:
+                ranker.rank_many = rank_many
             if native and profile_backend:
                 totals = {}
                 for observed in graph_observations:
@@ -280,6 +341,15 @@ def lane(config, instance, cases, submitted, lane_id):
                         data["batch_result_trace_sha256"] = batch_result_digest.hexdigest()
                     if config["trace_frames"]:
                         data["batch_frames"] = batch_frames
+            data["phase_profile"] = dict(
+                rank_phase=rank_phase,
+                insertion=(a._E04.insertion.phase_profile_snapshot()
+                           if hasattr(a._E04.insertion, "phase_profile_snapshot") else
+                           a._E04.insertion.fast2c_profile_snapshot()
+                           if hasattr(a._E04.insertion, "fast2c_profile_snapshot") else {}),
+                feature_diagnostics=data.get("diagnostics") or a.last_phase_profile(),
+                fast2c=(fast2c_native.snapshot() if fast2c_native is not None else None),
+            )
             path.write_text(json.dumps(data, indent=2), encoding="utf-8")
             print(path.name, data["status"], round(data["wall_s"], 3), flush=True)
         if data["status"] == "ERROR":
@@ -291,7 +361,7 @@ def main():
     parser.add_argument("--bundle", type=Path, required=True, help="Pinned release work/bench")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=("new10", "static-new10", "batch", "fast2-a",
-                                           "main-new10", "main-fast2-a"), required=True)
+                                           "main-new10", "main-fast2-a", "main-fast2c"), required=True)
     parser.add_argument("--main-stage", type=Path)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--profile", action="store_true")
@@ -330,7 +400,8 @@ def main():
     if args.smoke:
         jobs = [(17, ("G0_P7", "G0_P5"))]
     if args.profile_decisions:
-        jobs = [(instance, ("G1_P87", "G0_P3")) for instance in instances]
+        profile_cases = cases if args.cases else ("G1_P87", "G0_P3")
+        jobs = [(instance, (case_id,)) for instance in instances for case_id in profile_cases]
     if args.priority:
         jobs = [(57, ("G1_P87",))]
     if args.warm_repeat:

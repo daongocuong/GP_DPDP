@@ -619,7 +619,9 @@ def new_job(feature_set, gp, seq_ranker):
     return {"feature_set": feature_set, "seq_ranker": seq_ranker,
             "seq_evaluations": 0, "routing_evaluations": 0, "candidates": 0,
             "feature_extraction_seconds": 0.0, "terminal_values": {},
-            "candidate_sets": {}}
+            "candidate_sets": {}, "s_input_marshal_seconds": 0.0,
+            "native_s_batch_call_seconds": 0.0, "r_feature_projection_seconds": 0.0,
+            "r_feature_scale_seconds": 0.0}
 
 def random_tree_for_role(gp, rng, depth, full, role, feature_set):
     schema = schema_for(feature_set, role)

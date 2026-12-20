@@ -76,6 +76,11 @@ MAX_TRAIN_POSITIONS = POPULATION * GENERATIONS
 MAX_LOCAL_BYTES = 20 * 1024 * 1024
 MAX_WORKERS_ACTUAL = 16
 _E04 = None
+_LAST_PHASE_PROFILE = {}
+
+
+def last_phase_profile():
+    return dict(_LAST_PHASE_PROFILE)
 _TRAIN_PARTITION = None
 _ADAPTER_STATE = None
 _BASE_RUN_ROLLOUT = None
@@ -314,9 +319,24 @@ def install_worker_adapters():
                 "sequencing_evaluations":job["seq_evaluations"],
                 "routing_evaluations":job["routing_evaluations"],
                 "feature_extraction_seconds":job["feature_extraction_seconds"],
+                "s_input_marshal_seconds":job.get("s_input_marshal_seconds",0.0),
+                "native_s_batch_call_seconds":job.get("native_s_batch_call_seconds",0.0),
+                "r_feature_projection_seconds":job.get("r_feature_projection_seconds",0.0),
+                "r_feature_scale_seconds":job.get("r_feature_scale_seconds",0.0),
             }
             return result
         finally:
+            _LAST_PHASE_PROFILE.clear()
+            _LAST_PHASE_PROFILE.update(
+                candidate_count=job["candidates"],
+                sequencing_evaluations=job["seq_evaluations"],
+                routing_evaluations=job["routing_evaluations"],
+                feature_extraction_seconds=job["feature_extraction_seconds"],
+                s_input_marshal_seconds=job.get("s_input_marshal_seconds",0.0),
+                native_s_batch_call_seconds=job.get("native_s_batch_call_seconds",0.0),
+                r_feature_projection_seconds=job.get("r_feature_projection_seconds",0.0),
+                r_feature_scale_seconds=job.get("r_feature_scale_seconds",0.0),
+            )
             e04.temporal_partition=old_partition
             e04.runner.step_simulation_event=original_step
             e04.runner.dump=original_dump

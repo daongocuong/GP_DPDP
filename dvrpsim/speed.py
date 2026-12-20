@@ -132,9 +132,13 @@ def make_source(e04,gp,feature_set,job):
             raise ValueError('invalid item in group')
         if group.order in before['latest'] and snap.demands[group.order]<=cap:raise ValueError('ORDER_SPLIT')
         ids=frozenset(admitted|groupids)
+        encode_started=perf_counter()
         nodes,starts,routes,orders,counts,loads=encode(snap,plans,group,admitted,before,idx)
+        job['s_input_marshal_seconds']=job.get('s_input_marshal_seconds',0.)+perf_counter()-encode_started
+        batch_started=perf_counter()
         winners,n,lifo,capacity,lows,highs,zeros,divs,sats=graph.batch(
             snap.now,cap,nodes,starts,routes,orders,code,before['distance'],before['waiting'],len(nodes)-2,len(nodes)-1)
+        job['native_s_batch_call_seconds']=job.get('native_s_batch_call_seconds',0.)+perf_counter()-batch_started
         global last_fast_count
         last_fast_count=graph.accelerated
         stats['examined']+=n+lifo+capacity;stats['rejected']+=lifo+capacity
@@ -156,16 +160,21 @@ def make_source(e04,gp,feature_set,job):
             merged=e04.coalesce(old[:p]+(pickup,)+old[p:d-1]+(delivery,)+old[d-1:])
             if len(merged)!=stops:raise ValueError('coalescing mismatch')
             trial={**plans,v:replace(plan,future=merged)}
+            r_feature_started=perf_counter()
             baseline=core._route_tail(before,v,snap.now)
             # R1-R8 are evaluated on the sequencing winner for this vehicle.
             vals=raw[:5]+[tail/600.,(tail-baseline)/600.,core._committed_remaining(snap,before,v)/600.,
                           km,float(stops),float(counts[j]),loads[j]/cap,newload/cap]
             rr=dict(zip(R,vals))
+            projection_done=perf_counter()
+            scaled=core.scale_features(rr,'R','F4',cap)
+            scaled_done=perf_counter()
+            job['r_feature_projection_seconds']=job.get('r_feature_projection_seconds',0.)+projection_done-r_feature_started
+            job['r_feature_scale_seconds']=job.get('r_feature_scale_seconds',0.)+scaled_done-projection_done
             if nv>=2:core._record_set_variation(job,'S',dict(n=nv,min=dict(zip(S,lo)),max=dict(zip(S,hi))))
             core._record_terminal_values(job,'R',rr)
             core._add_to_set_accumulator(racc,rr)
             job['routing_evaluations']+=1
-            scaled=core.scale_features(rr,'R','F4',cap)
             yield ins.Candidate(v,p,d,trial,scaled,SelectedMetrics(snap,trial,ids))
         core._record_set_variation(job,'R',racc)
     idx=None

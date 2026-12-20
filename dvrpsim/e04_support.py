@@ -240,8 +240,16 @@ def mutate(rng, parent, limits=Limits(), max_subtree_depth=4, stats=None):
 def configure_imports():
     global gp, runner, insertion, audit, dataset_rows, seconds, BENCHMARK, LIMITS
     ensure_overlay()
-    sys.path[:0] = [str(OVERLAY_BASE), str(REF_SOURCE), str(REF_SOURCE / "src"),
-                    str(REF_SOURCE / "examples" / "case_studies" / "dpdp")]
+    policy_overlay = None
+    if os.environ.get("GP2T_FAST2C_POLICY_OVERLAY") == "1":
+        from fast2c_policy import overlay_insertion
+        policy_overlay = OVERLAY_BASE / "fast2c_policy" / f"worker_{os.getpid()}"
+        overlay_insertion(REF_SOURCE / "dpdp_insertion.py", policy_overlay / "dpdp_insertion.py")
+    paths = [str(OVERLAY_BASE), str(REF_SOURCE), str(REF_SOURCE / "src"),
+             str(REF_SOURCE / "examples" / "case_studies" / "dpdp")]
+    if policy_overlay is not None:
+        paths.insert(0, str(policy_overlay))
+    sys.path[:0] = paths
     import dpdp_gp as _gp
     import run_dpdp_insertion as _runner
     import dpdp_insertion as _insertion

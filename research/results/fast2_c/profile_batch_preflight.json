@@ -1,0 +1,92 @@
+{
+  "cases": [
+    {
+      "case": "G0_P7",
+      "role": "R",
+      "vectors": 4105,
+      "batch_size": 100,
+      "exact_score_bits": true,
+      "protected_divisions": 0,
+      "saturations": 3,
+      "tree_sha256": "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9",
+      "python_eval_median_s": 0.01677060005022213,
+      "array_pack_median_s": 0.004231200029607862,
+      "cpp_call_median_s": 0.000395500217564404,
+      "array_end_to_end_median_s": 0.004688899964094162,
+      "batch_speedup": 3.576659809047985,
+      "cpp_internal_eval_s": 0.0003044000000000001
+    },
+    {
+      "case": "G0_P5",
+      "role": "R",
+      "vectors": 4105,
+      "batch_size": 100,
+      "exact_score_bits": true,
+      "protected_divisions": 6,
+      "saturations": 2,
+      "tree_sha256": "60e31f7cc5df677f66bc5aa9b702b3421a9943bcba11eabfa60c9c8a058e6e09",
+      "python_eval_median_s": 0.021097299992106855,
+      "array_pack_median_s": 0.004511200007982552,
+      "cpp_call_median_s": 0.0004854001454077661,
+      "array_end_to_end_median_s": 0.005046700011007488,
+      "batch_speedup": 4.1804149139221645,
+      "cpp_internal_eval_s": 0.00036399999999999996
+    },
+    {
+      "case": "G0_P3",
+      "role": "R",
+      "vectors": 4105,
+      "batch_size": 100,
+      "exact_score_bits": true,
+      "protected_divisions": 8,
+      "saturations": 6,
+      "tree_sha256": "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a",
+      "python_eval_median_s": 0.027298699948005378,
+      "array_pack_median_s": 0.004217000096105039,
+      "cpp_call_median_s": 0.00055829988559708,
+      "array_end_to_end_median_s": 0.00484190002316609,
+      "batch_speedup": 5.638013965053933,
+      "cpp_internal_eval_s": 0.0005170999999999997
+    },
+    {
+      "case": "G0_P97",
+      "role": "R",
+      "vectors": 4105,
+      "batch_size": 100,
+      "exact_score_bits": true,
+      "protected_divisions": 0,
+      "saturations": 2,
+      "tree_sha256": "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd",
+      "python_eval_median_s": 0.014976800011936575,
+      "array_pack_median_s": 0.004176399961579591,
+      "cpp_call_median_s": 0.0003573000431060791,
+      "array_end_to_end_median_s": 0.0046027000062167645,
+      "batch_speedup": 3.2539161778320866,
+      "cpp_internal_eval_s": 0.0002940000000000002
+    },
+    {
+      "case": "G1_P87",
+      "role": "R",
+      "vectors": 4105,
+      "batch_size": 100,
+      "exact_score_bits": true,
+      "protected_divisions": 4,
+      "saturations": 5,
+      "tree_sha256": "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65",
+      "python_eval_median_s": 0.02771940000820905,
+      "array_pack_median_s": 0.00428559968713671,
+      "cpp_call_median_s": 0.0005483996937982738,
+      "array_end_to_end_median_s": 0.004890299984253943,
+      "batch_speedup": 5.668241232125125,
+      "cpp_internal_eval_s": 0.0004722000000000002
+    }
+  ],
+  "all_exact": true,
+  "all_counters_match": true,
+  "repeats": 5,
+  "array_batch_speedup_median": 4.1804149139221645,
+  "native_backend": {
+    "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\preflight_native_20261220d\\f4rbatch.cp313-win_amd64.pyd",
+    "sha256": "a33a6e60f7e5d7028e0d0179cdc958f543e26302cc6724840cfe3c502a75b7de"
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "source": "research/results/fast2_a/prefix_current_native + profiling.csv",
+  "scope": "I49/I57 x G1_P87/G0_P3; instrumented prefix profiles, not full-run timings",
+  "profile_runs": [
+    {
+      "instance": 49,
+      "case": "G1_P87",
+      "profile_status": "PROFILE_PREFIX",
+      "profile_decisions": 24,
+      "native_s_candidates": 1238569,
+      "r_evaluations": 34200,
+      "feasibility_pickup_s": 0.006089200000001479,
+      "feasibility_delivery_s": 0.8852660999990918,
+      "native_s_eval_s": 1.8347017000038128,
+      "s_forecast_and_feature_s": 0.7309085000020102,
+      "s_fallback_feature_s": 0.10276849999999638,
+      "native_batch_s": 5.078721700000002,
+      "python_native_call_s": 5.2007252997136675,
+      "python_s_input_encode": {
+        "calls": 342,
+        "self_s": 0.5835787,
+        "inclusive_s": 1.9505748
+      },
+      "python_r_ranker": {
+        "calls": 34200,
+        "self_s": 0.2996672,
+        "inclusive_s": 3.8889567
+      },
+      "python_r_feature_scale": {
+        "calls": 34200,
+        "self_s": 0.6209373,
+        "inclusive_s": 0.8155105
+      },
+      "tie_key": {
+        "calls": 34200,
+        "self_s": 0.0130033,
+        "inclusive_s": 0.0130033
+      },
+      "rank_trace_wrapper": {
+        "calls": 34200,
+        "self_s": 0.2007295,
+        "inclusive_s": 4.6959672
+      }
+    },
+    {
+      "instance": 49,
+      "case": "G0_P3",
+      "profile_status": "PROFILE_PREFIX",
+      "profile_decisions": 24,
+      "native_s_candidates": 252449,
+      "r_evaluations": 34200,
+      "feasibility_pickup_s": 0.006299099999979189,
+      "feasibility_delivery_s": 0.21323499999427864,
+      "native_s_eval_s": 0.05740029998586205,
+      "s_forecast_and_feature_s": 0.10933269999820194,
+      "s_fallback_feature_s": 0.09839690000000476,
+      "native_batch_s": 1.1067448999999971,
+      "python_native_call_s": 1.233281799359247,
+      "python_s_input_encode": {
+        "calls": 342,
+        "self_s": 0.5580097,
+        "inclusive_s": 1.8331679
+      },
+      "python_r_ranker": {
+        "calls": 34200,
+        "self_s": 0.2854235,
+        "inclusive_s": 3.777314
+      },
+      "python_r_feature_scale": {
+        "calls": 34200,
+        "self_s": 0.5883886,
+        "inclusive_s": 0.7802409
+      },
+      "tie_key": {
+        "calls": 34200,
+        "self_s": 0.012776200000000001,
+        "inclusive_s": 0.012776200000000001
+      },
+      "rank_trace_wrapper": {
+        "calls": 34200,
+        "self_s": 0.1890756,
+        "inclusive_s": 4.5317292
+      }
+    },
+    {
+      "instance": 57,
+      "case": "G1_P87",
+      "profile_status": "PROFILE_PREFIX",
+      "profile_decisions": 24,
+      "native_s_candidates": 4369826,
+      "r_evaluations": 45700,
+      "feasibility_pickup_s": 0.010410599999993261,
+      "feasibility_delivery_s": 3.402965699588112,
+      "native_s_eval_s": 6.609816400112567,
+      "s_forecast_and_feature_s": 2.89743059992131,
+      "s_fallback_feature_s": 0.18035710000000546,
+      "native_batch_s": 17.9797689,
+      "python_native_call_s": 18.180535199993756,
+      "python_s_input_encode": {
+        "calls": 457,
+        "self_s": 0.9001435000000001,
+        "inclusive_s": 3.0910643
+      },
+      "python_r_ranker": {
+        "calls": 45700,
+        "self_s": 0.3818964,
+        "inclusive_s": 5.0616104
+      },
+      "python_r_feature_scale": {
+        "calls": 45700,
+        "self_s": 0.7796666000000001,
+        "inclusive_s": 1.0355383
+      },
+      "tie_key": {
+        "calls": 45700,
+        "self_s": 0.0168845,
+        "inclusive_s": 0.0168845
+      },
+      "rank_trace_wrapper": {
+        "calls": 45700,
+        "self_s": 0.2580038,
+        "inclusive_s": 6.1224575
+      }
+    },
+    {
+      "instance": 57,
+      "case": "G0_P3",
+      "profile_status": "PROFILE_PREFIX",
+      "profile_decisions": 24,
+      "native_s_candidates": 438120,
+      "r_evaluations": 45700,
+      "feasibility_pickup_s": 0.009148599999947268,
+      "feasibility_delivery_s": 0.38517239989327257,
+      "native_s_eval_s": 0.08519519995161051,
+      "s_forecast_and_feature_s": 0.20735449998367228,
+      "s_fallback_feature_s": 0.15322319999999587,
+      "native_batch_s": 1.7430930000000089,
+      "python_native_call_s": 1.9253488999675028,
+      "python_s_input_encode": {
+        "calls": 457,
+        "self_s": 0.9156125,
+        "inclusive_s": 3.2423654
+      },
+      "python_r_ranker": {
+        "calls": 45700,
+        "self_s": 0.378834,
+        "inclusive_s": 5.0919866
+      },
+      "python_r_feature_scale": {
+        "calls": 45700,
+        "self_s": 0.7806226,
+        "inclusive_s": 1.036661
+      },
+      "tie_key": {
+        "calls": 45700,
+        "self_s": 0.0185611,
+        "inclusive_s": 0.0185611
+      },
+      "rank_trace_wrapper": {
+        "calls": 45700,
+        "self_s": 0.25787920000000003,
+        "inclusive_s": 6.121881200000001
+      }
+    }
+  ],
+  "instance_medians": {
+    "49": {
+      "cases": 2,
+      "median_python_r_ranker_s": 3.83313535,
+      "median_python_r_feature_scale_s": 0.7978757000000001,
+      "median_native_s_eval_s": 0.9460509999948374,
+      "median_feasibility_s": 0.5554446999966756,
+      "median_s_input_encode_s": 1.8918713500000002,
+      "median_tie_key_s": 0.012889750000000002
+    },
+    "57": {
+      "cases": 2,
+      "median_python_r_ranker_s": 5.076798500000001,
+      "median_python_r_feature_scale_s": 1.0360996500000001,
+      "median_native_s_eval_s": 3.347505800032089,
+      "median_feasibility_s": 1.9038486497406624,
+      "median_s_input_encode_s": 3.16671485,
+      "median_tie_key_s": 0.0177228
+    }
+  }
+}

@@ -1,0 +1,32 @@
+﻿{
+    "status":  "PASS_PREFIX_SMOKE",
+    "scope":  "I49/G1_P87; first 2 decisions only; not a completed rollout",
+    "candidate_count":  7670,
+    "S_evaluations":  7670,
+    "R_evaluations":  3400,
+    "A_R_rank_trace_sha256":  "de928dfc773ca8abf97401e4f2bba4a6e91ae4316c8a06f583d1f572915809aa",
+    "C_R_rank_trace_sha256":  "de928dfc773ca8abf97401e4f2bba4a6e91ae4316c8a06f583d1f572915809aa",
+    "A_canonical_S_input_trace_sha256":  "f76775dcd676503b8eaa1287de6a702aafdd581e9f275f0b81c715ed4af8bc4f",
+    "C_canonical_S_input_trace_sha256":  "f76775dcd676503b8eaa1287de6a702aafdd581e9f275f0b81c715ed4af8bc4f",
+    "A_S_result_trace_sha256":  "3b0590d51cc2b25aab2a26812bef9a261384f7713ea4b11e7ca9030d7ed01e1b",
+    "C_S_result_trace_sha256":  "3b0590d51cc2b25aab2a26812bef9a261384f7713ea4b11e7ca9030d7ed01e1b",
+    "C_native_R_evaluations":  3400,
+    "C_R_batches":  34,
+    "C_program_builds":  1,
+    "C_program_bind_reuses":  33,
+    "C_fallback_groups":  0,
+    "C_runtime_policy_sha256":  "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455",
+    "checks":  {
+                   "candidate_count":  true,
+                   "S_evaluations":  true,
+                   "R_evaluations":  true,
+                   "exact_R_rank_trace":  true,
+                   "canonical_S_graph_input":  true,
+                   "exact_S_graph_result":  true,
+                   "R_numeric_counters":  true,
+                   "batch_rows_cover_R":  true,
+                   "no_fallback":  true
+               },
+    "full_rollout_signature_distance_tardiness_J_audit":  "pending 16-case manual benchmark",
+    "C_runtime_policy_relative_path":  "source_overlay/fast2c_policy/worker_\u003cpid\u003e/dpdp_insertion.py"
+}
