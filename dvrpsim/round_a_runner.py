@@ -75,6 +75,7 @@ PRIOR_FAILED_PREFLIGHT_DISPATCH_UPPER_BOUND = 13
 MAX_TRAIN_POSITIONS = POPULATION * GENERATIONS
 MAX_LOCAL_BYTES = 20 * 1024 * 1024
 MAX_WORKERS_ACTUAL = 16
+ROLLOUT_WALL_SECONDS = 600.0
 _E04 = None
 _LAST_PHASE_PROFILE = {}
 
@@ -278,7 +279,7 @@ def install_worker_adapters():
         return _TRAIN_PARTITION
     original_step=e04.runner.step_simulation_event
     def guarded_step(model,started,wall_seconds,max_simulation_seconds):
-        return original_step(model,started,600.0,365*86400.0)
+        return original_step(model,started,ROLLOUT_WALL_SECONDS,365*86400.0)
     original_dump=e04.runner.dump
     def rollout(task):
         old_feature_set=_ADAPTER_STATE["feature_set"]

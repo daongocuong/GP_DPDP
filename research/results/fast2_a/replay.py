@@ -48,12 +48,16 @@ def canonical_batch_bytes(args, result):
     ).encode("utf-8")
 
 
-def prepare_main(bench, stage, instance):
+def prepare_main(bench, stage, instance, wall_limit=600):
     sys.path.insert(0, str(stage))
     import round_a_runner as runner
     import native_manifest
 
     native_manifest.verify()
+    if wall_limit != 600:
+        if not hasattr(runner, "ROLLOUT_WALL_SECONDS"):
+            raise RuntimeError("Staged evaluator lacks a profiling-only wall limit")
+        runner.ROLLOUT_WALL_SECONDS = float(wall_limit)
     data = bench.parent / "data"
     with (bench / "workload_train75.csv").open(encoding="utf-8-sig") as stream:
         row = next(row for row in csv.DictReader(stream) if int(row["instance"]) == instance)
@@ -99,7 +103,7 @@ def lane(config, instance, cases, submitted, lane_id):
     started = time.perf_counter()
     stage = Path(config["main_stage"]) if latest else bench
     if latest:
-        a, part, pilot, forecast = prepare_main(bench, stage, instance)
+        a, part, pilot, forecast = prepare_main(bench, stage, instance, config["wall_limit"])
     else:
         import measure
         a, part, pilot, forecast = measure.prepare(
@@ -198,7 +202,7 @@ def lane(config, instance, cases, submitted, lane_id):
             speed.last_fast_count = 0
         data = dict(instance=instance, case=case_id, ordinal=ordinal, mode=mode,
                     setup_s=setup, dispatch_wait_s=started - submitted, pid=os.getpid(),
-                    trees=hashes, binaries=binaries, timeout_s=600,
+                    trees=hashes, binaries=binaries, timeout_s=config["wall_limit"],
                     evaluator={name: sha(stage / name) for name in
                                ("round_a_runner.py", "gp2t_core.py", "dpdp_insertion.py",
                                 "next_adapter.py", "speed.py")},
@@ -308,7 +312,7 @@ def lane(config, instance, cases, submitted, lane_id):
             elapsed = result["elapsed_seconds"]
             diagnostics = result.pop("feature_diagnostics")
             data.update(result=result, diagnostics=diagnostics,
-                        status="PASS" if elapsed <= 600 else "TIMEOUT")
+                        status="PASS" if elapsed <= config["wall_limit"] else "TIMEOUT")
             if native:
                 data["segment_candidates"] = speed.last_fast_count
         except Exception as error:
@@ -373,6 +377,7 @@ def main():
     parser.add_argument("--profile", action="store_true")
     parser.add_argument("--native-profile", type=Path)
     parser.add_argument("--profile-decisions", type=int, default=0)
+    parser.add_argument("--profile-wall-limit", type=int, default=600)
     parser.add_argument("--parity-trace", action=argparse.BooleanOptionalAction,
                         help="Hash the complete native batch and Python ranker streams")
     parser.add_argument("--trace-frames", action="store_true",
@@ -387,6 +392,10 @@ def main():
     args = parser.parse_args()
     if args.mode.startswith("main-") and not args.main_stage:
         parser.error("--main-stage is required for the current evaluator")
+    if args.profile_wall_limit != 600 and (
+        args.profile_wall_limit < 600 or not args.profile or not args.mode.startswith("main-")
+    ):
+        parser.error("A longer wall limit requires --profile and a current staged evaluator")
     args.out.mkdir(parents=True, exist_ok=False)
     trace = args.parity_trace
     if trace is None:
@@ -396,6 +405,7 @@ def main():
                   trace_frames=args.trace_frames,
                   capture_batch_index=args.capture_batch_index,
                   profile_decisions=args.profile_decisions,
+                  wall_limit=args.profile_wall_limit,
                   native_profile=str(args.native_profile.resolve()) if args.native_profile else None,
                   main_stage=str(args.main_stage.resolve()) if args.main_stage else None,
                   warm_repeat=args.warm_repeat)
