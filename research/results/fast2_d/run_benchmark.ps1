@@ -43,12 +43,12 @@ function Invoke-Lane($name, $mode, $activeFlags, $selection, $laneStage) {
 try {
     $all = @('--instances', '17', '41', '49', '57')
     $heavy = @('--instances', '49', '57', '--cases', 'G1_P87')
-    Invoke-Lane 'A' 'main-fast2-a' @() $all $BaselineStage
-    Invoke-Lane 'C' 'main-fast2c' @() $all $BaselineStage
-    Invoke-Python $compare (Join-Path $run 'A') (Join-Path $run 'C') $metadata (Join-Path $run 'A_vs_C.json')
     Invoke-Lane 'D' 'main-fast2c' $flags $all $stage
-    Invoke-Python $compare (Join-Path $run 'A') (Join-Path $run 'D') $metadata (Join-Path $run 'A_vs_D.json')
+    Invoke-Lane 'C' 'main-fast2c' @() $all $BaselineStage
     Invoke-Python $compare (Join-Path $run 'C') (Join-Path $run 'D') $metadata (Join-Path $run 'C_vs_D.json')
+    Invoke-Lane 'A' 'main-fast2-a' @() $all $BaselineStage
+    Invoke-Python $compare (Join-Path $run 'A') (Join-Path $run 'C') $metadata (Join-Path $run 'A_vs_C.json')
+    Invoke-Python $compare (Join-Path $run 'A') (Join-Path $run 'D') $metadata (Join-Path $run 'A_vs_D.json')
     Invoke-Lane 'C_heavy' 'main-fast2c' @() $heavy $stage
     foreach ($flag in $flags) {
         Invoke-Lane $flag 'main-fast2c' @($flag) $heavy $stage
