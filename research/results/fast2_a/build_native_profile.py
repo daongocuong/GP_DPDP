@@ -31,6 +31,7 @@ def main():
     cpp = (args.bench / "f4batch.cpp").read_text(encoding="utf-8")
     cpp = edit(cpp, "#include <algorithm>", """#include <algorithm>
 #include <chrono>
+#include <cstdint>
 #include <map>
 #include <string>
 using PhaseTotals = std::map<std::string, double>;
