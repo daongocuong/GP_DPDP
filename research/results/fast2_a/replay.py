@@ -203,6 +203,12 @@ def lane(config, instance, cases, submitted, lane_id):
                                ("round_a_runner.py", "gp2t_core.py", "dpdp_insertion.py",
                                 "next_adapter.py", "speed.py")},
                     partition_sha256=part["partition_orders_sha256"], status="RUNNING")
+        experiment_flags = {
+            phase: os.environ.get(f"GP2T_FAST2D_{phase}") == "1"
+            for phase in ("ENCODING", "FEASIBILITY", "S")
+        }
+        if any(experiment_flags.values()):
+            data["fast2d_flags"] = experiment_flags
         if (stage / "fast2c_native.py").is_file():
             data["evaluator"]["fast2c_native.py"] = sha(stage / "fast2c_native.py")
         if hasattr(a._E04.insertion, "fast2c_profile_snapshot"):
