@@ -91,3 +91,14 @@ event loop from the checkpoint and use full forecast when no checkpoint can
 be established. Prefix coverage estimates opportunity. It cannot establish
 20% rollout savings without measuring checkpoint overhead and actual phase
 share.
+
+## Completed ablations
+
+On I49/G1_P87, the common build with all switches off took 388.858 s.
+Enabling only encoding took 376.343 s (3.22% reduction), only feasibility
+378.572 s (2.65%), and only native S 366.146 s (5.84%). All three matched
+candidate counts, score traces, decisions and independent audit. These are
+single measurements and should not be added together. On I57/G1_P87,
+the control and all three variants hit 600 s, leaving final parity and
+rollout speedup unverified. The sampled profiling backend built successfully
+and the four I57 profiles are running.
