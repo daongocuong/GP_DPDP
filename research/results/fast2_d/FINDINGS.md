@@ -71,3 +71,23 @@ requires a phase share of at least 40% when that phase can be halved.
 Investigate repeated FCFS forecast work on fallback-heavy fixtures and
 repeated distance/slack work on segment-heavy G1_P87 after the sampled
 breakdown. No FAST2-E implementation was started.
+
+## Distinct opportunity for FAST2-E
+
+NEW10 already uses compact native forecast/accounting and caches route
+encoding within a snapshot. Native Graph already computes a baseline FCFS
+schedule per group, reuses other vehicles when its overlap check permits,
+and uses prefix/suffix slack and ordered incremental distance on its segment
+path. A reuses static inputs and Graph. B tried native role evaluation and
+ranking, C batches R, and D tests visit encoding reuse, capacity/LIFO inputs
+by route position and constant handling in S.
+
+The distinct opportunity is the full FCFS fallback when vehicles interact.
+The sampled diagnostic records how many baseline events precede the first
+changed enqueue. An exact checkpoint must preserve port availability and tie
+order, pending heap keys and serials, vehicle tails, per-order latest
+deliveries and the binary64 waiting accumulator. Resume the original FCFS
+event loop from the checkpoint and use full forecast when no checkpoint can
+be established. Prefix coverage estimates opportunity. It cannot establish
+20% rollout savings without measuring checkpoint overhead and actual phase
+share.
