@@ -1,0 +1,121 @@
+"""Build an instrumented copy of the locked native evaluator for profiling only."""
+import argparse
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+
+def edit(source, old, new):
+    if source.count(old) != 1:
+        raise ValueError(f"Unrecognized native source boundary: {old}")
+    return source.replace(old, new)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("bench", type=Path)
+    parser.add_argument("build", type=Path)
+    args = parser.parse_args()
+    args.build.mkdir(parents=True, exist_ok=False)
+    inputs = {
+        "f4batch.cpp": "222efbea9ad557fb8a45045e121c5561255565d1d24038dacb72b69f7e802b43",
+        "segments.inc": "f61d80589fa6b6a5676f5d88815a3663da0b25189b37b4e6b9525d69c7ac710f",
+    }
+    for name, digest in inputs.items():
+        blob = (args.bench / name).read_bytes()
+        if hashlib.sha256(blob).hexdigest() != digest:
+            raise ValueError(f"Unrecognized {name}")
+    cpp = (args.bench / "f4batch.cpp").read_text(encoding="utf-8")
+    cpp = edit(cpp, "#include <algorithm>", """#include <algorithm>
+#include <chrono>
+#include <map>
+#include <string>
+using PhaseTotals = std::map<std::string, double>;
+using PhaseClock = std::chrono::steady_clock;
+struct PhaseTimer {
+ PhaseTotals& totals;
+ const char* key;
+ PhaseClock::time_point start = PhaseClock::now();
+ ~PhaseTimer() {
+   totals[key] += std::chrono::duration<double>(PhaseClock::now()-start).count();
+ }
+};""")
+    cpp = edit(cpp, "struct Graph {", """struct Graph {
+ PhaseTotals profile;""")
+    cpp = edit(cpp, "double beforeDist,double beforeWait,int pk,int dl){",
+               "double beforeDist,double beforeWait,int pk,int dl){\n   PhaseTimer total{profile,\"native_batch_s\"};")
+    cpp = edit(cpp, "auto simulation=[&](){",
+               "auto simulation=[&](){\n     PhaseTimer timer{profile, collecting ? \"base_fcfs_s\" : \"full_fcfs_s\"};")
+    cpp = edit(cpp, '#include "segments.inc"', """#include "segments.inc"
+      if(!quick) {
+         ++profile[!independent ? "fallback_dependency_routes" : L<24 ? "fallback_short_routes" :
+                   P==D ? "fallback_same_factory_routes" : force_full ? "fallback_forced_routes" :
+                   "fallback_segment_validation_routes"];
+      }""")
+    cpp = edit(cpp, "x=segments(p,q,top,candidateTail,routeKm,stopCount);++accelerated;",
+               """PhaseTimer timer{profile,"segment_forecast_and_features_s"};
+             x=segments(p,q,top,candidateTail,routeKm,stopCount);++accelerated;
+             ++profile["segment_candidates"];""")
+    cpp = edit(cpp, "double top=load[p];\n        if(top+qty>cap){capacity+=L-p+1;continue;}", """double top;
+        {
+          PhaseTimer timer{profile,"candidate_pickup_feasibility_s"};
+          top=load[p];
+          if(top+qty>cap){capacity+=L-p+1;continue;}
+        }""")
+    cpp = edit(cpp, "if(q>p){\n             if(load[q-1]", """{
+          PhaseTimer timer{profile,"candidate_delivery_feasibility_s"};
+          if(q>p){
+             if(load[q-1]""")
+    cpp = edit(cpp, "if(quick)advanceQ(p,q-1);", """if(quick){
+               PhaseTimer advance{profile,"segment_prefix_advance_s"};
+               advanceQ(p,q-1);
+             }""")
+    cpp = edit(cpp, "if(load[q]!=load[p]){++lifo;continue;}\n          Row x;",
+               "if(load[q]!=load[p]){++lifo;continue;}\n          }\n          Row x;")
+    cpp = edit(cpp, "nodes.resize(N);trial.clear();",
+               """PhaseTimer timer{profile,"fallback_candidate_s"};
+          ++profile["fallback_candidates"];
+          {
+          PhaseTimer generation{profile,"fallback_trial_generation_s"};
+          nodes.resize(N);trial.clear();""")
+    cpp = edit(cpp, "routes[v].swap(trial);\n          if(!reuse", "routes[v].swap(trial);\n          }\n          if(!reuse")
+    cpp = edit(cpp, "if(!reuse || !unchanged_others(v))simulation();",
+               """bool incremental = false;
+          if(reuse) {
+            PhaseTimer attempt{profile,"incremental_fcfs_attempt_s"};
+            incremental = unchanged_others(v);
+          }
+          ++profile[incremental ? "incremental_fcfs_candidates" :
+                     reuse ? "full_fcfs_incremental_failed_candidates" : "full_fcfs_queued_candidates"];
+          if(!incremental)simulation();
+          PhaseTimer metrics{profile,"fallback_features_s"};""")
+    cpp = edit(cpp, "double value=score(x,cap);", """double value;
+          {
+            PhaseTimer timer{profile,"native_s_eval_s"};
+            value=score(x,cap);
+          }""")
+    cpp = edit(cpp, "return py::make_tuple(winners,feasible,lifo,capacity,globalMin,globalMax,zeros,score.divs,score.sat);",
+               """profile["feasible_candidates"] += feasible;
+   profile["lifo_rejected_candidates"] += lifo;
+   profile["capacity_rejected_candidates"] += capacity;
+   return py::make_tuple(winners,feasible,lifo,capacity,globalMin,globalMax,zeros,score.divs,score.sat);""")
+    cpp = edit(cpp, "PYBIND11_MODULE(f4batch,m)", "PYBIND11_MODULE(f4batch_profile,m)")
+    cpp = edit(cpp, 'py::class_<Graph>(m,"Graph")',
+               'py::class_<Graph>(m,"Graph",py::module_local()).def_readonly("profile",&Graph::profile)')
+    (args.build / "f4batch_profile.cpp").write_text(cpp, encoding="utf-8")
+    shutil.copyfile(args.bench / "segments.inc", args.build / "segments.inc")
+    setup = """from setuptools import setup, Extension
+import pybind11
+setup(name="f4batch_profile", ext_modules=[Extension(
+    "f4batch_profile", ["f4batch_profile.cpp"], language="c++",
+    include_dirs=[pybind11.get_include()], extra_compile_args=["/O2", "/std:c++17", "/fp:strict"],
+)])
+"""
+    (args.build / "setup.py").write_text(setup, encoding="utf-8")
+    subprocess.run([sys.executable, "setup.py", "build_ext", "--inplace"], cwd=args.build, check=True)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,30 @@
+[
+  {
+    "case": "I17_G0_P7_0_G0_P7",
+    "cache_miss_s": 4.8600020818412304e-05,
+    "serialization_and_insert_s": 0.00047529995208606124,
+    "commit_s": 0.0005335000460036099,
+    "read_and_decode_s": 0.0002190999803133309
+  },
+  {
+    "case": "I17_G0_P7_1_G0_P5",
+    "cache_miss_s": 2.050003968179226e-05,
+    "serialization_and_insert_s": 0.0004036999889649451,
+    "commit_s": 0.0005999999702908099,
+    "read_and_decode_s": 0.00018900004215538502
+  },
+  {
+    "case": "I17_G0_P7_0_G0_P7",
+    "cache_miss_s": 1.5700003132224083e-05,
+    "serialization_and_insert_s": 0.0003341999836266041,
+    "commit_s": 0.0006169000407680869,
+    "read_and_decode_s": 0.00018239999189972878
+  },
+  {
+    "case": "I17_G0_P7_1_G0_P5",
+    "cache_miss_s": 1.8400023691356182e-05,
+    "serialization_and_insert_s": 0.0003937000292353332,
+    "commit_s": 0.0005406999844126403,
+    "read_and_decode_s": 0.0002523000002838671
+  }
+]

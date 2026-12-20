@@ -1,0 +1,53 @@
+[
+  {
+    "instance": 41,
+    "tree_hashes_match": true,
+    "partition_match": true,
+    "batch_count_new10": 1518,
+    "batch_count_fast2a": 1518,
+    "raw_argument_differences": 871,
+    "batch_result_differences": 0,
+    "canonical_batch_differences": 0,
+    "canonical_batch_stream_match": true,
+    "batch_result_stream_match": true,
+    "rank_trace_match": true,
+    "result_fields_match": true,
+    "diagnostic_fields_match": true,
+    "audit_pass": true,
+    "semantic_parity": true
+  },
+  {
+    "instance": 49,
+    "tree_hashes_match": true,
+    "partition_match": true,
+    "batch_count_new10": 2283,
+    "batch_count_fast2a": 2283,
+    "raw_argument_differences": 1755,
+    "batch_result_differences": 0,
+    "canonical_batch_differences": 0,
+    "canonical_batch_stream_match": true,
+    "batch_result_stream_match": true,
+    "rank_trace_match": true,
+    "result_fields_match": true,
+    "diagnostic_fields_match": true,
+    "audit_pass": true,
+    "semantic_parity": true
+  },
+  {
+    "instance": 57,
+    "tree_hashes_match": true,
+    "partition_match": true,
+    "batch_count_new10": 3031,
+    "batch_count_fast2a": 3031,
+    "raw_argument_differences": 2573,
+    "batch_result_differences": 0,
+    "canonical_batch_differences": 0,
+    "canonical_batch_stream_match": true,
+    "batch_result_stream_match": true,
+    "rank_trace_match": true,
+    "result_fields_match": true,
+    "diagnostic_fields_match": true,
+    "audit_pass": true,
+    "semantic_parity": true
+  }
+]

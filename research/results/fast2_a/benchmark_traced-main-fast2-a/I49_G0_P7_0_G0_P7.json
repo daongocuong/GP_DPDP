@@ -1,0 +1,380 @@
+{
+  "instance": 49,
+  "case": "G0_P7",
+  "ordinal": 0,
+  "mode": "main-fast2-a",
+  "setup_s": 0.5672516999766231,
+  "dispatch_wait_s": 0.19012729998212308,
+  "pid": 23836,
+  "trees": [
+    "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+    "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "234e9f2c668b4bee8bdc5710b3c81e92dc8828effef056b91982528d039a56d9",
+    "gp2t_core.py": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+    "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+    "speed.py": "958984f1c52c86ab50c9a0f8edc83673bf1e902b221319f7c4bbe5fc8c6576ed"
+  },
+  "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "status": "PASS",
+  "audit_s": 5.394061400031205,
+  "result": {
+    "eval_key": "49-G0_P7",
+    "seed_gp": 42,
+    "architecture": "Q1p",
+    "tree_hashes_ordered": [
+      "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+      "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+    ],
+    "instance": 49,
+    "partition": "train",
+    "simulator_seed": 0,
+    "contract": "dpdp-execution-commitment-v3",
+    "orders": 2250,
+    "items": 4796,
+    "total_distance_km": "19733.1",
+    "total_delay_seconds": "14280872.0",
+    "late_original_orders": 1480,
+    "J_reported": "39669286.21988888888888888889",
+    "J_recalculated": "39669286.21988888888888888889",
+    "J_error": "0E-20",
+    "orders_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+    "audit_status": "PASS",
+    "audit_decisions": 191,
+    "physical_deliveries": 4796,
+    "seq_evaluations": 0,
+    "routing_evaluations": 0,
+    "elapsed_seconds": 177.726606,
+    "worker_pid": 23836,
+    "decision_signature_sha256": "a511941e321cdb9f5b016710ec1f823653df56c51ac5d36b127949eb113cdd03",
+    "initial_locations_sha256": "a593d93cae4ebb112dd1ebdf5e220fc09b72a0dfce211ab50827837c630c789f",
+    "native_backend": {
+      "f4batch_sha256": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+      "fast_forecast_sha256": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108",
+      "module_dir": "D:\\LA\\fast2-a-work\\runtime\\main",
+      "hold_protocol": "experimental-fixed-tail-v1"
+    }
+  },
+  "diagnostics": {
+    "terminal_values": {
+      "S.delta_distance_km": {
+        "count": 1093508,
+        "zero": 33215,
+        "min": -0.1000000000003638,
+        "max": 155.60000000000218
+      },
+      "S.delta_tardiness_seconds": {
+        "count": 1093508,
+        "zero": 42086,
+        "min": -50082.0,
+        "max": 383621.0
+      },
+      "S.delta_waiting_seconds": {
+        "count": 1093508,
+        "zero": 186008,
+        "min": -47536.0,
+        "max": 50144.0
+      },
+      "S.new_order_slack_seconds": {
+        "count": 1093508,
+        "zero": 20,
+        "min": -55470.0,
+        "max": 12363.0
+      },
+      "S.min_residual_capacity": {
+        "count": 1093508,
+        "zero": 133332,
+        "min": 0.0,
+        "max": 14.75
+      },
+      "S.old_push_slots": {
+        "count": 1093508,
+        "zero": 208702,
+        "min": 0.0,
+        "max": 819.495
+      },
+      "S.buffer_loss_slots": {
+        "count": 1093508,
+        "zero": 993308,
+        "min": 0.0,
+        "max": 25.52166666666667
+      },
+      "S.max_old_push_slots": {
+        "count": 1093508,
+        "zero": 208702,
+        "min": 0.0,
+        "max": 45.098333333333336
+      },
+      "S.min_old_slack_slots": {
+        "count": 1093508,
+        "zero": 100,
+        "min": -90.92666666666666,
+        "max": 19.696666666666665
+      },
+      "S.mean_old_positive_slack_slots": {
+        "count": 1093508,
+        "zero": 100,
+        "min": 0.0,
+        "max": 19.735833333333332
+      },
+      "S.tight_old_fraction": {
+        "count": 1093508,
+        "zero": 11494,
+        "min": 0.0,
+        "max": 0.9849435382685069
+      },
+      "S.old_late_order_count": {
+        "count": 1093508,
+        "zero": 11788,
+        "min": 0.0,
+        "max": 988.0
+      },
+      "S.max_old_tardiness_slots": {
+        "count": 1093508,
+        "zero": 11788,
+        "min": 0.0,
+        "max": 90.92666666666666
+      },
+      "R.delta_distance_km": {
+        "count": 228300,
+        "zero": 3181,
+        "min": -0.1000000000003638,
+        "max": 151.30000000000007
+      },
+      "R.delta_tardiness_seconds": {
+        "count": 228300,
+        "zero": 30921,
+        "min": -6996.0,
+        "max": 51629.0
+      },
+      "R.delta_waiting_seconds": {
+        "count": 228300,
+        "zero": 124304,
+        "min": -21084.0,
+        "max": 16872.0
+      },
+      "R.new_order_slack_seconds": {
+        "count": 228300,
+        "zero": 3,
+        "min": -52590.0,
+        "max": 12363.0
+      },
+      "R.min_residual_capacity": {
+        "count": 228300,
+        "zero": 28330,
+        "min": 0.0,
+        "max": 14.75
+      },
+      "R.remaining_work_slots": {
+        "count": 228300,
+        "zero": 0,
+        "min": 6.38,
+        "max": 120.52
+      },
+      "R.finish_extension_slots": {
+        "count": 228300,
+        "zero": 237,
+        "min": -0.19833333333333333,
+        "max": 41.72
+      },
+      "R.committed_remaining_slots": {
+        "count": 228300,
+        "zero": 9022,
+        "min": 0.0,
+        "max": 37.12
+      },
+      "R.route_remaining_distance_km": {
+        "count": 228300,
+        "zero": 0,
+        "min": 0.6,
+        "max": 294.7
+      },
+      "R.route_stop_count": {
+        "count": 228300,
+        "zero": 0,
+        "min": 2.0,
+        "max": 15.0
+      },
+      "R.assigned_unfinished_order_count": {
+        "count": 228300,
+        "zero": 0,
+        "min": 1.0,
+        "max": 24.0
+      },
+      "R.current_load_fraction": {
+        "count": 228300,
+        "zero": 86017,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "R.new_pickup_load_fraction": {
+        "count": 228300,
+        "zero": 0,
+        "min": 0.016666666666666666,
+        "max": 1.0
+      }
+    },
+    "candidate_sets": {
+      "R.delta_tardiness_seconds": {
+        "sets_ge2": 2283,
+        "different": 2254,
+        "range_sum": 41936025.0
+      },
+      "R.delta_distance_km": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 91639.40000000037
+      },
+      "R.route_remaining_distance_km": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 312746.0999999999
+      },
+      "R.current_load_fraction": {
+        "sets_ge2": 2283,
+        "different": 2162,
+        "range_sum": 2064.633333333329
+      },
+      "R.remaining_work_slots": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 70449.50833333326
+      },
+      "R.assigned_unfinished_order_count": {
+        "sets_ge2": 2283,
+        "different": 2282,
+        "range_sum": 32253.0
+      },
+      "R.new_pickup_load_fraction": {
+        "sets_ge2": 2283,
+        "different": 1196,
+        "range_sum": 299.4999999999992
+      },
+      "R.route_stop_count": {
+        "sets_ge2": 2283,
+        "different": 2282,
+        "range_sum": 12918.0
+      },
+      "R.delta_waiting_seconds": {
+        "sets_ge2": 2283,
+        "different": 2224,
+        "range_sum": 15699424.0
+      },
+      "R.committed_remaining_slots": {
+        "sets_ge2": 2283,
+        "different": 2249,
+        "range_sum": 58104.89500000044
+      },
+      "R.new_order_slack_seconds": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 47720213.0
+      },
+      "R.min_residual_capacity": {
+        "sets_ge2": 2283,
+        "different": 2247,
+        "range_sum": 29972.0
+      },
+      "R.finish_extension_slots": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 33739.711666666786
+      },
+      "S.max_old_push_slots": {
+        "sets_ge2": 190890,
+        "different": 190869,
+        "range_sum": 3228558.51666657
+      },
+      "S.max_old_tardiness_slots": {
+        "sets_ge2": 190890,
+        "different": 103762,
+        "range_sum": 372500.2533333626
+      },
+      "S.delta_tardiness_seconds": {
+        "sets_ge2": 190890,
+        "different": 186619,
+        "range_sum": 6211671645.0
+      },
+      "S.min_residual_capacity": {
+        "sets_ge2": 190890,
+        "different": 111130,
+        "range_sum": 92590.0
+      },
+      "S.delta_distance_km": {
+        "sets_ge2": 190890,
+        "different": 190240,
+        "range_sum": 2601229.500000269
+      },
+      "S.min_old_slack_slots": {
+        "sets_ge2": 190890,
+        "different": 104820,
+        "range_sum": 381398.5383333624
+      },
+      "S.old_push_slots": {
+        "sets_ge2": 190890,
+        "different": 190874,
+        "range_sum": 16591974.461666562
+      },
+      "S.delta_waiting_seconds": {
+        "sets_ge2": 190890,
+        "different": 184087,
+        "range_sum": 1369172689.0
+      },
+      "S.old_late_order_count": {
+        "sets_ge2": 190890,
+        "different": 48149,
+        "range_sum": 80433.0
+      },
+      "S.mean_old_positive_slack_slots": {
+        "sets_ge2": 190890,
+        "different": 69264,
+        "range_sum": 2022.4194143247432
+      },
+      "S.buffer_loss_slots": {
+        "sets_ge2": 190890,
+        "different": 57496,
+        "range_sum": 189862.5250000266
+      },
+      "S.new_order_slack_seconds": {
+        "sets_ge2": 190890,
+        "different": 189844,
+        "range_sum": 3050607018.0
+      },
+      "S.tight_old_fraction": {
+        "sets_ge2": 190890,
+        "different": 32319,
+        "range_sum": 164.16184132984597
+      }
+    },
+    "candidate_count": 1093508,
+    "sequencing_evaluations": 1093508,
+    "routing_evaluations": 228300,
+    "feature_extraction_seconds": 115.8497772005503
+  },
+  "segment_candidates": 0,
+  "wall_s": 177.86266720003914,
+  "cpu_s": 174.40625,
+  "adapter_counts": {
+    "full_check": 421,
+    "native_forecast": 2284
+  },
+  "graph_builds": 1,
+  "static_table_entries": 2,
+  "rank_trace_sha256": "d1df5a401cdf1c06bd77e50ff882ff346f997f747aae6726dddd9c745210b47a",
+  "rank_trace_counts": {
+    "R": 228300
+  },
+  "batch_trace_sha256": "a87152d959e936e3b803c72a967a9eb4762c9dc7b0cb4a6576d345c716bffb7d"
+}

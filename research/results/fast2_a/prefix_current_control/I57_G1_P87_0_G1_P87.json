@@ -1,0 +1,46 @@
+{
+  "instance": 57,
+  "case": "G1_P87",
+  "ordinal": 0,
+  "mode": "main-new10",
+  "setup_s": 0.5650232000043616,
+  "dispatch_wait_s": 0.15141500002937391,
+  "pid": 15664,
+  "trees": [
+    "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+    "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "234e9f2c668b4bee8bdc5710b3c81e92dc8828effef056b91982528d039a56d9",
+    "gp2t_core.py": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+    "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+    "speed.py": "958984f1c52c86ab50c9a0f8edc83673bf1e902b221319f7c4bbe5fc8c6576ed"
+  },
+  "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+  "status": "PROFILE_PREFIX",
+  "decisions": 24,
+  "wall_s": 32.56298580003204,
+  "cpu_s": 30.96875,
+  "adapter_counts": {
+    "full_check": 88,
+    "native_forecast": 458
+  },
+  "graph_builds": 0,
+  "static_table_entries": 0,
+  "rank_trace_sha256": "1be2253fa33035989c2f72c3695168fbd6e8064385643ac2d73daf533fc22a28",
+  "rank_trace_counts": {
+    "R": 45700
+  },
+  "batch_trace_sha256": "c1d98d0320e92eb492ff47064461835d51fe62dca0e39d220b2d1b6dfa653ead"
+}

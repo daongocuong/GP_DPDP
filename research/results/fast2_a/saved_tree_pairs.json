@@ -1,0 +1,1013 @@
+{
+  "feature_set": "F4",
+  "tree_order": [
+    "S",
+    "R"
+  ],
+  "gp_seed": 42,
+  "simulator_seed": 0,
+  "instance_reference": 17,
+  "train_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+  "initial_locations_sha256": "6bde099452b1771f11cdebaa6d2be95b081f340cb20f815d0cf4257fb4bc23a1",
+  "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+  "adapter_hashes": {
+    "base_adapter.py": "8e86adb3590e7b098f3054f4f347aa8a7f5fe38f6bbc0db08f36cb0ed44f1a3f",
+    "next_adapter.py": "4bf0d6508693e6e72408de78f4c79293d5e45d7e8bda9bba6433865400eb0c26",
+    "streaming_audit.py": "c3957d02404ea4393150b5ee7129a6c12413482a9ce01ae124cbdf8cd4ab2380",
+    "fast_forecast.pyx": "086468d146563c8e4324a2cf678d2a18814f022ecd6f0b6193564abd820d9835",
+    "fast_forecast.cpython-313-x86_64-linux-gnu.so": "b92798f0312b01b0cda651507ea69c26de8856d8b7bc669fc869ed253632b656"
+  },
+  "cases": [
+    {
+      "id": "G0_P7",
+      "trees": [
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "const": 0.97
+                        },
+                        {
+                          "feature": "new_order_slack_seconds"
+                        }
+                      ],
+                      "op": "-"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "feature": "min_residual_capacity"
+                            },
+                            {
+                              "const": 1.384
+                            }
+                          ],
+                          "op": "*"
+                        },
+                        {
+                          "feature": "min_residual_capacity"
+                        }
+                      ],
+                      "op": "-"
+                    }
+                  ],
+                  "op": "+"
+                },
+                {
+                  "feature": "delta_waiting_seconds"
+                }
+              ],
+              "op": "*"
+            },
+            {
+              "args": [
+                {
+                  "feature": "old_late_order_count"
+                },
+                {
+                  "args": [
+                    {
+                      "const": 0.764
+                    },
+                    {
+                      "feature": "old_push_slots"
+                    }
+                  ],
+                  "op": "+"
+                }
+              ],
+              "op": "*"
+            }
+          ],
+          "op": "+"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "feature": "remaining_work_slots"
+                },
+                {
+                  "feature": "min_residual_capacity"
+                }
+              ],
+              "op": "+"
+            },
+            {
+              "args": [
+                {
+                  "const": -1.001
+                },
+                {
+                  "feature": "min_residual_capacity"
+                }
+              ],
+              "op": "*"
+            }
+          ],
+          "op": "-"
+        }
+      ],
+      "reference_I17_train75": {
+        "generation": 0,
+        "first_position": 7,
+        "stress_case": 1,
+        "old_windows_status": "PASS",
+        "old_windows_timeouts": 0,
+        "old_windows_pass_s": 15.015382,
+        "new10_timeouts": 0,
+        "new10_guard_s": 600,
+        "new10_pass_s": 5.097771,
+        "new10_feature_s": 0.7907446889603307,
+        "candidates": 5853,
+        "S_evaluations": 5853,
+        "R_evaluations": 4540,
+        "audit_decisions": 123,
+        "audit": "PASS",
+        "J": "113.94",
+        "distance_km": "2278.8",
+        "delay_seconds": "0",
+        "decision_sha256": "d806c7d7fc88c5e7c50f267a34eb4f53e1c6b159cb6b52746c8a5233d446bde6",
+        "S_sha256": "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+        "R_sha256": "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9",
+        "eval_key": "569a3ea5ef51dacef67fc60b41c5d0fd536349632e8f6f749a3452b38d03042d"
+      }
+    },
+    {
+      "id": "G0_P5",
+      "trees": [
+        {
+          "feature": "min_residual_capacity"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "feature": "delta_distance_km"
+                    },
+                    {
+                      "const": 0.383
+                    }
+                  ],
+                  "op": "/"
+                },
+                {
+                  "args": [
+                    {
+                      "feature": "new_order_slack_seconds"
+                    },
+                    {
+                      "feature": "remaining_work_slots"
+                    }
+                  ],
+                  "op": "*"
+                }
+              ],
+              "op": "/"
+            },
+            {
+              "const": 0.759
+            }
+          ],
+          "op": "*"
+        }
+      ],
+      "reference_I17_train75": {
+        "generation": 0,
+        "first_position": 5,
+        "stress_case": 1,
+        "old_windows_status": "UNRESOLVED_TIMEOUT",
+        "old_windows_timeouts": 3,
+        "old_windows_pass_s": "",
+        "new10_timeouts": 0,
+        "new10_guard_s": 600,
+        "new10_pass_s": 77.525698,
+        "new10_feature_s": 11.826362762951248,
+        "candidates": 50036,
+        "S_evaluations": 50036,
+        "R_evaluations": 4540,
+        "audit_decisions": 1368,
+        "audit": "PASS",
+        "J": "153212176.4994444444444444444",
+        "distance_km": "3141.1",
+        "delay_seconds": "55156327.0",
+        "decision_sha256": "926251238c4251118a34d98f7f76c977879d778f5d33bd23d713bbdfab5c719f",
+        "S_sha256": "c4db7a3f72a6950c502f901a7c1b865649becff105f53cb91bed59b1042a6f84",
+        "R_sha256": "60e31f7cc5df677f66bc5aa9b702b3421a9943bcba11eabfa60c9c8a058e6e09",
+        "eval_key": "07e8fd1858b31090744cce69c90a40935c61669fa691c3c3c941aa522515c898"
+      }
+    },
+    {
+      "id": "G0_P3",
+      "trees": [
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "feature": "min_residual_capacity"
+                },
+                {
+                  "feature": "new_order_slack_seconds"
+                }
+              ],
+              "op": "+"
+            },
+            {
+              "args": [
+                {
+                  "feature": "mean_old_positive_slack_slots"
+                },
+                {
+                  "feature": "new_order_slack_seconds"
+                }
+              ],
+              "op": "-"
+            }
+          ],
+          "op": "*"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "feature": "finish_extension_slots"
+                },
+                {
+                  "feature": "new_order_slack_seconds"
+                }
+              ],
+              "op": "+"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "feature": "current_load_fraction"
+                        },
+                        {
+                          "feature": "delta_tardiness_seconds"
+                        }
+                      ],
+                      "op": "*"
+                    },
+                    {
+                      "feature": "finish_extension_slots"
+                    }
+                  ],
+                  "op": "/"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "const": 1.61
+                        },
+                        {
+                          "feature": "remaining_work_slots"
+                        }
+                      ],
+                      "op": "/"
+                    },
+                    {
+                      "args": [
+                        {
+                          "feature": "finish_extension_slots"
+                        },
+                        {
+                          "const": -0.706
+                        }
+                      ],
+                      "op": "/"
+                    }
+                  ],
+                  "op": "-"
+                }
+              ],
+              "op": "-"
+            }
+          ],
+          "op": "+"
+        }
+      ],
+      "reference_I17_train75": {
+        "generation": 0,
+        "first_position": 3,
+        "stress_case": 1,
+        "old_windows_status": "UNRESOLVED_TIMEOUT",
+        "old_windows_timeouts": 3,
+        "old_windows_pass_s": "",
+        "new10_timeouts": 0,
+        "new10_guard_s": 600,
+        "new10_pass_s": 172.725004,
+        "new10_feature_s": 31.410273182058518,
+        "candidates": 94291,
+        "S_evaluations": 94291,
+        "R_evaluations": 4540,
+        "audit_decisions": 2322,
+        "audit": "PASS",
+        "J": "432495093.8533333333333333333",
+        "distance_km": "3710.4",
+        "delay_seconds": "155698167.0",
+        "decision_sha256": "f4f1295ab8300127ff6cfc856bc4638bc10e254e8bcba64ae4128611d5556d75",
+        "S_sha256": "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+        "R_sha256": "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a",
+        "eval_key": "9ec9ee6bc93e06cdadb5bdea16b8b0b9ef38352fdf2d5ab47c1acb7d277b0ac9"
+      }
+    },
+    {
+      "id": "G0_P97",
+      "trees": [
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "feature": "old_push_slots"
+                },
+                {
+                  "feature": "buffer_loss_slots"
+                }
+              ],
+              "op": "/"
+            },
+            {
+              "args": [
+                {
+                  "feature": "mean_old_positive_slack_slots"
+                },
+                {
+                  "feature": "mean_old_positive_slack_slots"
+                }
+              ],
+              "op": "*"
+            }
+          ],
+          "op": "-"
+        },
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "const": -1.794
+                },
+                {
+                  "const": 1.958
+                }
+              ],
+              "op": "*"
+            },
+            {
+              "feature": "assigned_unfinished_order_count"
+            }
+          ],
+          "op": "*"
+        }
+      ],
+      "reference_I17_train75": {
+        "generation": 0,
+        "first_position": 97,
+        "stress_case": 1,
+        "old_windows_status": "UNRESOLVED_TIMEOUT",
+        "old_windows_timeouts": 3,
+        "old_windows_pass_s": "",
+        "new10_timeouts": 1,
+        "new10_guard_s": 1800,
+        "new10_pass_s": 597.486826,
+        "new10_feature_s": 258.3210734630402,
+        "candidates": 870513,
+        "S_evaluations": 870513,
+        "R_evaluations": 4540,
+        "audit_decisions": 2230,
+        "audit": "PASS",
+        "J": "408287172.0272222222222222222",
+        "distance_km": "3496.1",
+        "delay_seconds": "146983319.0",
+        "decision_sha256": "397ea839a05dc8b1c78326393e8433720e15a61ea65ed46476126c20a4845469",
+        "S_sha256": "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+        "R_sha256": "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd",
+        "eval_key": "40c919f247b9a4970eff4e0938260a0e0798a7e7ab30a92caad7b93b64182668"
+      }
+    },
+    {
+      "id": "G1_P87",
+      "trees": [
+        {
+          "args": [
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "const": -1.573
+                                },
+                                {
+                                  "feature": "old_push_slots"
+                                }
+                              ],
+                              "op": "/"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "const": -0.819
+                                },
+                                {
+                                  "const": 0.633
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "-"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "tight_old_fraction"
+                                },
+                                {
+                                  "feature": "delta_distance_km"
+                                }
+                              ],
+                              "op": "+"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "const": 1.612
+                                },
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                }
+                              ],
+                              "op": "/"
+                            }
+                          ],
+                          "op": "*"
+                        }
+                      ],
+                      "op": "*"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "tight_old_fraction"
+                                },
+                                {
+                                  "feature": "max_old_tardiness_slots"
+                                }
+                              ],
+                              "op": "-"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "tight_old_fraction"
+                                },
+                                {
+                                  "feature": "min_residual_capacity"
+                                }
+                              ],
+                              "op": "-"
+                            }
+                          ],
+                          "op": "-"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "old_late_order_count"
+                                },
+                                {
+                                  "feature": "min_residual_capacity"
+                                }
+                              ],
+                              "op": "+"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "delta_waiting_seconds"
+                                },
+                                {
+                                  "feature": "max_old_tardiness_slots"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "/"
+                        }
+                      ],
+                      "op": "*"
+                    }
+                  ],
+                  "op": "/"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "const": 1.777
+                                },
+                                {
+                                  "const": -0.819
+                                }
+                              ],
+                              "op": "*"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "const": -0.127
+                                },
+                                {
+                                  "feature": "max_old_tardiness_slots"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "-"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "const": 1.218
+                                },
+                                {
+                                  "feature": "max_old_tardiness_slots"
+                                }
+                              ],
+                              "op": "/"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "min_old_slack_slots"
+                                },
+                                {
+                                  "feature": "old_push_slots"
+                                }
+                              ],
+                              "op": "/"
+                            }
+                          ],
+                          "op": "-"
+                        }
+                      ],
+                      "op": "*"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "feature": "mean_old_positive_slack_slots"
+                                }
+                              ],
+                              "op": "*"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "const": -1.115
+                                },
+                                {
+                                  "feature": "max_old_push_slots"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "/"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "delta_distance_km"
+                                },
+                                {
+                                  "const": -0.783
+                                }
+                              ],
+                              "op": "/"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "const": -1.457
+                                }
+                              ],
+                              "op": "/"
+                            }
+                          ],
+                          "op": "*"
+                        }
+                      ],
+                      "op": "*"
+                    }
+                  ],
+                  "op": "*"
+                }
+              ],
+              "op": "*"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "max_old_push_slots"
+                                },
+                                {
+                                  "feature": "min_residual_capacity"
+                                }
+                              ],
+                              "op": "/"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                }
+                              ],
+                              "op": "+"
+                            }
+                          ],
+                          "op": "-"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "const": -0.531
+                                },
+                                {
+                                  "const": 0.579
+                                }
+                              ],
+                              "op": "+"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "const": 1.796
+                                }
+                              ],
+                              "op": "+"
+                            }
+                          ],
+                          "op": "*"
+                        }
+                      ],
+                      "op": "/"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "mean_old_positive_slack_slots"
+                                },
+                                {
+                                  "const": -1.798
+                                }
+                              ],
+                              "op": "-"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "delta_waiting_seconds"
+                                },
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "+"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "feature": "delta_waiting_seconds"
+                                }
+                              ],
+                              "op": "-"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "delta_waiting_seconds"
+                                },
+                                {
+                                  "const": 0.161
+                                }
+                              ],
+                              "op": "+"
+                            }
+                          ],
+                          "op": "+"
+                        }
+                      ],
+                      "op": "/"
+                    }
+                  ],
+                  "op": "*"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "max_old_tardiness_slots"
+                                },
+                                {
+                                  "feature": "mean_old_positive_slack_slots"
+                                }
+                              ],
+                              "op": "-"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "min_residual_capacity"
+                                },
+                                {
+                                  "feature": "old_late_order_count"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "+"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "max_old_push_slots"
+                                },
+                                {
+                                  "feature": "old_push_slots"
+                                }
+                              ],
+                              "op": "+"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "new_order_slack_seconds"
+                                },
+                                {
+                                  "const": -1.827
+                                }
+                              ],
+                              "op": "+"
+                            }
+                          ],
+                          "op": "/"
+                        }
+                      ],
+                      "op": "+"
+                    },
+                    {
+                      "args": [
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "max_old_push_slots"
+                                },
+                                {
+                                  "const": -0.295
+                                }
+                              ],
+                              "op": "+"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "max_old_push_slots"
+                                },
+                                {
+                                  "feature": "delta_tardiness_seconds"
+                                }
+                              ],
+                              "op": "+"
+                            }
+                          ],
+                          "op": "/"
+                        },
+                        {
+                          "args": [
+                            {
+                              "args": [
+                                {
+                                  "feature": "min_residual_capacity"
+                                },
+                                {
+                                  "feature": "mean_old_positive_slack_slots"
+                                }
+                              ],
+                              "op": "-"
+                            },
+                            {
+                              "args": [
+                                {
+                                  "feature": "mean_old_positive_slack_slots"
+                                },
+                                {
+                                  "feature": "max_old_push_slots"
+                                }
+                              ],
+                              "op": "*"
+                            }
+                          ],
+                          "op": "*"
+                        }
+                      ],
+                      "op": "*"
+                    }
+                  ],
+                  "op": "-"
+                }
+              ],
+              "op": "/"
+            }
+          ],
+          "op": "/"
+        },
+        {
+          "args": [
+            {
+              "feature": "delta_distance_km"
+            },
+            {
+              "args": [
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "feature": "new_pickup_load_fraction"
+                        },
+                        {
+                          "feature": "remaining_work_slots"
+                        }
+                      ],
+                      "op": "/"
+                    },
+                    {
+                      "args": [
+                        {
+                          "feature": "current_load_fraction"
+                        },
+                        {
+                          "feature": "assigned_unfinished_order_count"
+                        }
+                      ],
+                      "op": "-"
+                    }
+                  ],
+                  "op": "*"
+                },
+                {
+                  "args": [
+                    {
+                      "args": [
+                        {
+                          "feature": "route_stop_count"
+                        },
+                        {
+                          "const": -0.204
+                        }
+                      ],
+                      "op": "+"
+                    },
+                    {
+                      "args": [
+                        {
+                          "feature": "current_load_fraction"
+                        },
+                        {
+                          "const": -1.07
+                        }
+                      ],
+                      "op": "-"
+                    }
+                  ],
+                  "op": "/"
+                }
+              ],
+              "op": "+"
+            }
+          ],
+          "op": "-"
+        }
+      ],
+      "reference_I17_train75": {
+        "generation": 1,
+        "first_position": 87,
+        "stress_case": 1,
+        "old_windows_status": "",
+        "old_windows_timeouts": "",
+        "old_windows_pass_s": "",
+        "new10_timeouts": 0,
+        "new10_guard_s": 1800,
+        "new10_pass_s": 920.998431,
+        "new10_feature_s": 460.6680760523868,
+        "candidates": 1393329,
+        "S_evaluations": 1393329,
+        "R_evaluations": 4540,
+        "audit_decisions": 2162,
+        "audit": "PASS",
+        "J": "383953236.3794444444444444444",
+        "distance_km": "3338.7",
+        "delay_seconds": "138223105.0",
+        "decision_sha256": "ff236294ef47c7aec209e298236ea87232bad7e0b875dc5cf25254e3fd019a91",
+        "S_sha256": "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+        "R_sha256": "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65",
+        "eval_key": "06d02d4a89d6aebcb6de43d6dbd9f18d74771512c5593563d499a1eee52ca8c9"
+      }
+    }
+  ]
+}

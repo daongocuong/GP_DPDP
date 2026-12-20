@@ -1,0 +1,71 @@
+{
+  "instance": 17,
+  "case": "G0_P3",
+  "ordinal": 1,
+  "mode": "main-fast2-a",
+  "setup_s": 0.48902790003921837,
+  "dispatch_wait_s": 0.13696569995954633,
+  "pid": 26392,
+  "trees": [
+    "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+    "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\main\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943"
+    },
+    "f4batch_profile": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\native_profile_v2\\f4batch_profile.cp313-win_amd64.pyd",
+      "sha256": "e13589d7e8a53d8207f9463a681fb0a840401e038e593f50f429da2f4b23995e"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "234e9f2c668b4bee8bdc5710b3c81e92dc8828effef056b91982528d039a56d9",
+    "gp2t_core.py": "631fe19d07b5f5c81034253c468d397fe4002240e7512f46eca69f9d34370140",
+    "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+    "speed.py": "958984f1c52c86ab50c9a0f8edc83673bf1e902b221319f7c4bbe5fc8c6576ed"
+  },
+  "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+  "status": "PROFILE_PREFIX",
+  "decisions": 24,
+  "wall_s": 0.5477590000373311,
+  "cpu_s": 0.546875,
+  "adapter_counts": {
+    "full_check": 82,
+    "native_forecast": 41
+  },
+  "graph_builds": 1,
+  "static_table_entries": 2,
+  "native_profile": {
+    "base_fcfs_s": 0.00046820000000000005,
+    "candidate_delivery_feasibility_s": 0.0011837000000000258,
+    "candidate_pickup_feasibility_s": 6.25000000000015e-05,
+    "capacity_rejected_candidates": 6569.0,
+    "fallback_candidate_s": 0.0015606000000000127,
+    "fallback_candidates": 979.0,
+    "fallback_features_s": 0.0003892999999999937,
+    "fallback_short_routes": 773.0,
+    "fallback_trial_generation_s": 0.00012330000000000189,
+    "feasible_candidates": 3061.0,
+    "incremental_fcfs_attempt_s": 0.00021260000000000517,
+    "incremental_fcfs_candidates": 979.0,
+    "lifo_rejected_candidates": 27708.0,
+    "native_batch_s": 0.011166400000000003,
+    "native_s_eval_s": 0.00045050000000013916,
+    "segment_candidates": 2082.0,
+    "segment_forecast_and_features_s": 0.0006260999999999804,
+    "segment_prefix_advance_s": 0.00020219999999992474,
+    "python_native_call_s": 0.013411599793471396
+  },
+  "rank_trace_sha256": "9368b76a3ea34b539ba0475ed9138a6df9d049b0877bfa636954625094e5f631",
+  "rank_trace_counts": {
+    "R": 800
+  },
+  "batch_trace_sha256": "1d10f5d4eff58b37b67728d23b613a633fedd8aa404602cffa7f9bbe2e13866b"
+}

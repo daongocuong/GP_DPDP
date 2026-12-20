@@ -1,0 +1,31 @@
+{
+    "instance":  57,
+    "case":  "G0_P97",
+    "ordinal":  0,
+    "mode":  "new10",
+    "setup_s":  0.30881670000962913,
+    "dispatch_wait_s":  0.19910129997879267,
+    "pid":  23236,
+    "trees":  [
+                  "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+                  "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+              ],
+    "binaries":  {
+                     "fast_forecast":  {
+                                           "path":  "D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\bench\\fast_forecast.cp313-win_amd64.pyd",
+                                           "sha256":  "cfe5e0b90b219b35bac185b361bd110c4ae44a4f4194160fbe8403e4ec2db3ff"
+                                       }
+                 },
+    "timeout_s":  600,
+    "evaluator":  {
+                      "round_a_runner.py":  "e82335c154cba5cd8e05f0370a1551f24edabc36f8ba771f0b1504c0a922df36",
+                      "gp2t_core.py":  "b278a600f1ee56149dfea1f1d47458cd8a2aae76ce4db3c27d37ee7c0cfbb2f3",
+                      "next_adapter.py":  "4bf0d6508693e6e72408de78f4c79293d5e45d7e8bda9bba6433865400eb0c26",
+                      "speed.py":  "12d547aec37a5209b5cab9342f46c6883192c22d69f0f7621d67880bfa36b9cd"
+                  },
+    "partition_sha256":  "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+    "status":  "TIMEOUT",
+    "external_stop":  true,
+    "worker_age_at_stop_s":  880.4295301,
+    "cpu_s":  643.328125
+}

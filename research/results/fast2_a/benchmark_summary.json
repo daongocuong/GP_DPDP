@@ -1,0 +1,84 @@
+{
+  "benchmark_clean-main-new10": {
+    "counts": {
+      "PASS": 15,
+      "TIMEOUT": 1
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 177.19850739999674,
+    "dispatch_wait_median_s": 0.16165684998850338,
+    "wall_minus_cpu_median_s": 2.2445770999765955,
+    "median_host_cpu_pct": 42.45,
+    "median_worker_capacity_pct": 25.019765420838628
+  },
+  "benchmark_main-fast2-a": {
+    "counts": {
+      "PASS": 15,
+      "TIMEOUT": 1
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 170.4737979999627,
+    "dispatch_wait_median_s": 0.17148530000122264,
+    "wall_minus_cpu_median_s": 1.4674433999753091,
+    "median_host_cpu_pct": 33.849999999999994,
+    "median_worker_capacity_pct": 24.937563347868757
+  },
+  "benchmark_main-new10": {
+    "counts": {
+      "PASS": 15,
+      "TIMEOUT": 1
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 286.36649550002767,
+    "dispatch_wait_median_s": 0.29011365000042133,
+    "wall_minus_cpu_median_s": 113.18540350001422,
+    "median_host_cpu_pct": 100.0,
+    "median_worker_capacity_pct": 33.0369079348806
+  },
+  "benchmark_new10": {
+    "counts": {
+      "PASS": 2,
+      "TIMEOUT": 14
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 233.1156713499804,
+    "dispatch_wait_median_s": 0.19890529999975115,
+    "wall_minus_cpu_median_s": 204.57073610002408,
+    "median_host_cpu_pct": null,
+    "median_worker_capacity_pct": null
+  },
+  "benchmark_traced-main-fast2-a": {
+    "counts": {
+      "PASS": 15,
+      "TIMEOUT": 1
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 164.783526299987,
+    "dispatch_wait_median_s": 0.16331134998472407,
+    "wall_minus_cpu_median_s": 3.4715342500130646,
+    "median_host_cpu_pct": 56.849999999999994,
+    "median_worker_capacity_pct": 24.726835403116983
+  },
+  "warm_main-fast2-a": {
+    "counts": {
+      "PASS": 32
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 4.9379402000049595,
+    "dispatch_wait_median_s": 0.17622779999510385,
+    "wall_minus_cpu_median_s": 0.6090635499858763,
+    "median_host_cpu_pct": 100.0,
+    "median_worker_capacity_pct": 88.33364175865168
+  },
+  "warm_main-new10": {
+    "counts": {
+      "PASS": 32
+    },
+    "observed_workers": 16,
+    "pass_wall_median_s": 4.938831200008281,
+    "dispatch_wait_median_s": 0.16294270000071265,
+    "wall_minus_cpu_median_s": 0.5378674500097986,
+    "median_host_cpu_pct": 100.0,
+    "median_worker_capacity_pct": 90.04296288491439
+  }
+}

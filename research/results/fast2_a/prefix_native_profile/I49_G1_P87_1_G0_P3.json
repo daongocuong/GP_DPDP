@@ -1,0 +1,64 @@
+{
+  "instance": 49,
+  "case": "G0_P3",
+  "ordinal": 1,
+  "mode": "fast2-a",
+  "setup_s": 0.28168979997280985,
+  "dispatch_wait_s": 0.1734097000444308,
+  "pid": 2384,
+  "trees": [
+    "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+    "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\bench\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "cfe5e0b90b219b35bac185b361bd110c4ae44a4f4194160fbe8403e4ec2db3ff"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\bench\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "fcc353c106f45084cb952790fb9ffd4546a1425c655da35bf756de1696c6dc02"
+    },
+    "f4batch_profile": {
+      "path": "D:\\LA\\fast2-a-work\\runtime\\native_profile\\f4batch_profile.cp313-win_amd64.pyd",
+      "sha256": "4a0a5ba575215bc4d8e5a46317b19176acd213c62f66cb42cc369ecd1c8f68e1"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "e82335c154cba5cd8e05f0370a1551f24edabc36f8ba771f0b1504c0a922df36",
+    "gp2t_core.py": "b278a600f1ee56149dfea1f1d47458cd8a2aae76ce4db3c27d37ee7c0cfbb2f3",
+    "next_adapter.py": "4bf0d6508693e6e72408de78f4c79293d5e45d7e8bda9bba6433865400eb0c26",
+    "speed.py": "12d547aec37a5209b5cab9342f46c6883192c22d69f0f7621d67880bfa36b9cd"
+  },
+  "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "status": "PROFILE_PREFIX",
+  "decisions": 12,
+  "wall_s": 14.417470599990338,
+  "cpu_s": 8.0,
+  "adapter_counts": {
+    "full_check": 40,
+    "native_forecast": 163
+  },
+  "graph_builds": 1,
+  "static_table_entries": 2,
+  "native_profile": {
+    "base_fcfs_s": 0.011252600000000005,
+    "fallback_candidate_s": 0.07629360000000027,
+    "fallback_candidates": 16747.0,
+    "fallback_features_s": 0.04106100000000025,
+    "fallback_short_routes": 16052.0,
+    "incremental_fcfs_attempt_s": 0.005849099999999857,
+    "incremental_fcfs_candidates": 16747.0,
+    "native_batch_s": 0.3101066999999993,
+    "native_s_eval_s": 0.019075600000308612,
+    "segment_candidates": 42937.0,
+    "segment_forecast_and_features_s": 0.034188900000169664,
+    "python_native_call_s": 0.381638600025326
+  },
+  "rank_trace_sha256": "c7e01bcb24194bb1d6c420ed28f8ce25bd43a042a88399d14233527586b4226a",
+  "rank_trace_counts": {
+    "R": 16200
+  },
+  "batch_trace_sha256": "7383be92bc7f8cf9892a6b3770100c49e4f30d7e867c07e14894b76baa36e51f"
+}
