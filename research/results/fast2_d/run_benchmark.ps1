@@ -56,4 +56,7 @@ try {
     }
 } finally {
     foreach ($flag in $flags) { [Environment]::SetEnvironmentVariable($flag, $saved[$flag], 'Process') }
+    $evidence = Join-Path $PSScriptRoot ('evidence\' + (Split-Path -Leaf $run))
+    New-Item -ItemType Directory -Path $evidence | Out-Null
+    Get-ChildItem -LiteralPath $run -Filter '*.json' -File | Copy-Item -Destination $evidence
 }
