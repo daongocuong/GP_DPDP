@@ -20,7 +20,7 @@ To pass the pinned bundle and Python explicitly:
   -Python 'D:\la\environments\gp_dpdp\Scripts\python.exe'
 ```
 
-The script rebuilds and verifies the native extension, stages a disposable evaluator, runs bit-exact native/Python R-tree preflight across all four saved tree pairs, then runs FAST2-A control and FAST2-B on the same 16 saved cases with 16 workers and the existing 600-second limit. Both replay runs enable the same trace instrumentation. Fitness cache is not read. The script does not train GP or push to GitHub.
+The script rebuilds and verifies the native extension, stages a disposable evaluator, runs bit-exact native/Python preflight across the saved S/R trees, then runs FAST2-A control and FAST2-B on the same 16 saved cases with 16 workers and the existing 600-second limit. Both replay runs enable the same trace instrumentation. Fitness cache is not read. The script does not train GP or push to GitHub.
 
 Before offering this command, I built the extension and ran one I17/G0_P7 integration smoke in both modes. Audit passed, result/rank/batch traces matched, and FAST2-B recorded 4,540 native R evaluations for 4,540 routing evaluations. This is a correctness smoke only; it is not a speed measurement.
 
@@ -28,6 +28,8 @@ Before offering this command, I built the extension and ran one I17/G0_P7 integr
 
 The [native bit-exact preflight](native_tree_preflight.json) and [I17 integration smoke summary](preflight2_smoke_summary.json) are saved as implementation checks. They do not establish full-run speedup.
 
-## Current status
+## Benchmark status
 
-The native implementation and manual command are prepared. The 16-case benchmark has not been run for FAST2-B. Wait for the manual run before interpreting speedup, claiming the 20% goal, or publishing the branch.
+The manual run is complete. All 16 cases passed semantic parity and independent audit. Median rollout speedup was `0.98699x` and median wall speedup was `0.99019x`, so FAST2-B was slightly slower overall and did not meet the proposed `1.25x` target. I57's median by instance was `0.91936x`; I57/G1_P87 completed in 506.79 seconds under the 600-second limit. See the [full run report](REPORT.md) and [raw benchmark output](runs/20261220_144840/summary.json).
+
+The branch remains separate from `main`. No GP training was run.

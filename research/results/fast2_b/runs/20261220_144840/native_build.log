@@ -1,0 +1,89 @@
+﻿**********************************************************************
+** Visual Studio 2026 Developer Command Prompt v18.13.2
+** Copyright (c) 2026 Microsoft Corporation
+**********************************************************************
+WindowsSDKVersion=10.0.22621.0\
+D:\la\environments\gp_dpdp\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+System.Management.Automation.RemoteException
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+System.Management.Automation.RemoteException
+        License :: OSI Approved :: MIT License
+System.Management.Automation.RemoteException
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+System.Management.Automation.RemoteException
+!!
+  dist._finalize_license_expression()
+D:\la\environments\gp_dpdp\Lib\site-packages\setuptools\dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+System.Management.Automation.RemoteException
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+System.Management.Automation.RemoteException
+        License :: OSI Approved :: MIT License
+System.Management.Automation.RemoteException
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+System.Management.Automation.RemoteException
+!!
+  self._finalize_license_expression()
+running build_ext
+building 'fast_forecast' extension
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe" /c /nologo /O2 /W3 /GL /DNDEBUG /MD -ID:\la\environments\gp_dpdp\include -ID:\LA\environments\cpython-3.13.17-x64\include -ID:\LA\environments\cpython-3.13.17-x64\Include "-IC:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include" "-IC:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\include" "-IC:\Program Files (x86)\Windows Kits\10\include\10.0.22621.0\ucrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\um" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\shared" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\winrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\cppwinrt" /TcD:\LA\fast2-b-work\dvrpsim\native\fast_forecast.c /Fobuild\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\fast_forecast.obj /O2 /fp:strict
+fast_forecast.c
+D:\LA\fast2-b-work\dvrpsim\native\fast_forecast.c(3354): warning C4244: '=': conversion from 'Py_ssize_t' to 'int', possible loss of data
+D:\LA\fast2-b-work\dvrpsim\native\fast_forecast.c(4678): warning C4244: '=': conversion from 'Py_ssize_t' to 'int', possible loss of data
+D:\LA\fast2-b-work\dvrpsim\native\fast_forecast.c(5431): warning C4244: '=': conversion from 'Py_ssize_t' to 'int', possible loss of data
+D:\LA\fast2-b-work\dvrpsim\native\fast_forecast.c(6753): warning C4244: '=': conversion from 'Py_ssize_t' to 'int', possible loss of data
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe" /nologo /INCREMENTAL:NO /LTCG /DLL /MANIFEST:EMBED,ID=2 /MANIFESTUAC:NO /LIBPATH:D:\la\environments\gp_dpdp\libs /LIBPATH:D:\LA\environments\cpython-3.13.17-x64\libs /LIBPATH:D:\LA\environments\cpython-3.13.17-x64 /LIBPATH:D:\la\environments\gp_dpdp\PCbuild\amd64 "/LIBPATH:C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\lib\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\lib\10.0.22621.0\ucrt\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\\lib\10.0.22621.0\\um\x64" /EXPORT:PyInit_fast_forecast build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\fast_forecast.obj /OUT:build\lib.win-amd64-cpython-313\fast_forecast.cp313-win_amd64.pyd /IMPLIB:build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\fast_forecast.cp313-win_amd64.lib
+   Creating library build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\fast_forecast.cp313-win_amd64.lib and object build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\fast_forecast.cp313-win_amd64.exp
+Generating code
+Finished generating code
+building 'f4batch' extension
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\cl.exe" /c /nologo /O2 /W3 /GL /DNDEBUG /MD -ID:\la\environments\gp_dpdp\Lib\site-packages\pybind11\include -ID:\LA\fast2-b-work\dvrpsim\native -ID:\la\environments\gp_dpdp\include -ID:\LA\environments\cpython-3.13.17-x64\include -ID:\LA\environments\cpython-3.13.17-x64\Include "-IC:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\include" "-IC:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\include" "-IC:\Program Files (x86)\Windows Kits\10\include\10.0.22621.0\ucrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\um" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\shared" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\winrt" "-IC:\Program Files (x86)\Windows Kits\10\\include\10.0.22621.0\\cppwinrt" /EHsc /TpD:\LA\fast2-b-work\dvrpsim\native\f4batch.cpp /Fobuild\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\f4batch.obj /O2 /std:c++17 /fp:strict
+f4batch.cpp
+"C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\bin\HostX64\x64\link.exe" /nologo /INCREMENTAL:NO /LTCG /DLL /MANIFEST:EMBED,ID=2 /MANIFESTUAC:NO /LIBPATH:D:\la\environments\gp_dpdp\libs /LIBPATH:D:\LA\environments\cpython-3.13.17-x64\libs /LIBPATH:D:\LA\environments\cpython-3.13.17-x64 /LIBPATH:D:\la\environments\gp_dpdp\PCbuild\amd64 "/LIBPATH:C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.44.35207\lib\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\lib\10.0.22621.0\ucrt\x64" "/LIBPATH:C:\Program Files (x86)\Windows Kits\10\\lib\10.0.22621.0\\um\x64" /EXPORT:PyInit_f4batch build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\f4batch.obj /OUT:build\lib.win-amd64-cpython-313\f4batch.cp313-win_amd64.pyd /IMPLIB:build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\f4batch.cp313-win_amd64.lib
+   Creating library build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\f4batch.cp313-win_amd64.lib and object build\temp.win-amd64-cpython-313\Release\LA\fast2-b-work\dvrpsim\native\f4batch.cp313-win_amd64.exp
+Generating code
+Finished generating code
+copying build\lib.win-amd64-cpython-313\fast_forecast.cp313-win_amd64.pyd -> .
+copying build\lib.win-amd64-cpython-313\f4batch.cp313-win_amd64.pyd -> .
+{
+  "status": "NATIVE_WINDOWS_X64_BUILT",
+  "built_at_utc": "2026-12-20T07:48:49.245951+00:00",
+  "python_version": "3.13.17",
+  "python_abi": ".cp313-win_amd64.pyd",
+  "python_executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+  "architecture": "AMD64",
+  "compiler": {
+    "name": "MSVC",
+    "version": "19.44.35230",
+    "toolset": "14.44.35207",
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+    "windows_sdk": "10.0.22621.0"
+  },
+  "flags": {
+    "c": [
+      "/O2",
+      "/fp:strict"
+    ],
+    "cxx": [
+      "/O2",
+      "/std:c++17",
+      "/fp:strict"
+    ],
+    "fast_math": false
+  },
+  "source_hashes": {
+    "native/f4batch.cpp": "d9cf73fd588a119e607e5cc63cc8e7d68f6908717cba3a13c211dbf44a655e3e",
+    "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+    "setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80"
+  },
+  "binary_hashes": {
+    "f4batch.cp313-win_amd64.pyd": "07a91ef77338d0a7f245e4ffac11c110c5e4cb9ffba5c38f43d7052983d160eb",
+    "fast_forecast.cp313-win_amd64.pyd": "06f782af4a3a5d11cdf66bd5a8826cf87e18752d035c095e03895205f7965cd5"
+  }
+}

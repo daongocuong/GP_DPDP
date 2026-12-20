@@ -1,31 +1,46 @@
-# FAST2-B run sheet
+# FAST2-B benchmark report
 
-## Scope
+## Scope and implementation
 
-This branch carries a research-only native R-tree evaluator. It compiles the S and R trees to immutable C++ postfix programs with cached role schemas and layouts. The native R program computes each routing score. Existing candidate order, per-candidate feature map, Python comparison key, tie-breaking, route mutation, and simulator remain as in FAST2-A. The C++ evaluator preserves binary64 operation order, protected division at `1e-9`, finite checks, and `1e12` saturation.
+FAST2-B compiles the S and R trees into immutable C++ postfix programs and caches the compiled schema/layout by tree hash within each worker. The native evaluator takes a Python feature dictionary for each score call. Candidate generation, feature creation, candidate order, the Python comparison key and tie-breaking, mutable simulator state, and the F4 semantics remain unchanged. No GP training was run.
 
-The target is at least 20% lower median rollout runtime, equivalent to a median speedup of at least `1.25x`. This is a proposed threshold. There is no FAST2-B runtime measurement yet.
+The proposed target was a 20% runtime reduction, or at least `1.25x` median rollout speedup. The target was not met.
 
-## Manual Windows command
+## Manual benchmark
 
-Run from the root of the `fast2-b` worktree:
+Run `20261220_144840` completed on the pinned Windows bundle using 16 workers, empty fitness cache, identical parity tracing, and the 600-second per-case timeout. FAST2-A control ran first, followed by FAST2-B. Raw case outputs, CPU samples, preflight output, and the generated summary are in [`runs/20261220_144840/`](runs/20261220_144840/).
 
-```powershell
-.\research\results\fast2_b\run_fast2b.ps1
-```
+The run built with CPython 3.13.17 and MSVC toolset 14.44.35207 using `/fp:strict`. The staged native hashes were `f4batch` `07a91ef77338d0a7f245e4ffac11c110c5e4cb9ffba5c38f43d7052983d160eb` and `fast_forecast` `06f782af4a3a5d11cdf66bd5a8826cf87e18752d035c095e03895205f7965cd5`; every case record carries the same hashes.
 
-The script builds the current branch's native extension, validates exact score bits and counters against Python for all four saved S/R pairs, and then replays the same 16 FAST2-A cases in FAST2-A control and FAST2-B modes. Both runs use 16 workers, a 600-second case limit, empty fitness cache, and equal parity-trace instrumentation. It writes raw results and `summary.json` below `runs/<timestamp>/` and updates `last_run.txt`.
+| Measure | Result |
+|---|---:|
+| Cases with semantic parity | 16/16 |
+| FAST2-A control cases passing | 16/16 |
+| FAST2-B cases passing | 16/16 |
+| Median per-case rollout speedup (control / FAST2-B) | 0.98699x |
+| Median per-case wall speedup (control / FAST2-B) | 0.99019x |
+| Proposed 1.25x target | Not met |
 
-The 20% goal is only met on completed cases when median rollout speedup is at least `1.25x`; it is fully verified only if all 16 complete and semantic parity passes. Any parity mismatch exits nonzero. Timeout cases remain unverified.
+By instance, median rollout speedup was I17 `1.00087x`, I41 `0.98180x`, I49 `1.01103x`, and I57 `0.91936x`. Ratios below `1.0x` mean FAST2-B took longer. The I57/G1_P87 case completed in 506.79 seconds in FAST2-B versus 470.15 seconds in control (`0.9277x`, about 7.2% slower); it remained under the 600-second timeout. I49/G1_P87 was `0.8897x`.
 
-## Preflight completed
+The evaluator CPU monitor recorded 471.1 seconds for the control batch and 507.7 seconds for FAST2-B. Across the 16 case records, summed rollout elapsed time was 2,358.34 seconds for control and 2,502.14 seconds for FAST2-B. These are respectively batch wall time and the sum of overlapping per-case durations; neither is the median metric above.
 
-The extension built with CPython 3.13.17, MSVC 19.44.35230 / toolset 14.44.35207, `/fp:strict`, and no fast-math. C++ and Python returned identical double bits for 4,105 feature vectors on each role tree across all four saved pairs. Protected-division and saturation counts also matched.
+## Semantic parity evidence
 
-An I17/G0_P7 integration smoke passed audit in both modes. The batch, R-score trace, candidate/evaluation diagnostics, and decision result matched. FAST2-B reported 4,540 native R calls for 4,540 routing evaluations and cached two compiled tree programs in that worker. The smoke timing is not used to assess the 20% goal.
+Every case is `PASS_MATCH`. The summarizer compared exact inputs and partition hashes; candidate count and candidate sets; S and R evaluation counts; terminal values; batch canonical and batch result trace hashes; ranking trace hashes and counts; and result fields including decision signature, initial locations, distance, tardiness, recalculated J, audit decisions, deliveries, orders, and items. All comparisons matched. Independent audit status was `PASS` for both modes in every case.
 
-No 16-case FAST2-B run exists yet. The user should run `run_fast2b.ps1`; its output will be analyzed before any GitHub push.
+FAST2-B native R evaluation counts matched routing evaluation counts in every case. The count was 4,540 on I17, 75,900 on I41, 228,300 on I49, and 303,100 on I57 for each saved tree pair; two compiled tree programs were cached per worker. The separate native preflight compared Python and C++ score bits for 10 S/R programs over 4,105 feature vectors each (41,050 comparisons), with matching protected-division and saturation counters.
+
+## Bottlenecks and limits of this measurement
+
+The recorded feature-extraction counter summed to 1,686.20 seconds in control and 1,827.31 seconds in FAST2-B across the 16 case records. Machine-wide sampled CPU averaged 40.5% for control and 39.3% for FAST2-B, with 100% peaks in both. Task dispatch wait summed to 2.37 and 2.34 seconds respectively. These counters do not isolate per-worker idle time.
+
+This run counted native R evaluations but did not time native R evaluation separately from Python-to-C++ dictionary conversion, Python feature construction, or ranking. It therefore confirms that all R calls used the native path but cannot identify which subphase caused the small median regression. The large S candidate counts and recorded feature-extraction time make feature construction and Python-side per-candidate work priorities for the next profile; the run does not prove their individual shares.
+
+## Recommendation
+
+Keep FAST2-B available on its research branch as a parity-verified experiment, but do not treat it as a runtime optimization. For FAST2-C, first add separate timing for feature creation, Python-to-C++ marshalling, native R evaluation, and ranking. If marshalling is material, evaluate a batch interface over schema-ordered binary64 feature rows to reduce Python/C++ crossings, while keeping feature values, candidate order, score order, tie-breaking, decisions, and J covered by the same parity checks. Do not change simulator semantics or GP operators.
 
 ## Publication state
 
-The branch is local and has not been pushed. Analyze the user's manual run first. Push only after the results are reviewed and parity is confirmed. Do not merge `main`.
+The results are kept on the separate `fast2-b` branch. This branch is not merged into `main`.
