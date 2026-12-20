@@ -1,0 +1,2834 @@
+{
+  "lanes": {
+    "historical_A": {
+      "cases": {
+        "I17_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 5.3844500000122935,
+          "cpu_s": 4.96875,
+          "dispatch_wait_s": 0.1326489999773912,
+          "setup_s": 0.36881590000120923,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 94291,
+            "sequencing_evaluations": 94291,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 2.974818500049878,
+          "cpu_s": 2.6875,
+          "dispatch_wait_s": 0.1387891000485979,
+          "setup_s": 0.38858450000407174,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 5853,
+            "sequencing_evaluations": 5853,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 5.548023100011051,
+          "cpu_s": 5.171875,
+          "dispatch_wait_s": 0.13747610000427812,
+          "setup_s": 0.39025120000587776,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 870513,
+            "sequencing_evaluations": 870513,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 6.748571700009052,
+          "cpu_s": 6.3125,
+          "dispatch_wait_s": 0.13104499998735264,
+          "setup_s": 0.37960190000012517,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 1393329,
+            "sequencing_evaluations": 1393329,
+            "routing_evaluations": 4540
+          }
+        },
+        "I41_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 65.75037690001773,
+          "cpu_s": 64.9375,
+          "dispatch_wait_s": 0.13254860002780333,
+          "setup_s": 0.40921509999316186,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 4387297,
+            "sequencing_evaluations": 4387297,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 77.03385740000522,
+          "cpu_s": 76.234375,
+          "dispatch_wait_s": 0.1406239999923855,
+          "setup_s": 0.4179596999892965,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 914030,
+            "sequencing_evaluations": 914030,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 86.28691340005025,
+          "cpu_s": 85.15625,
+          "dispatch_wait_s": 0.1370265999576077,
+          "setup_s": 0.4267649000394158,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 50706338,
+            "sequencing_evaluations": 50706338,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 120.26387650001561,
+          "cpu_s": 119.359375,
+          "dispatch_wait_s": 0.12635720003163442,
+          "setup_s": 0.39651940000476316,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 49857391,
+            "sequencing_evaluations": 49857391,
+            "routing_evaluations": 75900
+          }
+        },
+        "I49_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 133.83924070000648,
+          "cpu_s": 132.453125,
+          "dispatch_wait_s": 0.13721309998072684,
+          "setup_s": 0.4512871999759227,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 10112039,
+            "sequencing_evaluations": 10112039,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 118.43157120002434,
+          "cpu_s": 117.6875,
+          "dispatch_wait_s": 0.14053730003070086,
+          "setup_s": 0.4292777999653481,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 1093508,
+            "sequencing_evaluations": 1093508,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 162.969316600007,
+          "cpu_s": 161.859375,
+          "dispatch_wait_s": 0.13602100004209206,
+          "setup_s": 0.4312037999625318,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 140243425,
+            "sequencing_evaluations": 140243425,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 237.92995959997643,
+          "cpu_s": 236.421875,
+          "dispatch_wait_s": 0.12884540000231937,
+          "setup_s": 0.46476840000832453,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 138901435,
+            "sequencing_evaluations": 138901435,
+            "routing_evaluations": 228300
+          }
+        },
+        "I57_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 186.49164090002887,
+          "cpu_s": 185.109375,
+          "dispatch_wait_s": 0.13830719998804852,
+          "setup_s": 0.44735580001724884,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 18262926,
+            "sequencing_evaluations": 18262926,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 214.79676930001006,
+          "cpu_s": 213.546875,
+          "dispatch_wait_s": 0.1424805999849923,
+          "setup_s": 0.4630434999708086,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 2121030,
+            "sequencing_evaluations": 2121030,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 255.3144546999829,
+          "cpu_s": 253.515625,
+          "dispatch_wait_s": 0.13525260001188144,
+          "setup_s": 0.464207399985753,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 315996663,
+            "sequencing_evaluations": 315996663,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 389.9464797000401,
+          "cpu_s": 387.171875,
+          "dispatch_wait_s": 0.13364870002260432,
+          "setup_s": 0.48948679998284206,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 297980512,
+            "sequencing_evaluations": 297980512,
+            "routing_evaluations": 303100
+          }
+        }
+      },
+      "cpu_samples": 385,
+      "median_cpu_pct": 32.7,
+      "median_cpu_advancing_processes": 4.0,
+      "median_dispatch_wait_s": 0.13652379999984987
+    },
+    "historical_C": {
+      "cases": {
+        "I17_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 4.942350999976043,
+          "cpu_s": 4.796875,
+          "dispatch_wait_s": 0.1329283999511972,
+          "setup_s": 0.39360300003318116,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 94291,
+            "sequencing_evaluations": 94291,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 2.617798399995081,
+          "cpu_s": 2.5,
+          "dispatch_wait_s": 0.14360810001380742,
+          "setup_s": 0.3673162999912165,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 5853,
+            "sequencing_evaluations": 5853,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 4.99396400002297,
+          "cpu_s": 4.8125,
+          "dispatch_wait_s": 0.13654869998572394,
+          "setup_s": 0.39830539998365566,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 870513,
+            "sequencing_evaluations": 870513,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 6.340206299966667,
+          "cpu_s": 6.1875,
+          "dispatch_wait_s": 0.12420989997917786,
+          "setup_s": 0.37664269999368116,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 1393329,
+            "sequencing_evaluations": 1393329,
+            "routing_evaluations": 4540
+          }
+        },
+        "I41_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 61.712788000004366,
+          "cpu_s": 61.125,
+          "dispatch_wait_s": 0.13480669999262318,
+          "setup_s": 0.4082852999563329,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 4387297,
+            "sequencing_evaluations": 4387297,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 75.12562470004195,
+          "cpu_s": 74.40625,
+          "dispatch_wait_s": 0.14474869996774942,
+          "setup_s": 0.4184842000249773,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 914030,
+            "sequencing_evaluations": 914030,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 84.48062500002561,
+          "cpu_s": 83.703125,
+          "dispatch_wait_s": 0.13614930002950132,
+          "setup_s": 0.41796679998515174,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 50706338,
+            "sequencing_evaluations": 50706338,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 118.31736400001682,
+          "cpu_s": 117.234375,
+          "dispatch_wait_s": 0.12748470000224188,
+          "setup_s": 0.42295919999014586,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 49857391,
+            "sequencing_evaluations": 49857391,
+            "routing_evaluations": 75900
+          }
+        },
+        "I49_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 126.95768620003946,
+          "cpu_s": 125.78125,
+          "dispatch_wait_s": 0.13654370000585914,
+          "setup_s": 0.4301125999772921,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 10112039,
+            "sequencing_evaluations": 10112039,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 112.42860379995545,
+          "cpu_s": 111.65625,
+          "dispatch_wait_s": 0.1442617000429891,
+          "setup_s": 0.4309252999955788,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 1093508,
+            "sequencing_evaluations": 1093508,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 158.42776809999486,
+          "cpu_s": 157.421875,
+          "dispatch_wait_s": 0.13943139999173582,
+          "setup_s": 0.4389474999625236,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 140243425,
+            "sequencing_evaluations": 140243425,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 234.0753485999885,
+          "cpu_s": 232.78125,
+          "dispatch_wait_s": 0.1266155000193976,
+          "setup_s": 0.4562034999835305,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 138901435,
+            "sequencing_evaluations": 138901435,
+            "routing_evaluations": 228300
+          }
+        },
+        "I57_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 180.5082183999475,
+          "cpu_s": 179.078125,
+          "dispatch_wait_s": 0.13644380000187084,
+          "setup_s": 0.4675725999986753,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 18262926,
+            "sequencing_evaluations": 18262926,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 209.55802329996368,
+          "cpu_s": 208.171875,
+          "dispatch_wait_s": 0.14160919998539612,
+          "setup_s": 0.4585226000053808,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 2121030,
+            "sequencing_evaluations": 2121030,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 251.12233179999748,
+          "cpu_s": 249.578125,
+          "dispatch_wait_s": 0.14082080003572628,
+          "setup_s": 0.45516549999592826,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 315996663,
+            "sequencing_evaluations": 315996663,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 384.30294379999395,
+          "cpu_s": 381.453125,
+          "dispatch_wait_s": 0.13102619996061549,
+          "setup_s": 0.46249500004341826,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 297980512,
+            "sequencing_evaluations": 297980512,
+            "routing_evaluations": 303100
+          }
+        }
+      },
+      "cpu_samples": 379,
+      "median_cpu_pct": 31.8,
+      "median_cpu_advancing_processes": 4.0,
+      "median_dispatch_wait_s": 0.136493750003865
+    },
+    "A": {
+      "cases": {
+        "I17_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 6.425585399963893,
+          "cpu_s": 6.140625,
+          "dispatch_wait_s": 0.1338788999710232,
+          "setup_s": 0.3917288000229746,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 94291,
+            "sequencing_evaluations": 94291,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 2.864243999996688,
+          "cpu_s": 2.734375,
+          "dispatch_wait_s": 0.13427239999873564,
+          "setup_s": 0.37760920001892373,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 5853,
+            "sequencing_evaluations": 5853,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 6.654189000022598,
+          "cpu_s": 6.3125,
+          "dispatch_wait_s": 0.13235039997380227,
+          "setup_s": 0.3641463000094518,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 870513,
+            "sequencing_evaluations": 870513,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 8.531122999964282,
+          "cpu_s": 8.3125,
+          "dispatch_wait_s": 0.1271883999579586,
+          "setup_s": 0.36368820001371205,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 1393329,
+            "sequencing_evaluations": 1393329,
+            "routing_evaluations": 4540
+          }
+        },
+        "I41_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 99.73139779997291,
+          "cpu_s": 98.625,
+          "dispatch_wait_s": 0.1314045000472106,
+          "setup_s": 0.39979589998256415,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 4387297,
+            "sequencing_evaluations": 4387297,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 122.07030880003003,
+          "cpu_s": 120.921875,
+          "dispatch_wait_s": 0.13884650002000853,
+          "setup_s": 0.4264819999807514,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 914030,
+            "sequencing_evaluations": 914030,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 137.96087909996277,
+          "cpu_s": 136.75,
+          "dispatch_wait_s": 0.13546389999100938,
+          "setup_s": 0.4118464000057429,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 50706338,
+            "sequencing_evaluations": 50706338,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 198.29724350001197,
+          "cpu_s": 196.671875,
+          "dispatch_wait_s": 0.1285012000007555,
+          "setup_s": 0.42140479997033253,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 49857391,
+            "sequencing_evaluations": 49857391,
+            "routing_evaluations": 75900
+          }
+        },
+        "I49_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 224.5365993999876,
+          "cpu_s": 222.28125,
+          "dispatch_wait_s": 0.13002470001811162,
+          "setup_s": 0.4324170000036247,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 10112039,
+            "sequencing_evaluations": 10112039,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 196.09968189999927,
+          "cpu_s": 194.171875,
+          "dispatch_wait_s": 0.1420225000474602,
+          "setup_s": 0.43129519996000454,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 1093508,
+            "sequencing_evaluations": 1093508,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 293.2778241999913,
+          "cpu_s": 291.0,
+          "dispatch_wait_s": 0.13513569999486208,
+          "setup_s": 0.4397408000077121,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 140243425,
+            "sequencing_evaluations": 140243425,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 469.67222309997305,
+          "cpu_s": 466.515625,
+          "dispatch_wait_s": 0.12867120001465082,
+          "setup_s": 0.44387919997097924,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 138901435,
+            "sequencing_evaluations": 138901435,
+            "routing_evaluations": 228300
+          }
+        },
+        "I57_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 348.7112797999871,
+          "cpu_s": 346.0,
+          "dispatch_wait_s": 0.13291570002911612,
+          "setup_s": 0.448661100002937,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 18262926,
+            "sequencing_evaluations": 18262926,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 423.76835109997774,
+          "cpu_s": 420.1875,
+          "dispatch_wait_s": 0.1481635000091046,
+          "setup_s": 0.4397449000389315,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 2121030,
+            "sequencing_evaluations": 2121030,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 519.5121412999579,
+          "cpu_s": 515.1875,
+          "dispatch_wait_s": 0.13409979996504262,
+          "setup_s": 0.4430240000365302,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 315996663,
+            "sequencing_evaluations": 315996663,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "TIMEOUT",
+          "wall_s": 600.2820044999826,
+          "cpu_s": 595.53125,
+          "dispatch_wait_s": 0.1288263999740593,
+          "setup_s": 0.4538071000133641,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+          },
+          "counts": {
+            "candidate_count": 226140890,
+            "sequencing_evaluations": 226140890,
+            "routing_evaluations": 264700
+          }
+        }
+      },
+      "cpu_samples": 592,
+      "median_cpu_pct": 38.650000000000006,
+      "median_cpu_advancing_processes": 5,
+      "median_dispatch_wait_s": 0.13339730000006966
+    },
+    "C": {
+      "cases": {
+        "I17_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 6.004616899997927,
+          "cpu_s": 5.828125,
+          "dispatch_wait_s": 0.13725860003614798,
+          "setup_s": 0.3983589999843389,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 94291,
+            "sequencing_evaluations": 94291,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 2.5182223999872804,
+          "cpu_s": 2.46875,
+          "dispatch_wait_s": 0.13771949999500066,
+          "setup_s": 0.3969511999748647,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 5853,
+            "sequencing_evaluations": 5853,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 6.252976700023282,
+          "cpu_s": 6.015625,
+          "dispatch_wait_s": 0.13676419999683276,
+          "setup_s": 0.39319309999700636,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 870513,
+            "sequencing_evaluations": 870513,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 8.417107999965083,
+          "cpu_s": 8.078125,
+          "dispatch_wait_s": 0.13038570003118366,
+          "setup_s": 0.39688039995962754,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 1393329,
+            "sequencing_evaluations": 1393329,
+            "routing_evaluations": 4540
+          }
+        },
+        "I41_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 97.29900210001506,
+          "cpu_s": 96.484375,
+          "dispatch_wait_s": 0.13674560002982616,
+          "setup_s": 0.4555757999769412,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 4387297,
+            "sequencing_evaluations": 4387297,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 118.00864150002599,
+          "cpu_s": 117.09375,
+          "dispatch_wait_s": 0.1444021999486722,
+          "setup_s": 0.44221430004108697,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 914030,
+            "sequencing_evaluations": 914030,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 136.2234777000267,
+          "cpu_s": 134.671875,
+          "dispatch_wait_s": 0.13692830002401024,
+          "setup_s": 0.4393149000243284,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 50706338,
+            "sequencing_evaluations": 50706338,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 192.98143240000354,
+          "cpu_s": 191.515625,
+          "dispatch_wait_s": 0.12847880000481382,
+          "setup_s": 0.4291457000072114,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 49857391,
+            "sequencing_evaluations": 49857391,
+            "routing_evaluations": 75900
+          }
+        },
+        "I49_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 207.96503169997595,
+          "cpu_s": 206.078125,
+          "dispatch_wait_s": 0.13849690003553405,
+          "setup_s": 0.4999841999961063,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 10112039,
+            "sequencing_evaluations": 10112039,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 184.86019289999967,
+          "cpu_s": 183.515625,
+          "dispatch_wait_s": 0.1410299999988638,
+          "setup_s": 0.4502433000016026,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 1093508,
+            "sequencing_evaluations": 1093508,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 283.2481239999761,
+          "cpu_s": 280.921875,
+          "dispatch_wait_s": 0.13610329997027293,
+          "setup_s": 0.4680307999951765,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 140243425,
+            "sequencing_evaluations": 140243425,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 457.463853299967,
+          "cpu_s": 454.03125,
+          "dispatch_wait_s": 0.12905139999929816,
+          "setup_s": 0.4343904999550432,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 138901435,
+            "sequencing_evaluations": 138901435,
+            "routing_evaluations": 228300
+          }
+        },
+        "I57_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 329.7311760999728,
+          "cpu_s": 327.25,
+          "dispatch_wait_s": 0.13697979995049536,
+          "setup_s": 0.4825832000351511,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 18262926,
+            "sequencing_evaluations": 18262926,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 409.1739897999796,
+          "cpu_s": 406.71875,
+          "dispatch_wait_s": 0.1468128000269644,
+          "setup_s": 0.48324159998446703,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 2121030,
+            "sequencing_evaluations": 2121030,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 508.15823510003975,
+          "cpu_s": 504.0,
+          "dispatch_wait_s": 0.1376886999933049,
+          "setup_s": 0.47421690000919625,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 315996663,
+            "sequencing_evaluations": 315996663,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "TIMEOUT",
+          "wall_s": 600.1700988000375,
+          "cpu_s": 595.75,
+          "dispatch_wait_s": 0.1378952999948524,
+          "setup_s": 0.472682099964004,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825",
+            "f4batch": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+            "f4rbatch": "d9574022d98a3365c02ba5ce2ac2177027075ae5de7da76940be935de6c6fa07"
+          },
+          "counts": {
+            "candidate_count": 233165997,
+            "sequencing_evaluations": 233165997,
+            "routing_evaluations": 268700
+          }
+        }
+      },
+      "cpu_samples": 592,
+      "median_cpu_pct": 36.650000000000006,
+      "median_cpu_advancing_processes": 5,
+      "median_dispatch_wait_s": 0.13711919999332167
+    },
+    "C_heavy": {
+      "cases": {
+        "I49_G1_P87_0_G1_P87": {
+          "status": "RUNNING",
+          "wall_s": null,
+          "cpu_s": null,
+          "dispatch_wait_s": 0.08120760001474991,
+          "setup_s": 0.2573763999971561,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": null,
+            "sequencing_evaluations": null,
+            "routing_evaluations": null
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "RUNNING",
+          "wall_s": null,
+          "cpu_s": null,
+          "dispatch_wait_s": 0.07516949996352196,
+          "setup_s": 0.2641907000215724,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": null,
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": null,
+            "sequencing_evaluations": null,
+            "routing_evaluations": null
+          }
+        }
+      },
+      "cpu_samples": 101,
+      "median_cpu_pct": 16.5,
+      "median_cpu_advancing_processes": 2.0,
+      "median_dispatch_wait_s": 0.07818854998913594
+    },
+    "D": {
+      "cases": {
+        "I17_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 6.236941199982539,
+          "cpu_s": 5.90625,
+          "dispatch_wait_s": 0.1349402000196278,
+          "setup_s": 0.5265467999852262,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 94291,
+            "sequencing_evaluations": 94291,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 2.767704700003378,
+          "cpu_s": 2.6875,
+          "dispatch_wait_s": 0.13994530000491068,
+          "setup_s": 0.5194270999636501,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 5853,
+            "sequencing_evaluations": 5853,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 6.46667689998867,
+          "cpu_s": 6.15625,
+          "dispatch_wait_s": 0.1356427000137046,
+          "setup_s": 0.5234493999741971,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 870513,
+            "sequencing_evaluations": 870513,
+            "routing_evaluations": 4540
+          }
+        },
+        "I17_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 8.419812899956014,
+          "cpu_s": 8.28125,
+          "dispatch_wait_s": 0.13277839997317642,
+          "setup_s": 0.5380163000081666,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 1393329,
+            "sequencing_evaluations": 1393329,
+            "routing_evaluations": 4540
+          }
+        },
+        "I41_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 95.15030540002044,
+          "cpu_s": 94.546875,
+          "dispatch_wait_s": 0.13673309999285266,
+          "setup_s": 0.5688311000121757,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 4387297,
+            "sequencing_evaluations": 4387297,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 117.25913239998044,
+          "cpu_s": 116.609375,
+          "dispatch_wait_s": 0.1405551999923773,
+          "setup_s": 0.5292403000057675,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 914030,
+            "sequencing_evaluations": 914030,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 132.16469180001877,
+          "cpu_s": 131.3125,
+          "dispatch_wait_s": 0.13768819998949766,
+          "setup_s": 0.5363251999951899,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 50706338,
+            "sequencing_evaluations": 50706338,
+            "routing_evaluations": 75900
+          }
+        },
+        "I41_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 190.17618619999848,
+          "cpu_s": 188.9375,
+          "dispatch_wait_s": 0.1282164000440389,
+          "setup_s": 0.583915299968794,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 49857391,
+            "sequencing_evaluations": 49857391,
+            "routing_evaluations": 75900
+          }
+        },
+        "I49_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 207.13696939998772,
+          "cpu_s": 205.609375,
+          "dispatch_wait_s": 0.13530760002322495,
+          "setup_s": 0.5859327999642119,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 10112039,
+            "sequencing_evaluations": 10112039,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 183.5932930999552,
+          "cpu_s": 182.203125,
+          "dispatch_wait_s": 0.13915860000997782,
+          "setup_s": 0.5498939999961294,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 1093508,
+            "sequencing_evaluations": 1093508,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 282.56461109995143,
+          "cpu_s": 279.34375,
+          "dispatch_wait_s": 0.1381872000056319,
+          "setup_s": 0.5678185000433587,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 140243425,
+            "sequencing_evaluations": 140243425,
+            "routing_evaluations": 228300
+          }
+        },
+        "I49_G1_P87_0_G1_P87": {
+          "status": "PASS",
+          "wall_s": 439.860618500039,
+          "cpu_s": 436.90625,
+          "dispatch_wait_s": 0.1271489000064321,
+          "setup_s": 0.5938724000006914,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 138901435,
+            "sequencing_evaluations": 138901435,
+            "routing_evaluations": 228300
+          }
+        },
+        "I57_G0_P3_0_G0_P3": {
+          "status": "PASS",
+          "wall_s": 324.63371449999977,
+          "cpu_s": 319.453125,
+          "dispatch_wait_s": 0.13445970002794638,
+          "setup_s": 0.5521993999718688,
+          "timeout_s": 600,
+          "trees": [
+            "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8",
+            "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 18262926,
+            "sequencing_evaluations": 18262926,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P7_0_G0_P7": {
+          "status": "PASS",
+          "wall_s": 402.16708660003496,
+          "cpu_s": 399.515625,
+          "dispatch_wait_s": 0.14291599998250604,
+          "setup_s": 0.5384878999902867,
+          "timeout_s": 600,
+          "trees": [
+            "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757",
+            "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 2121030,
+            "sequencing_evaluations": 2121030,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G0_P97_0_G0_P97": {
+          "status": "PASS",
+          "wall_s": 497.252192999993,
+          "cpu_s": 493.640625,
+          "dispatch_wait_s": 0.1409095999551937,
+          "setup_s": 0.5526265000225976,
+          "timeout_s": 600,
+          "trees": [
+            "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74",
+            "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 315996663,
+            "sequencing_evaluations": 315996663,
+            "routing_evaluations": 303100
+          }
+        },
+        "I57_G1_P87_0_G1_P87": {
+          "status": "TIMEOUT",
+          "wall_s": 600.2277224000427,
+          "cpu_s": 594.796875,
+          "dispatch_wait_s": 0.1342947999946773,
+          "setup_s": 0.6126303999917582,
+          "timeout_s": 600,
+          "trees": [
+            "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+            "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+          ],
+          "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+          "evaluator": {
+            "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+            "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+            "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+            "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+            "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+            "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+            "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+          },
+          "fast2d_flags": {
+            "ENCODING": true,
+            "FEASIBILITY": true,
+            "S": true
+          },
+          "binaries": {
+            "fast_forecast": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb",
+            "f4batch": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+            "f4rbatch": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+          },
+          "counts": {
+            "candidate_count": 247775118,
+            "sequencing_evaluations": 247775118,
+            "routing_evaluations": 276900
+          }
+        }
+      },
+      "cpu_samples": 593,
+      "median_cpu_pct": 35.6,
+      "median_cpu_advancing_processes": 5.0,
+      "median_dispatch_wait_s": 0.13618790000327863
+    }
+  },
+  "native_build_manifests": {
+    "historical": {
+      "status": "NATIVE_WINDOWS_X64_BUILT",
+      "built_at_utc": "2026-12-20T09:33:50.440802+00:00",
+      "python_version": "3.13.17",
+      "python_abi": ".cp313-win_amd64.pyd",
+      "python_executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+      "architecture": "AMD64",
+      "compiler": {
+        "name": "MSVC",
+        "version": "19.44.35230",
+        "toolset": "14.44.35207",
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+        "windows_sdk": "10.0.22621.0"
+      },
+      "flags": {
+        "c": [
+          "/O2",
+          "/fp:strict"
+        ],
+        "cxx": [
+          "/O2",
+          "/std:c++17",
+          "/fp:strict"
+        ],
+        "fast_math": false
+      },
+      "source_hashes": {
+        "native/f4batch.cpp": "b7a2bc00dbdd65531f20d53b8f1a3a1e6cf108c1f631973c142b691dc04c143a",
+        "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+        "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+        "setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80"
+      },
+      "binary_hashes": {
+        "f4batch.cp313-win_amd64.pyd": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42",
+        "fast_forecast.cp313-win_amd64.pyd": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+      }
+    },
+    "current": {
+      "status": "NATIVE_WINDOWS_X64_BUILT",
+      "built_at_utc": "2026-12-20T10:05:21.379090+00:00",
+      "python_version": "3.13.17",
+      "python_abi": ".cp313-win_amd64.pyd",
+      "python_executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+      "architecture": "AMD64",
+      "compiler": {
+        "name": "MSVC",
+        "version": "19.44.35230",
+        "toolset": "14.44.35207",
+        "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+        "windows_sdk": "10.0.22621.0"
+      },
+      "flags": {
+        "c": [
+          "/O2",
+          "/fp:strict"
+        ],
+        "cxx": [
+          "/O2",
+          "/std:c++17",
+          "/fp:strict"
+        ],
+        "fast_math": false
+      },
+      "source_hashes": {
+        "native/f4batch.cpp": "0f199cf8b8ee69154916f18abf54421ce35ca89e80a6efe0f71430522ac189eb",
+        "native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+        "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+        "setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80"
+      },
+      "binary_hashes": {
+        "f4batch.cp313-win_amd64.pyd": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd",
+        "fast_forecast.cp313-win_amd64.pyd": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb"
+      }
+    }
+  }
+}

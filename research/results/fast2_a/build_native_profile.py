@@ -17,6 +17,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bench", type=Path)
     parser.add_argument("build", type=Path)
+    parser.add_argument("--sample-hot", action="store_true")
     args = parser.parse_args()
     args.build.mkdir(parents=True, exist_ok=False)
     inputs = {
@@ -104,8 +105,44 @@ struct PhaseTimer {
     cpp = edit(cpp, "PYBIND11_MODULE(f4batch,m)", "PYBIND11_MODULE(f4batch_profile,m)")
     cpp = edit(cpp, 'py::class_<Graph>(m,"Graph")',
                'py::class_<Graph>(m,"Graph",py::module_local()).def_readonly("profile",&Graph::profile)')
+    segments = (args.bench / "segments.inc").read_text(encoding="utf-8")
+    if args.sample_hot:
+        cpp = edit(cpp, 'struct PhaseTimer {', '''static bool sample_phase() {
+   static thread_local uint64_t state = 0x12345678;
+   state = state * 6364136223846793005ULL + 1;
+   return (state >> 56) == 0;
+}
+struct SampleTimer {
+ PhaseTotals& totals;
+ const char* key;
+ bool sampled = sample_phase();
+ PhaseClock::time_point start = sampled ? PhaseClock::now() : PhaseClock::time_point{};
+ ~SampleTimer() {
+   if(sampled) totals[key] += 256 * std::chrono::duration<double>(PhaseClock::now()-start).count();
+ }
+};
+struct PhaseTimer {''')
+        cpp = cpp.replace('PhaseTimer timer{profile,', 'SampleTimer timer{profile,')
+        cpp = cpp.replace('PhaseTimer advance{profile,', 'SampleTimer advance{profile,')
+        cpp = cpp.replace('PhaseTimer generation{profile,', 'SampleTimer generation{profile,')
+        cpp = cpp.replace('PhaseTimer attempt{profile,', 'SampleTimer attempt{profile,')
+        cpp = cpp.replace('PhaseTimer metrics{profile,', 'SampleTimer metrics{profile,')
+        cpp = cpp.replace('++profile["segment_candidates"];', '')
+        cpp = cpp.replace('++profile["fallback_candidates"];', '')
+        start = cpp.index('          ++profile[incremental ?')
+        end = cpp.index('          if(!incremental)', start)
+        cpp = cpp[:start] + cpp[end:]
+        cpp = edit(cpp, '          double d=prefix[v];', '          double d;\n          { SampleTimer phase{profile,"fallback_distance_s"};\n          d=prefix[v];')
+        cpp = edit(cpp, '          double tard=0,', '          }\n          SampleTimer accounting{profile,"fallback_slack_tardiness_s"};\n          double tard=0,')
+        cpp = edit(cpp, '   PhaseTimer total{profile,"native_batch_s"};', '   PhaseTimer total{profile,"native_batch_s"};\n   const auto accelerated_start = accelerated;')
+        cpp = edit(cpp, '   profile["feasible_candidates"] += feasible;', '   profile["segment_candidates"] += accelerated - accelerated_start;\n   profile["fallback_candidates"] += feasible - (accelerated - accelerated_start);\n   profile["feasible_candidates"] += feasible;')
+        segments = edit(segments, '   double latestNew=max', '   double latestNew;\n   Summary z;\n   { SampleTimer phase{profile,"segment_slack_tardiness_s"};\n   latestNew=max')
+        segments = edit(segments, '   Summary z=middle;', '   z=middle;')
+        segments = edit(segments, '   double d=walk+', '   }\n   double d,km2;\n   { SampleTimer phase{profile,"segment_distance_s"};\n   d=walk+')
+        segments = edit(segments, ', km2=walkKm+', '; km2=walkKm+')
+        segments = edit(segments, '   tailOut=max', '   }\n   tailOut=max')
     (args.build / "f4batch_profile.cpp").write_text(cpp, encoding="utf-8")
-    shutil.copyfile(args.bench / "segments.inc", args.build / "segments.inc")
+    (args.build / "segments.inc").write_text(segments, encoding="utf-8")
     setup = """from setuptools import setup, Extension
 import pybind11
 setup(name="f4batch_profile", ext_modules=[Extension(

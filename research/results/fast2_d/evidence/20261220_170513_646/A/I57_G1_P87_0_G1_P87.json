@@ -1,0 +1,70 @@
+{
+  "instance": 57,
+  "case": "G1_P87",
+  "ordinal": 0,
+  "mode": "main-fast2-a",
+  "setup_s": 0.4538071000133641,
+  "dispatch_wait_s": 0.1288263999740593,
+  "pid": 5756,
+  "trees": [
+    "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+    "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "e50e93154694911fdb4a63c422a41d1310df29efeaec3ed02f2bb67fd0a22825"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "17d229c55c60bf461e28bc88ec349fce0d4529ead92f230997c788acb1254f42"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+    "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+    "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+    "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+    "speed.py": "2e5721366e0cbf665a9dd9b30f6684063d690c5550bf75d76b289fd270a16f70",
+    "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029"
+  },
+  "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+  "status": "TIMEOUT",
+  "error": "Traceback (most recent call last):\n  File \"D:\\la\\fast2-c-work\\research\\results\\fast2_a\\replay.py\", line 307, in lane\n    task = dict(trees=case[\"trees\"], feature_set=\"F4\", seed_gp=42,\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\round_a_runner.py\", line 377, in worker_rollout\n    result=_E04.run_rollout(task)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\round_a_runner.py\", line 305, in rollout\n    result=base_run(raw)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\e04_support.py\", line 572, in run_rollout\n    runner.step_simulation_event(model,start,120,7*86400)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\round_a_runner.py\", line 281, in guarded_step\n    return original_step(model,started,600.0,365*86400.0)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_c\\runs\\20261220_163342_740\\stage\\extra_guard.py\", line 11, in instrument\n    return original(model,started,wall_seconds,max_simulation_seconds)\n  File \"D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\source\\run_dpdp_insertion.py\", line 258, in step_simulation_event\n    raise TimeoutError('run wall-time limit reached; run invalid')\nTimeoutError: run wall-time limit reached; run invalid\n",
+  "wall_s": 600.2820044999826,
+  "cpu_s": 595.53125,
+  "adapter_counts": {
+    "full_check": 385,
+    "native_forecast": 2648
+  },
+  "graph_builds": 1,
+  "static_table_entries": 2,
+  "rank_trace_sha256": "799a3a7716831b3a0352292155ba38ae2528b069abeed3c235d3a7b9f9ff02bb",
+  "rank_trace_counts": {
+    "R": 264700
+  },
+  "batch_trace_sha256": "d1c2e21d6778c933a002b13f0b85dd48dc6607b88d5e0069de4931d3efbf1162",
+  "batch_canonical_trace_sha256": "a61656e1301225946d7120aa5dbbfa2ceda4b34e27e3e8405bded4ad16129ade",
+  "batch_result_trace_sha256": "33386d1e6722b9679588898a990822726f729123f60bd246008a4b43d23d0fe3",
+  "phase_profile": {
+    "rank_phase": {
+      "r_score_path_wall_seconds": 10.299688391620293,
+      "r_score_calls": 264700,
+      "protected_divisions": 0,
+      "saturations": 0
+    },
+    "insertion": {},
+    "feature_diagnostics": {
+      "candidate_count": 226140890,
+      "sequencing_evaluations": 226140890,
+      "routing_evaluations": 264700,
+      "feature_extraction_seconds": 537.9406222002581,
+      "s_input_marshal_seconds": 32.749310398998205,
+      "native_s_batch_call_seconds": 480.42712269950425,
+      "r_feature_projection_seconds": 3.575845894869417,
+      "r_feature_scale_seconds": 2.244036691787187
+    },
+    "fast2c": null
+  }
+}

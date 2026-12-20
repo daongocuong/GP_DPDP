@@ -13,9 +13,25 @@ foreach ($name in @('round_a_runner.py', 'extra_guard.py')) {
     Copy-Item -LiteralPath (Join-Path $repo "dvrpsim\$name") -Destination $stage -Force
 }
 $replay = Join-Path $repo 'research\results\fast2_a\replay.py'
-$native = Join-Path $BaselineRun 'profile_native'
+$native = Join-Path $run 'profile_native'
+$builder = Join-Path $repo 'research\results\fast2_a\build_native_profile.py'
+$vswhere = Join-Path ([Environment]::GetFolderPath('ProgramFilesX86')) 'Microsoft Visual Studio\Installer\vswhere.exe'
+$install = & $vswhere -latest -products '*' -property installationPath
+$devcmd = Join-Path $install 'Common7\Tools\VsDevCmd.bat'
+$buildCommand = Join-Path $run 'build_profile.cmd'
+@(
+    '@echo off'
+    ('call "{0}" -arch=x64 -host_arch=x64 -vcvars_ver=14.44.35207 -winsdk=10.0.22621.0' -f $devcmd)
+    'if errorlevel 1 exit /b %errorlevel%'
+    'set DISTUTILS_USE_SDK=1'
+    'set MSSdk=1'
+    ('"{0}" "{1}" "{2}" "{3}" --sample-hot' -f $Python,$builder,$Bundle,$native)
+    'exit /b %errorlevel%'
+) | Set-Content -LiteralPath $buildCommand -Encoding ascii
+& $env:ComSpec /d /c $buildCommand
+if ($LASTEXITCODE -ne 0) { throw 'Sampled profiling backend build failed.' }
 $common = @('--bundle', $Bundle, '--main-stage', $stage, '--mode', 'main-fast2c',
-            '--native-profile', $native, '--profile', '--profile-wall-limit', '1800',
+            '--native-profile', $native,
             '--single-rollout', '--no-parity-trace')
 $summary = Join-Path $PSScriptRoot 'summarize_profile.py'
 foreach ($instance in @(49, 57)) {

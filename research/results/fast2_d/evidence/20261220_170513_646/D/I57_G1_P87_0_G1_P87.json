@@ -1,0 +1,105 @@
+{
+  "instance": 57,
+  "case": "G1_P87",
+  "ordinal": 0,
+  "mode": "main-fast2c",
+  "setup_s": 0.6126303999917582,
+  "dispatch_wait_s": 0.1342947999946773,
+  "pid": 25132,
+  "trees": [
+    "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc",
+    "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+  ],
+  "binaries": {
+    "fast_forecast": {
+      "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\fast_forecast.cp313-win_amd64.pyd",
+      "sha256": "357348392b3667c4999ed850cfce7c871528eed64fc2067ecd03ad1f749457cb"
+    },
+    "f4batch": {
+      "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\f4batch.cp313-win_amd64.pyd",
+      "sha256": "3a175f19a77a989ccabb320ab947450b8cbcd6b078e785b72d4b1bb9567cbcbd"
+    },
+    "f4rbatch": {
+      "path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\f4rbatch.cp313-win_amd64.pyd",
+      "sha256": "d9956ac6a4d733d3eb503ee0bf18e321f336d3cc638219aeeb37d4cb6c1c1bfd"
+    }
+  },
+  "timeout_s": 600,
+  "evaluator": {
+    "round_a_runner.py": "1f849d2efb0646f4a93fbae2e5057875b479790d49d95a6b57c1b68147ccab80",
+    "gp2t_core.py": "693c5499d10c430696f815722e98d79b22eb2a105fffeb42bbd6f6b169b1296f",
+    "dpdp_insertion.py": "945b5b52329d00c8f2f17cc8b106886a88474b5595e7121f94c15fcd97cf834c",
+    "next_adapter.py": "b71db3adfbae6369b91baf759880f526480d61f03a87242bda1807a3dacfc7cc",
+    "speed.py": "60f046ce549650fc630a431d82924c4c79a1b895014e52658ef1fee1623de6fe",
+    "fast2c_native.py": "479cb35d1f5bcf6b0ca7674243b973071df2c98ceaa20312a7df15063b82f029",
+    "runtime_dpdp_insertion.py": "6d1036a308ce37bceebb2ce6bc4f381cfa2c198e0460e41cce4f49cef589d455"
+  },
+  "partition_sha256": "5ce1511d6f98c834838c944d0f2a2c7ede149a28b49cfcb0aa547303fa7116ee",
+  "status": "TIMEOUT",
+  "fast2d_flags": {
+    "ENCODING": true,
+    "FEASIBILITY": true,
+    "S": true
+  },
+  "runtime_dpdp_insertion_path": "D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\source_overlay\\fast2c_policy\\worker_25132\\dpdp_insertion.py",
+  "error": "Traceback (most recent call last):\n  File \"D:\\la\\fast2-c-work\\research\\results\\fast2_a\\replay.py\", line 311, in lane\n    result = a.worker_rollout(task)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\round_a_runner.py\", line 377, in worker_rollout\n    result=_E04.run_rollout(task)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\round_a_runner.py\", line 305, in rollout\n    result=base_run(raw)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\e04_support.py\", line 572, in run_rollout\n    runner.step_simulation_event(model,start,120,7*86400)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\round_a_runner.py\", line 281, in guarded_step\n    return original_step(model,started,600.0,365*86400.0)\n  File \"D:\\LA\\fast2-c-work\\research\\results\\fast2_d\\runs\\20261220_170513_646\\stage\\extra_guard.py\", line 11, in instrument\n    return original(model,started,wall_seconds,max_simulation_seconds)\n  File \"D:\\LA\\reports\\benchmarks\\new10_windows_release\\work\\source\\run_dpdp_insertion.py\", line 258, in step_simulation_event\n    raise TimeoutError('run wall-time limit reached; run invalid')\nTimeoutError: run wall-time limit reached; run invalid\n",
+  "wall_s": 600.2277224000427,
+  "cpu_s": 594.796875,
+  "adapter_counts": {
+    "full_check": 393,
+    "native_forecast": 2770
+  },
+  "graph_builds": 1,
+  "static_table_entries": 2,
+  "rank_trace_sha256": "adb6b4d44624e0aa702092728e1650f3572161c0e5d4adb65dfccf45d850a0c7",
+  "rank_trace_counts": {
+    "R": 276900
+  },
+  "batch_trace_sha256": "831890d41d95b2f990febad77efd43dec0f95e0a6fe0d36e1e4fcc717e890d12",
+  "batch_canonical_trace_sha256": "c5fb248d9fad06c877c4fda71d59c10da6d972c73214c3a426581573c8320aee",
+  "batch_result_trace_sha256": "e60289e9f2356107f0ce3b10a5710948880063c200bbecb6c3d70e73644b9ccc",
+  "phase_profile": {
+    "rank_phase": {
+      "r_score_path_wall_seconds": 1.3929960987879895,
+      "r_score_calls": 276900,
+      "protected_divisions": 0,
+      "saturations": 0
+    },
+    "insertion": {
+      "batch_groups": 2770,
+      "batch_fallback_groups": 0,
+      "batch_fallback_reasons": {},
+      "batch_calls": 2769,
+      "batch_candidates": 276900,
+      "largest_batch": 100,
+      "ranking_selection_seconds": 0.0,
+      "ranking_candidates": 0,
+      "selection_profile_enabled": false
+    },
+    "feature_diagnostics": {
+      "candidate_count": 247775118,
+      "sequencing_evaluations": 247775118,
+      "routing_evaluations": 276900,
+      "feature_extraction_seconds": 549.6602933004033,
+      "s_input_marshal_seconds": 27.040886999689974,
+      "native_s_batch_call_seconds": 496.15928320004605,
+      "r_feature_projection_seconds": 3.2821464081062004,
+      "r_feature_scale_seconds": 2.081486707844306
+    },
+    "fast2c": {
+      "rank_batch_calls": 2769,
+      "native_r_evaluations": 276900,
+      "protected_divisions": 0,
+      "saturations": 0,
+      "array_pack_seconds": 1.202049499785062,
+      "native_eval_seconds": 0.08229510000000013,
+      "cpp_call_wall_seconds": 0.14584070054115728,
+      "cpp_binding_seconds": 0.06354560054115761,
+      "largest_rank_batch": 100,
+      "rank_batch_rows": 276900,
+      "program_builds": 1,
+      "program_bind_reuses": 2768,
+      "native_tree_program_cache_entries": 1
+    }
+  }
+}
