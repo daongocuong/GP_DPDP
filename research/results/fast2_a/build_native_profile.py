@@ -137,6 +137,29 @@ struct PhaseTimer {''')
         cpp = edit(cpp, '          double tard=0,', '          }\n          SampleTimer accounting{profile,"fallback_slack_tardiness_s"};\n          double tard=0,')
         cpp = edit(cpp, '   PhaseTimer total{profile,"native_batch_s"};', '   PhaseTimer total{profile,"native_batch_s"};\n   const auto accelerated_start = accelerated;')
         cpp = edit(cpp, '   profile["feasible_candidates"] += feasible;', '   profile["segment_candidates"] += accelerated - accelerated_start;\n   profile["fallback_candidates"] += feasible - (accelerated - accelerated_start);\n   profile["feasible_candidates"] += feasible;')
+        cpp = edit(cpp, '   bool collecting=true;', '''   bool collecting=true;
+   vector<vector<size_t>> baseline_event_index(n);
+   size_t baseline_events=0;
+   for(int v=0;v<n;v++)baseline_event_index[v].resize(routes[v].size());''')
+        cpp = edit(cpp, '        const Node &z=nodes[e.i==-1?cur[e.v]:routes[e.v][e.i]];', '''        if(collecting){
+            if(e.i>=0)baseline_event_index[e.v][e.i]=baseline_events;
+            ++baseline_events;
+         }
+         const Node &z=nodes[e.i==-1?cur[e.v]:routes[e.v][e.i]];''')
+        cpp = edit(cpp, '          if(!incremental)simulation();', '''          if(!incremental){
+            if(!independent && baseline_events && sample_phase()){
+               size_t common=0;
+               while(common<old.size() && common<routes[v].size() &&
+                     old[common]==routes[v][common])++common;
+               // Stop before processing the shared predecessor that would
+               // emit a different next event. No prefix is claimed at j=0.
+               profile["checkpoint_sample_count"]+=1;
+               profile["checkpoint_sample_baseline_events"]+=baseline_events;
+               if(common)profile["checkpoint_sample_reusable_events"]+=
+                   baseline_event_index[v][common-1];
+            }
+            simulation();
+          }''')
         segments = edit(segments, '   double latestNew=max', '   double latestNew;\n   Summary z;\n   { SampleTimer phase{profile,"segment_slack_tardiness_s"};\n   latestNew=max')
         segments = edit(segments, '   Summary z=middle;', '   z=middle;')
         segments = edit(segments, '   double d=walk+', '   }\n   double d,km2;\n   { SampleTimer phase{profile,"segment_distance_s"};\n   d=walk+')
