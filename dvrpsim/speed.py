@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from dataclasses import replace
 from time import perf_counter
 import math
+import os
 import f4batch
 import gp2t_core as core
 import audit_linear
@@ -43,7 +44,7 @@ def prepare_graph(snap):
     g=f4batch.Graph([x.resource.capacity for x in locs],matrix('travel_times'),matrix('distances'))
     return g,idx
 
-def encode(snap,plans,group,admitted,before,idx):
+def encode(snap,plans,group,admitted,before,idx,visit_cache=None):
     items=snap.items
     order=group.order
     snap._opt_old={}
@@ -67,7 +68,18 @@ def encode(snap,plans,group,admitted,before,idx):
     nodes=[];starts=[];routes=[];counts=[];loads=[]
     def total(ids):return sum(items[i].quantity for i in ids)
     def node(z):
-        nodes.append((idx[z.factory],total(z.deliveries),total(z.pickups),[orderids[items[i].order] for i in z.deliveries]))
+        if visit_cache is None:
+            encoded = (idx[z.factory],total(z.deliveries),total(z.pickups),[orderids[items[i].order] for i in z.deliveries])
+        else:
+            key = id(z)
+            entry = visit_cache.get(key)
+            if entry is None:
+                entry = (z, idx[z.factory], total(z.deliveries), total(z.pickups),
+                         tuple(items[i].order for i in z.deliveries))
+                visit_cache[key] = entry
+            _, location, unload, load, delivered_orders = entry
+            encoded = (location, unload, load, [orderids[order] for order in delivered_orders])
+        nodes.append(encoded)
         return len(nodes)-1
     for base in snap.view.vehicles:
         v=base.id;st=snap.fleet[v];plan=plans[v]
@@ -112,6 +124,8 @@ def make_source(e04,gp,feature_set,job):
     if feature_set!='F4':raise ValueError('batch adapter requires F4')
     code=list(postfix(job['seq_ranker'].tree))
     graph=None
+    reuse_encoding = os.environ.get('GP2T_FAST2D_ENCODING') == '1'
+    visit_cache = {} if reuse_encoding else None
     def generate(snap,plans,group,admitted,before,stats,**options):
         nonlocal graph,idx
         t=perf_counter()
@@ -119,6 +133,8 @@ def make_source(e04,gp,feature_set,job):
             raise TimeoutError('F4_GUARD_600 simulation exceeded its original event budget')
         if options.get('progress_callback') is not None:raise ValueError('progress callback unavailable in batch mode')
         if snapshot_changed(snap):
+            if visit_cache is not None:
+                visit_cache.clear()
             if any(o.release_date>snap.now for o in snap.objects.values()):raise ValueError('unreleased order')
             if any(x.quantity not in (1,.5,.25) for x in snap.items.values()):raise ValueError('expected Huawei item sizes')
             if graph is None:graph,idx=prepare_graph(snap)
@@ -133,7 +149,7 @@ def make_source(e04,gp,feature_set,job):
         if group.order in before['latest'] and snap.demands[group.order]<=cap:raise ValueError('ORDER_SPLIT')
         ids=frozenset(admitted|groupids)
         encode_started=perf_counter()
-        nodes,starts,routes,orders,counts,loads=encode(snap,plans,group,admitted,before,idx)
+        nodes,starts,routes,orders,counts,loads=encode(snap,plans,group,admitted,before,idx,visit_cache)
         job['s_input_marshal_seconds']=job.get('s_input_marshal_seconds',0.)+perf_counter()-encode_started
         batch_started=perf_counter()
         winners,n,lifo,capacity,lows,highs,zeros,divs,sats=graph.batch(

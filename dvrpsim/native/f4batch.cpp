@@ -7,6 +7,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstring>
+#include <cstdlib>
 #include <limits>
 static_assert(sizeof(double)==8 && std::numeric_limits<double>::is_iec559);
 #include <stdexcept>
@@ -45,7 +46,7 @@ struct Score {
    double stack[512];int j=0;
    for(auto [op,z]:code){
      if(op>=0){stack[j++]=x[op]; continue;}
-     if(op==-1){stack[j++]=clampValue(z);continue;}
+     if(op==-1 || op==-6){stack[j++]=op==-6 ? z : clampValue(z);continue;}
      double b=stack[--j],a=stack[j-1];
      if(op==-2)a+=b;
      else if(op==-3)a-=b;
@@ -58,6 +59,12 @@ struct Score {
  }
 };
 struct Graph {
+ static bool enabled(const char* name){
+   const char* value=std::getenv(name);
+   return value && value[0]=='1' && value[1]=='\0';
+ }
+ const bool reuse_feasibility=enabled("GP2T_FAST2D_FEASIBILITY");
+ const bool reuse_constants=enabled("GP2T_FAST2D_S");
  bool force_full=false; long long accelerated=0;
  vector<int> caps,base;
  vector<double> travel,dist;
@@ -112,7 +119,13 @@ struct Graph {
    count[nodes[pk].loc]++;count[nodes[dl].loc]++;
    bool independent=true;
    for(int i=0;i<m;i++)if(count[i]>caps[i])independent=false;
-   Score score{code};
+   vector<Op> prepared;
+   if(reuse_constants){
+     prepared=code;
+     for(auto& [op,value]:prepared)
+       if(op==-1 && isfinite(value) && abs(value)<=1e12)op=-6;
+   }
+   Score score{reuse_constants ? prepared : code};
 
    auto push=[&](int id){
      const auto &b=nodes[id];
@@ -240,8 +253,18 @@ struct Graph {
       }
       double cap0=get<7>(init[v]),peak=get<8>(init[v]);
       vector<double> load(L+1);load[0]=cap0;
+      vector<double> after_unload,with_group;
+      if(reuse_feasibility){
+         after_unload.resize(L);
+         with_group.resize(L+1);
+         with_group[0]=load[0]+qty;
+      }
       for(int i=0;i<L;i++){
          auto &z=nodes[old[i]];load[i+1]=load[i]-z.unload+z.load;
+         if(reuse_feasibility){
+            after_unload[i]=load[i]-z.unload;
+            with_group[i+1]=load[i+1]+qty;
+         }
          peak=max(peak,load[i+1]);
       }
       require(load[L]==0 && peak<=cap,"unbalanced input plan");
@@ -251,14 +274,14 @@ struct Graph {
       #include "segments.inc"
       for(int p=get<9>(init[v]);p<=L;p++){
         double top=load[p];
-        if(top+qty>cap){capacity+=L-p+1;continue;}
+        if((reuse_feasibility ? with_group[p] : top+qty)>cap){capacity+=L-p+1;continue;}
         if(quick)beginP(p);
         for(int q=p;q<=L;q++){
           // With positive item weights, popping below the prefix removes a protected item.
           // Ending at its original load without crossing it restores exactly that stack.
           if(q>p){
-             if(load[q-1]-nodes[old[q-1]].unload<load[p]){lifo+=L-q+1;break;}
-             if(load[q]+qty>cap){capacity+=L-q+1;break;}
+             if((reuse_feasibility ? after_unload[q-1] : load[q-1]-nodes[old[q-1]].unload)<load[p]){lifo+=L-q+1;break;}
+             if((reuse_feasibility ? with_group[q] : load[q]+qty)>cap){capacity+=L-q+1;break;}
              top=max(top,load[q]);
              if(quick)advanceQ(p,q-1);
           }
