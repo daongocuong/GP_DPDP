@@ -1,0 +1,92 @@
+﻿[
+  {
+    "case": "G0_P7",
+    "role": "S",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 0,
+    "saturations": 8,
+    "tree_sha256": "976d5fde7df10bb0346ae96ee4a037b45834d799f55c8e135d53939b9100b757"
+  },
+  {
+    "case": "G0_P7",
+    "role": "R",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 0,
+    "saturations": 3,
+    "tree_sha256": "844c89eafbd1c43f857e4f861bca4c1f6aaae186b3444cdd3ff829729d4164f9"
+  },
+  {
+    "case": "G0_P5",
+    "role": "S",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 0,
+    "saturations": 0,
+    "tree_sha256": "c4db7a3f72a6950c502f901a7c1b865649becff105f53cb91bed59b1042a6f84"
+  },
+  {
+    "case": "G0_P5",
+    "role": "R",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 6,
+    "saturations": 2,
+    "tree_sha256": "60e31f7cc5df677f66bc5aa9b702b3421a9943bcba11eabfa60c9c8a058e6e09"
+  },
+  {
+    "case": "G0_P3",
+    "role": "S",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 0,
+    "saturations": 1,
+    "tree_sha256": "05575f9be41e0685956f2f7346a5b5652bf27046ef8a244d83d17f139ce49ec8"
+  },
+  {
+    "case": "G0_P3",
+    "role": "R",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 8,
+    "saturations": 6,
+    "tree_sha256": "7e7bfd9b8ce7b73a989cd9851930d2a82ac56fca0bc82531cc55abfb31af9b6a"
+  },
+  {
+    "case": "G0_P97",
+    "role": "S",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 4,
+    "saturations": 2,
+    "tree_sha256": "ce4fc3c9f578b293a735be798c68891cab32697e9a00af0e63de967705a53b74"
+  },
+  {
+    "case": "G0_P97",
+    "role": "R",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 0,
+    "saturations": 2,
+    "tree_sha256": "ab002d6407a0fbbb1638c70c04b9ce191704b74fdc497803bdf2c26a1ddd6afd"
+  },
+  {
+    "case": "G1_P87",
+    "role": "S",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 39,
+    "saturations": 20023,
+    "tree_sha256": "4cfb77782b7815dca30fad6ddd17056a03ebbb3c59357d667bc2e247308222cc"
+  },
+  {
+    "case": "G1_P87",
+    "role": "R",
+    "vectors": 4105,
+    "exact_score_bits": true,
+    "protected_divisions": 4,
+    "saturations": 5,
+    "tree_sha256": "f8281b47b295c4df09afb060deb0ed054bfa4d9b7e72919305c997b613ab4b65"
+  }
+]

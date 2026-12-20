@@ -40,6 +40,15 @@ def canonical_batch_args(args):
     return tuple(values)
 
 
+def trace_batch_args(args):
+    """Represent cached native programs by their original postfix tuples."""
+    values = list(args)
+    program = values[6]
+    if hasattr(program, "postfix"):
+        values[6] = [tuple(item) for item in program.postfix]
+    return tuple(values)
+
+
 def canonical_batch_bytes(args, result):
     """Serialize semantic values without pickle's object-alias memoization."""
     return json.dumps(
@@ -91,6 +100,10 @@ def lane(config, instance, cases, submitted, lane_id):
     mode = config["mode"]
     latest = mode.startswith("main-")
     native = latest or mode in ("batch", "fast2-a")
+    if mode == "main-fast2-b":
+        os.environ["GPDP_FAST2B_NATIVE_R"] = "1"
+    else:
+        os.environ.pop("GPDP_FAST2B_NATIVE_R", None)
     started = time.perf_counter()
     stage = Path(config["main_stage"]) if latest else bench
     if latest:
@@ -103,13 +116,16 @@ def lane(config, instance, cases, submitted, lane_id):
     import next_adapter
     modules = [forecast]
     cache = StaticInputs()
-    if mode in ("static-new10", "fast2-a", "main-fast2-a"):
+    if mode in ("static-new10", "fast2-a", "main-fast2-a", "main-fast2-b"):
         import dpdp_problemdata
         cache.install(dpdp_problemdata)
     if native:
         import speed
         modules.append(speed.f4batch)
-        if mode in ("fast2-a", "main-fast2-a"):
+        if mode == "main-fast2-b":
+            import fast2b_native
+            modules.append(fast2b_native)
+        if mode in ("fast2-a", "main-fast2-a", "main-fast2-b"):
             speed.prepare_graph = cache.graph_factory(speed.prepare_graph)
         prepare_graph = speed.prepare_graph
         batch_digest = None
@@ -140,13 +156,14 @@ def lane(config, instance, cases, submitted, lane_id):
                 result = self.graph.batch(*args)
                 self.binding_s += time.perf_counter() - before
                 if config["parity_trace"]:
+                    trace_args = trace_batch_args(args)
                     result_bytes = pickle.dumps(result, protocol=4)
-                    canonical_bytes = canonical_batch_bytes(args, result)
-                    batch_digest.update(pickle.dumps((args, result), protocol=4))
+                    canonical_bytes = canonical_batch_bytes(trace_args, result)
+                    batch_digest.update(pickle.dumps((trace_args, result), protocol=4))
                     batch_canonical_digest.update(canonical_bytes)
                     batch_result_digest.update(result_bytes)
                     batch_frames.append((
-                        hashlib.sha256(pickle.dumps(args, protocol=4)).hexdigest(),
+                        hashlib.sha256(pickle.dumps(trace_args, protocol=4)).hexdigest(),
                         hashlib.sha256(result_bytes).hexdigest(),
                         hashlib.sha256(canonical_bytes).hexdigest(),
                     ))
@@ -260,6 +277,9 @@ def lane(config, instance, cases, submitted, lane_id):
             data.update(wall_s=time.perf_counter() - before, cpu_s=time.process_time() - cpu,
                         adapter_counts=dict(next_adapter.COUNTS), graph_builds=cache.graph_builds,
                         static_table_entries=len(cache.tables))
+            if mode == "main-fast2-b":
+                data["native_r_evaluations"] = fast2b_native.NATIVE_R_EVALUATIONS
+                data["native_tree_program_cache_entries"] = len(speed._TREE_PROGRAM_CACHE)
             a._E04.audit = audit
             policy.decide = original_decide
             ranker.__call__ = rank_call
@@ -291,7 +311,7 @@ def main():
     parser.add_argument("--bundle", type=Path, required=True, help="Pinned release work/bench")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--mode", choices=("new10", "static-new10", "batch", "fast2-a",
-                                           "main-new10", "main-fast2-a"), required=True)
+                                           "main-new10", "main-fast2-a", "main-fast2-b"), required=True)
     parser.add_argument("--main-stage", type=Path)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--profile", action="store_true")

@@ -1,0 +1,50 @@
+{
+  "cases": 1,
+  "status_counts": {
+    "PASS_MATCH": 1
+  },
+  "semantic_parity_all_completed": true,
+  "all_16_cases_completed": false,
+  "median_rollout_speedup": 0.9556490110749478,
+  "median_wall_speedup": 0.9549403790719777,
+  "median_rollout_speedup_by_instance": {
+    "17": 0.9556490110749478,
+    "41": null,
+    "49": null,
+    "57": null
+  },
+  "proposed_20_percent_goal_met_on_completed_cases": false,
+  "proposed_20_percent_goal_fully_verified": false,
+  "cases_detail": [
+    {
+      "case": "I17_G0_P7_0_G0_P7",
+      "control_status": "PASS",
+      "fast2b_status": "PASS",
+      "input_match": true,
+      "differences": [],
+      "trace_matches": {
+        "batch_canonical_trace_sha256": true,
+        "batch_result_trace_sha256": true,
+        "rank_trace_sha256": true,
+        "rank_trace_counts": true
+      },
+      "audit_pass": true,
+      "native_r_evaluations": 4540,
+      "native_r_evaluations_match": true,
+      "native_tree_program_cache_entries": 2,
+      "control_elapsed_s": 1.698604,
+      "fast2b_elapsed_s": 1.777435,
+      "rollout_speedup": 0.9556490110749478,
+      "control_wall_s": 1.767317899968475,
+      "fast2b_wall_s": 1.8507102000294253,
+      "wall_speedup": 0.9549403790719777,
+      "candidate_count": 5853,
+      "S_evaluations": 5853,
+      "R_evaluations": 4540,
+      "J_control": "113.94",
+      "J_fast2b": "113.94",
+      "semantic_parity": true,
+      "status": "PASS_MATCH"
+    }
+  ]
+}

@@ -30,6 +30,59 @@ struct Later {
  }
 };
 static void require(bool ok,const char* msg){if(!ok)throw runtime_error(msg);}
+struct TreeProgram {
+ vector<string> schema;
+ vector<Op> code;
+ TreeProgram(vector<string> names,vector<Op> postfix):schema(move(names)),code(move(postfix)){
+   require(!schema.empty()&&schema.size()<=64,"invalid tree feature schema");
+   require(code.size()>0&&code.size()<=511,"invalid postfix tree size");
+   int level=0;
+   for(auto [op,value]:code){
+     if(op>=0){require(op<int(schema.size()),"postfix feature index outside schema");++level;}
+     else if(op==-1)++level;
+     else {require(op>=-5,"invalid postfix operator");require(--level>=1,"invalid postfix expression");}
+   }
+   require(level==1,"postfix expression must produce one value");
+ }
+ py::tuple evaluate_values(const vector<double>& input)const{
+   if(input.size()!=schema.size())throw py::value_error("feature schema mismatch");
+   long long divisions=0,saturations=0;
+   auto safe=[&](double value){
+     if(!isfinite(value))throw py::value_error("nonfinite arithmetic/feature");
+     if(abs(value)>1e12){++saturations;return copysign(1e12,value);}
+     return value;
+   };
+   vector<double> values;values.reserve(input.size());
+   for(double value:input)values.push_back(safe(value));
+   double stack[512];int level=0;
+   for(auto [op,constant]:code){
+     if(op>=0){stack[level++]=values[op];continue;}
+     if(op==-1){stack[level++]=safe(constant);continue;}
+     double right=stack[--level],left=stack[level-1];
+     if(op==-2)left+=right;
+     else if(op==-3)left-=right;
+     else if(op==-4)left*=right;
+     else if(abs(right)<=1e-9)++divisions;
+     else left/=right;
+     if(op!=-5||abs(right)>1e-9)left=safe(left);
+     stack[level-1]=left;
+   }
+   return py::make_tuple(stack[0],divisions,saturations);
+ }
+ py::tuple evaluate(const py::dict& features)const{
+   if(features.size()!=schema.size())throw py::value_error("feature schema mismatch");
+   vector<double> values;values.reserve(schema.size());
+   for(const string& name:schema){
+     py::str key(name);
+     if(!features.contains(key))throw py::value_error("feature schema mismatch");
+     PyObject* converted=PyNumber_Float(features[key].ptr());
+     if(!converted)throw py::error_already_set();
+     py::object value=py::reinterpret_steal<py::object>(converted);
+     values.push_back(value.cast<double>());
+   }
+   return evaluate_values(values);
+ }
+};
 struct Score {
  const vector<Op>& code;
  long long divs=0,sat=0;
@@ -67,7 +120,7 @@ struct Graph {
    base.push_back(0);
    for(int c:caps){require(c>0 && c<=10000,"port capacity");base.push_back(base.back()+c);}
  }
- py::tuple batch(double now,double cap,const vector<NodeIn>& input,const vector<Start>& init,
+ py::tuple batch_impl(double now,double cap,const vector<NodeIn>& input,const vector<Start>& init,
       vector<vector<int>> routes,const vector<Order>& orders,const vector<Op>& code,
       double beforeDist,double beforeWait,int pk,int dl){
    const int n=int(routes.size()),k=int(orders.size());
@@ -320,7 +373,25 @@ struct Graph {
    }
    return py::make_tuple(winners,feasible,lifo,capacity,globalMin,globalMax,zeros,score.divs,score.sat);
  }
+ py::tuple batch_vector(double now,double cap,const vector<NodeIn>& input,const vector<Start>& init,
+      vector<vector<int>> routes,const vector<Order>& orders,const vector<Op>& code,
+      double beforeDist,double beforeWait,int pk,int dl){
+   return batch_impl(now,cap,input,init,move(routes),orders,code,beforeDist,beforeWait,pk,dl);
+ }
+ py::tuple batch_program(double now,double cap,const vector<NodeIn>& input,const vector<Start>& init,
+      vector<vector<int>> routes,const vector<Order>& orders,const TreeProgram& program,
+      double beforeDist,double beforeWait,int pk,int dl){
+   return batch_impl(now,cap,input,init,move(routes),orders,program.code,beforeDist,beforeWait,pk,dl);
+ }
 };
 PYBIND11_MODULE(f4batch,m){
- py::class_<Graph>(m,"Graph").def(py::init<vector<int>,vector<double>,vector<double>>()).def("batch",&Graph::batch).def_readwrite("force_full",&Graph::force_full).def_readonly("accelerated",&Graph::accelerated);
+ py::class_<TreeProgram>(m,"TreeProgram")
+   .def(py::init<vector<string>,vector<Op>>())
+   .def("evaluate",&TreeProgram::evaluate)
+   .def("evaluate_values",&TreeProgram::evaluate_values)
+   .def_property_readonly("schema",[](const TreeProgram& program){return program.schema;})
+   .def_property_readonly("postfix",[](const TreeProgram& program){return program.code;});
+ py::class_<Graph>(m,"Graph").def(py::init<vector<int>,vector<double>,vector<double>>())
+   .def("batch",&Graph::batch_vector).def("batch",&Graph::batch_program)
+   .def_readwrite("force_full",&Graph::force_full).def_readonly("accelerated",&Graph::accelerated);
 }

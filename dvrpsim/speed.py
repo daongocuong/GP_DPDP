@@ -2,7 +2,10 @@
 from collections.abc import Mapping
 from dataclasses import replace
 from time import perf_counter
+import hashlib
+import json
 import math
+import os
 import f4batch
 import gp2t_core as core
 import audit_linear
@@ -24,12 +27,22 @@ class SelectedMetrics(Mapping):
     def __iter__(self):return iter(self.materialize())
     def __len__(self):return len(self.materialize())
 
-def postfix(t):
+_TREE_PROGRAM_CACHE={}
+
+def postfix(t,schema=S):
     if t.op=='const':yield -1,float(t.value)
-    elif t.op=='feature':yield S.index(t.value),0.
+    elif t.op=='feature':yield schema.index(t.value),0.
     else:
-        for child in t.args:yield from postfix(child)
+        for child in t.args:yield from postfix(child,schema)
         yield {'+':-2,'-':-3,'*':-4,'/':-5}[t.op],0.
+
+def tree_program(tree,schema):
+    schema=tuple(schema)
+    canonical=json.dumps(tree.data(),sort_keys=True,separators=(',',':'),allow_nan=False)
+    key=(schema,hashlib.sha256(canonical.encode('utf-8')).hexdigest())
+    if key not in _TREE_PROGRAM_CACHE:
+        _TREE_PROGRAM_CACHE[key]=f4batch.TreeProgram(list(schema),list(postfix(tree,schema)))
+    return _TREE_PROGRAM_CACHE[key]
 
 def prepare_graph(snap):
     locs=list(snap.view.locations)
@@ -110,7 +123,9 @@ def encode(snap,plans,group,admitted,before,idx):
 def make_source(e04,gp,feature_set,job):
     ins=e04.insertion
     if feature_set!='F4':raise ValueError('batch adapter requires F4')
-    code=list(postfix(job['seq_ranker'].tree))
+    fast2b=os.environ.get('GPDP_FAST2B_NATIVE_R')=='1'
+    code=(tree_program(job['seq_ranker'].tree,S) if fast2b
+          else list(postfix(job['seq_ranker'].tree)))
     graph=None
     def generate(snap,plans,group,admitted,before,stats,**options):
         nonlocal graph,idx
@@ -178,6 +193,9 @@ def install():
     core.make_candidate_source=make_source
     audit_linear.install()
     install_epoch()
+    if os.environ.get('GPDP_FAST2B_NATIVE_R')=='1':
+        import fast2b_native
+        fast2b_native.install(tree_program)
 
 def fast_trace(self,snapshot,raw,plans):
     """Encode the same v3 fields directly from the frozen dataclasses."""
