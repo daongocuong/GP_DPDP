@@ -1,4 +1,4 @@
-﻿"""Prepare, train and score the I01-I10 F4 mixed-mutation campaign."""
+"""Prepare, train and score the I01-I10 F4 mixed-mutation campaign."""
 import argparse
 import csv
 import json
@@ -58,7 +58,7 @@ def prepare():
     return configs
 
 
-def score(configs):
+def score(configs, result_path=None):
     env = dict(os.environ, GP_DPDP_TEST25_CAMPAIGN=str(OUTPUT))
     env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(E4_NATIVE), env.get("PYTHONPATH")]))
     rows = []
@@ -78,12 +78,13 @@ def score(configs):
             assert result["audit"] == "PASS", (case, variant)
             rows.append(dict(variant=variant, **{field: result[field] for field in e0}))
         print(case, "E0", e0["J"], "E4", e4["J"], flush=True)
-    temporary = OUTPUT / "test_results.tmp"
+    result_path = result_path or OUTPUT / "test_results.csv"
+    temporary = result_path.with_suffix(".tmp")
     with temporary.open("w", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(rows[0]))
         writer.writeheader()
         writer.writerows(rows)
-    temporary.replace(OUTPUT / "test_results.csv")
+    temporary.replace(result_path)
 
 
 def main():

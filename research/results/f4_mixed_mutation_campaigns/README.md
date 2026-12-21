@@ -9,3 +9,10 @@ The launchers in `scripts/` use the Windows research workspace layout, with this
 ```
 
 The I56 launcher uses GP seed 42. The comparison files retain the distinct M10/M15 and Top5 study scopes. Top5 Test25 rankings are retrospective.
+
+## Full I01?I16 mutation comparison
+
+- [I01?I10](I1-I10_M10-M15-M20_r01/) contains 150 configurations and 300 audited E0/E4 rows.
+- [I11?I16](I11-I16_M10-M15-M20_r01/) contains 90 configurations and 180 audited E0/E4 rows.
+
+Each directory includes the campaign matrix, per-seed test results, and Train E0 and Test E0/E4 mean J and sample standard deviation across five seeds. These combined tables include reused audited seed results. The workspace launchers reuse completed audited pairs and pause 40 seconds between instances that require training.
