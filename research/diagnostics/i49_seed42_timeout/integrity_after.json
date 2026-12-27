@@ -1,0 +1,25 @@
+{
+  "checkpoint": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  ],
+  "checkpoint_json": "78ebedcba2ac1dc9d40410c40000d119327ac5167d31cf2e02b6d2503085a255",
+  "evaluations": [
+    83,
+    "53673053c01513ea9bca442ca7b0b049c3b5d15067f3d5f0e5dc328e6a95706f"
+  ],
+  "fitness_count": 83,
+  "integrity": "ok",
+  "positions": [
+    100,
+    "be3193a5761a6e9c61a8819285993db652c3d4c1e5da6b3a410aa5cfe637ccc7"
+  ],
+  "rollout_calls": [
+    220,
+    "d69f604dbfce270c98b21239b691c5ce0b6b07f73d83c289b2ca2c9e2f002a10"
+  ],
+  "run_checkpoints": [
+    1,
+    "4eac0ba3b19a594b62396088fd64fcd84a3ab52df94d7a58670ca3be25876ccc"
+  ]
+}

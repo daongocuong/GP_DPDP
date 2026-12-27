@@ -1,0 +1,7 @@
+Timeout (0:00:10)!
+Thread (most recent call first):
+  File "dataclasses.py", line ??? in replace
+  <invalid frame>
+Timeout (0:00:10)!
+Thread (most recent call first):
+  File "speed.py", line 131 in <genexpr>

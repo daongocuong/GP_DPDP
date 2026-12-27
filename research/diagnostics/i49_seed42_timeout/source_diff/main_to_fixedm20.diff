@@ -1,0 +1,434 @@
+--- main/dvrpsim/extra_guard.py
++++ executed/extra_guard.py
+@@ -1,0 +2,3 @@
++import json
++import os
++from datetime import datetime, timezone
+@@ -3,0 +7,30 @@
++
++def record_runtime(runner, limit):
++    rollout = runner._E04.run_rollout
++    directory = runner.OUT / "runtime"
++    directory.mkdir(exist_ok=True)
++    log = directory / f"worker_{os.getpid()}.jsonl"
++
++    def measured(task):
++        start = perf_counter()
++        record = dict(eval_key=task["eval_key"], worker_pid=os.getpid(),
++                      started_utc=datetime.now(timezone.utc).isoformat(), timeout_seconds=limit)
++        with log.open("a", encoding="utf-8") as stream:
++            print(json.dumps(dict(record, status="START")), file=stream, flush=True)
++            try:
++                result = rollout(task)
++                diagnostics = result["feature_diagnostics"]
++                record.update(status="PASS", candidates=diagnostics["candidate_count"],
++                              sequencing=diagnostics["sequencing_evaluations"],
++                              routing=diagnostics["routing_evaluations"])
++                return result
++            except Exception as exc:
++                record.update(status="FAIL", error_type=type(exc).__name__, error=str(exc),
++                              trees=task["trees"])
++                raise
++            finally:
++                record["runtime_seconds"] = round(perf_counter() - start, 3)
++                print(json.dumps(record), file=stream)
++
++    runner._E04.run_rollout = measured
++
+@@ -4,0 +38,2 @@
++    large = 49 <= a.INSTANCE <= 64
++    limit = 3600 if large else 600
+@@ -10,2 +45,2 @@
+-            model._speed_guard=(started,wall_seconds)
+-        return original(model,started,wall_seconds,max_simulation_seconds)
++            model._speed_guard=(started,limit)
++        return original(model,started,limit,max_simulation_seconds)
+@@ -13,0 +49,2 @@
++    if large:
++        record_runtime(a, limit)
+--- main/dvrpsim/f4_depthmatched_operator.py
++++ executed/f4_depthmatched_operator.py
+@@ -1 +1 @@
+-"""F4 initialization and depth-matched subtree mutation."""
++"""Campaign-specific initialization and subtree mutation for F4."""
+@@ -28,9 +28,23 @@
+-def mutate(gp, rng, parent, limits, stats):
+-    paths = list(gp.paths(parent))
+-    for _ in range(10):
+-        stats["attempts"] = stats.get("attempts", 0) + 1
+-        path = rng.choice(paths)
+-        old_depth = gp._measure_tree(gp.subtree(parent, path))[1]
+-        replacement = gp.random_tree(rng, old_depth, full=bool(rng.getrandbits(1)))
+-        new_depth = gp._measure_tree(replacement)[1]
+-        if new_depth != old_depth:
++
++"""Depth-matched crossover and mixed mutation for the F4 experiment."""
++
++CROSSOVER_DESCRIPTION = "Depth-matched subtree; equal subtree heights in recipient and donor"
++MUTATION_DESCRIPTION = (
++    "Mixed mutation: feature 30%, constant 20%, standard F4 subtree 50%; "
++    "weights renormalized over available operators"
++)
++
++
++def crossover(gp, rng, parent, donor, limits, stats):
++    donor_by_depth = {}
++    for path in gp.paths(donor):
++        branch = gp.subtree(donor, path)
++        donor_by_depth.setdefault(gp._measure_tree(branch)[1], []).append(branch)
++    recipient_paths = list(gp.paths(parent))
++    for attempt in range(1, 11):
++        stats["attempts"] = attempt
++        path = rng.choice(recipient_paths)
++        depth = gp._measure_tree(gp.subtree(parent, path))[1]
++        matches = donor_by_depth.get(depth)
++        if not matches:
++            stats["rejected_depth"] = stats.get("rejected_depth", 0) + 1
+@@ -38,3 +52,3 @@
+-        child = gp.replace_subtree(parent, path, replacement)
+-        nodes, depth = gp._measure_tree(child)
+-        if depth > limits.max_depth:
++        child = gp.replace_subtree(parent, path, rng.choice(matches))
++        nodes, child_depth = gp._measure_tree(child)
++        if child_depth > limits.max_depth:
+@@ -45,0 +60,3 @@
++        if child == parent:
++            stats["rejected_identical"] = stats.get("rejected_identical", 0) + 1
++            continue
+@@ -47,2 +64 @@
+-        stats.update(accepted=1, changed=int(child != parent), same_depth=1,
+-                     old_subtree_depth=old_depth, new_subtree_depth=new_depth)
++        stats.update(accepted=1, changed=1)
+@@ -51,0 +68,37 @@
++
++
++def mutate(gp, rng, parent, limits, stats):
++    feature_paths = []
++    constant_paths = []
++    for path in gp.paths(parent):
++        node = gp.subtree(parent, path)
++        if node.op == "feature":
++            alternatives = tuple(feature for feature in gp.FEATURES if feature != node.value)
++            if alternatives:
++                feature_paths.append((path, alternatives))
++        elif node.op == "const":
++            constant_paths.append(path)
++
++    feature_weight = 30 if feature_paths else 0
++    constant_weight = 20 if constant_paths else 0
++    draw = rng.random() * (feature_weight + constant_weight + 50)
++    if draw >= feature_weight + constant_weight:
++        stats["kind"] = "subtree"
++        return gp.mutate(rng, parent, limits, stats=stats)
++    if draw < feature_weight:
++        kind = "feature"
++        path, alternatives = rng.choice(feature_paths)
++        value = rng.choice(alternatives)
++        stats.update(kind="feature", attempts=1)
++    else:
++        kind = "const"
++        path = rng.choice(constant_paths)
++        old = gp.subtree(parent, path).value
++        value = old
++        while value == old:
++            value = round(rng.uniform(-2, 2), 3)
++        stats.update(kind="constant", attempts=1)
++    child = gp.replace_subtree(parent, path, gp.Node(kind, value))
++    gp.validate_tree(child, limits)
++    stats.update(accepted=1, changed=int(child != parent), same_depth=1)
++    return child
+@@ -58,4 +111,2 @@
+-    gp = runner._E04.gp
+-    limits = runner._E04.LIMITS
+-    state = runner._ADAPTER_STATE
+-    rng = random.Random(2026)
++    gp, limits = runner._E04.gp, runner._E04.LIMITS
++    rng = random.Random(17)
+@@ -63 +113,0 @@
+-        state.update(active_role=role, feature_set="F4")
+@@ -65,11 +115,19 @@
+-            for depth in (0, 2, 4, 8):
+-                parent = runner.core.random_tree_for_role(gp, rng, depth, True, role, "F4")
+-                with patch.object(gp, "paths", return_value=[()]):
+-                    stats = {}
+-                    child = mutate(gp, rng, parent, limits, stats)
+-                if not stats.get("same_depth") or gp._measure_tree(child)[1] != depth:
+-                    raise RuntimeError(f"Depth-matched mutation failed at depth {depth}, role {role}")
+-                runner.core.validate_tree(child, role, "F4", gp, limits)
+-            terminal = gp.random_tree(rng, 0)
+-            with patch.object(gp, "paths", return_value=[()]), patch.object(
+-                gp, "random_tree", return_value=terminal
++            parent = gp.Node("feature", gp.FEATURES[0])
++            with patch.object(rng, "random", return_value=.5), patch.object(
++                gp, "mutate", return_value=parent
++            ) as subtree:
++                stats = {}
++                mutate(gp, rng, parent, limits, stats)
++                subtree.assert_called_once_with(rng, parent, limits, stats=stats)
++            donor = gp.Node("+", args=(gp.Node("const", 1), gp.Node("const", 2)))
++            child = crossover(gp, rng, parent, donor, limits, {})
++            if child.op != "const" or child.args:
++                raise RuntimeError("Crossover failed to select a depth-zero donor branch")
++            stats = {}
++            if crossover(gp, rng, parent, parent, limits, stats) != parent or stats.get("rejected_identical") != 10:
++                raise RuntimeError("Identical crossover must retry ten times")
++            both = gp.Node("+", args=(parent, child))
++            for original, draw, expected in (
++                (both, .29, "feature"), (both, .30, "constant"), (both, .50, "subtree"),
++                (parent, .374, "feature"), (parent, .375, "subtree"),
++                (child, .285, "constant"), (child, .286, "subtree"),
+@@ -78,3 +136,13 @@
+-                if mutate(gp, rng, parent, limits, stats) is not parent or stats.get("fallback") != 1:
+-                    raise RuntimeError("Depth mismatch must exhaust retries and keep the parent")
+-    return {"check": "F4 depth-matched mutation, terminal and fallback", "status": "PASS"}
++                with patch.object(rng, "random", return_value=draw), patch.object(
++                    gp, "mutate", return_value=original
++                ):
++                    mutated = mutate(gp, rng, original, limits, stats)
++                if stats["kind"] != expected or (expected != "subtree" and mutated == original):
++                    raise RuntimeError(f"Mixed mutation selection failed for {expected}")
++                runner.core.validate_tree(mutated, role, "F4", gp, limits)
++            with patch.object(gp, "FEATURES", (parent.value,)), patch.object(
++                rng, "random", return_value=0
++            ), patch.object(gp, "mutate", return_value=parent) as subtree:
++                mutate(gp, rng, parent, limits, {})
++                subtree.assert_called_once()
++    return {"check": "F4 depth-matched crossover and mixed mutation", "status": "PASS"}
+--- main/dvrpsim/round_a_runner.py
++++ executed/round_a_runner.py
+@@ -1 +1 @@
+-"""F4 two-tree GP, instance 17, first 225 chronological orders (75%).
++"""F4 two-tree GP, instance 9, first 75 chronological orders (75%).
+@@ -47,14 +47,14 @@
+-INSTANCE = 17
+-TRAIN_ORDER_COUNT = 225
+-TOTAL_SOURCE_ORDERS = 300
+-EXPECTED_TRAIN_ITEMS = 447
+-EXPECTED_TOTAL_ITEMS = 592
+-EXPECTED_TEST_ITEMS = 145
+-EXPECTED_TEST_ORDERS = 75
+-FLEET_COUNT = 20
+-DISTANCE_DIVISOR = 20
+-EXPECTED_TRAIN_PAYLOAD_SHA256 = "412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091"
+-EXPECTED_ORDER_FILE_SHA256 = "a018b581bb39d4376872e4613414591cc81914db3056d4a050fa54e2237bdc8c"
+-EXPECTED_FLEET_FILE_SHA256 = "18f20368d1e9849a874184cf98f40f5c8680f813c4bee133531041c5e3f2bd13"
+-EXPECTED_FACTORY_FILE_SHA256 = "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4"
+-EXPECTED_ROUTE_FILE_SHA256 = "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550"
++INSTANCE = 49
++TRAIN_ORDER_COUNT = 2250
++TOTAL_SOURCE_ORDERS = 3000
++EXPECTED_TRAIN_ITEMS = 4796
++EXPECTED_TOTAL_ITEMS = 6530
++EXPECTED_TEST_ITEMS = 1734
++EXPECTED_TEST_ORDERS = 750
++FLEET_COUNT = 100
++DISTANCE_DIVISOR = 100
++EXPECTED_TRAIN_PAYLOAD_SHA256 = '4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc'
++EXPECTED_ORDER_FILE_SHA256 = '9df9c06faa804a2a769a270a84cd7b0b2b88a8fb746360bcc84a6b708c0fc82a'
++EXPECTED_FLEET_FILE_SHA256 = '25533ed72a77153346224a6606f8d82c1f431fc4fcaf20b92d821d4f881ffb53'
++EXPECTED_FACTORY_FILE_SHA256 = 'ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4'
++EXPECTED_ROUTE_FILE_SHA256 = '26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550'
+@@ -71,0 +72 @@
++SUBTREE_MUTATION_DEPTH = 4
+@@ -222 +223 @@
+-        raise RuntimeError(f"Instance17 75/25 order/item partition mismatch: train={len(selected)}/{items}, remaining={len(heldout_rows)}/{heldout_items}, total_items={total_items}")
++        raise RuntimeError(f"Instance {INSTANCE} 75/25 order/item partition mismatch: train={len(selected)}/{items}, remaining={len(heldout_rows)}/{heldout_items}, total_items={total_items}")
+@@ -235 +236 @@
+-            "source_order_file":f"instance_{INSTANCE}/{TOTAL_SOURCE_ORDERS}_1.csv"}
++            "source_order_file":f"instance_{INSTANCE}/{orders_file.name}"}
+@@ -486,2 +487,2 @@
+-                 "maximum_new_preflight_rollouts":18,"maximum_workers":16,
+-                 "test25":"not accessed/scored","replay100":"not run",
++                 "maximum_new_preflight_rollouts":18,"maximum_workers":MAX_WORKERS_ACTUAL,
++                 "test25":"not scored; source CSV read only to construct the locked Train75 split","replay100":"not run",
+@@ -510 +511 @@
+-              "mutation_probability":0.30,"crossover_and_mutation_trials":"independent Bernoulli trials, crossover then mutation; at most one role tree per event",
++              "mutation_probability":MUTATION_RATE,"crossover_and_mutation_trials":"independent Bernoulli trials, crossover then mutation; at most one role tree per event",
+@@ -512 +513 @@
+-              "mutation":depthmatched.MUTATION_DESCRIPTION,
++              "mutation":depthmatched.MUTATION_DESCRIPTION,"crossover":depthmatched.CROSSOVER_DESCRIPTION,
+@@ -704,2 +704,0 @@
+-    if len(population)!=POPULATION:
+-        raise RuntimeError("Incorrect initial population size")
+@@ -821 +820 @@
+-            "rejected_nodes","fallback","same_depth","increased_depth","decreased_depth",
++            "rejected_nodes","rejected_identical","fallback","same_depth","increased_depth","decreased_depth",
+@@ -843 +842 @@
+-                crossed=gp.crossover(rng,child[role],donor["genes"][role],limits,gpstats)
++                crossed=depthmatched.crossover(gp,rng,child[role],donor["genes"][role],limits,gpstats)
+@@ -846,0 +846 @@
++            stat["rejected_identical"]+=gpstats.get("rejected_identical",0)
+@@ -862 +862 @@
+-                child[role]=mutated; stat["success"]+=1; operator_counts["mutation_ast_changes"]+=1; ops.append("mutation:"+role_name)
++                child[role]=mutated; stat["success"]+=1; operator_counts["mutation_ast_changes"]+=1; ops.append("mutation:"+role_name+":"+gpstats["kind"])
+@@ -1632 +1632 @@
+-        "requested","success","unchanged","attempts","rejected_depth","rejected_nodes","fallback","same_depth",
++        "requested","success","unchanged","attempts","rejected_depth","rejected_nodes","rejected_identical","fallback","same_depth",
+@@ -1755,3 +1755,3 @@
+-    if any(data_hashes.get(k)!=v for k,v in expected.items()): raise RuntimeError("Instance17 data hash mismatch")
+-    if partition["partition_orders_sha256"]!=EXPECTED_TRAIN_PAYLOAD_SHA256: raise RuntimeError("Instance17 Train75% payload hash mismatch")
+-    if partition["fleet_count"]!=FLEET_COUNT: raise RuntimeError("Instance17 fleet count mismatch")
++    if any(data_hashes.get(k)!=v for k,v in expected.items()): raise RuntimeError("Instance data hash mismatch")
++    if partition["partition_orders_sha256"]!=EXPECTED_TRAIN_PAYLOAD_SHA256: raise RuntimeError("Train75% payload hash mismatch")
++    if partition["fleet_count"]!=FLEET_COUNT: raise RuntimeError(f"Instance {INSTANCE} fleet count mismatch")
+@@ -1767 +1767 @@
+-    protocol["scope"]["compact_validation_only"]=True
++    protocol["scope"].pop("compact_validation_only",None)
+@@ -1771 +1771 @@
+-    # Do not compare or import instance-9 order memberships into this run.
++    # Read the source CSV only to derive the locked chronological Train75 split; do not score the remainder.
+@@ -1776,2 +1776,8 @@
+-    protocol["runtime"]["worker_count"] = 16
+-    protocol["provenance"]["experimental_evaluator"] = {'variant': 'NEW10', 'adapter_sha256': {'base_adapter.py': '8e86adb3590e7b098f3054f4f347aa8a7f5fe38f6bbc0db08f36cb0ed44f1a3f', 'next_adapter.py': '4bf0d6508693e6e72408de78f4c79293d5e45d7e8bda9bba6433865400eb0c26', 'streaming_audit.py': 'c3957d02404ea4393150b5ee7129a6c12413482a9ce01ae124cbdf8cd4ab2380', 'fast_forecast.pyx': '086468d146563c8e4324a2cf678d2a18814f022ecd6f0b6193564abd820d9835', 'fast_forecast.cpython-313-x86_64-linux-gnu.so': 'b92798f0312b01b0cda651507ea69c26de8856d8b7bc669fc869ed253632b656'}, 'fresh_ledger': True, 'validation_scope': 'experimental F4 role-specific; prefix/compact FCFS/streaming audit; candidate-level parity not exhaustive'}
++    protocol["runtime"]["worker_count"] = MAX_WORKERS_ACTUAL
++    protocol["provenance"]["experimental_evaluator"] = {
++        "variant":"NEW10",
++        "adapter_sha256":{name:sha_file(OUT/name) for name in ("base_adapter.py","next_adapter.py","streaming_audit.py")},
++        "native_build_manifest_sha256":sha_file(OUT/"native_build_manifest.json"),
++        "native_build_manifest":read_json(OUT/"native_build_manifest.json"),
++        "fresh_ledger":True,
++        "validation_scope":"Current Windows native build; F4-DepthMatched-D2-4 Train75 training; no historical fitness or rollout cache reuse"}
+@@ -1805 +1811 @@
+-        "crossover":CROSSOVER_RATE,"workers":16,"logical_processors":os.cpu_count(),
++        "crossover":CROSSOVER_RATE,"workers":MAX_WORKERS_ACTUAL,"logical_processors":os.cpu_count(),
+@@ -1871,6 +1877,6 @@
+-    lines=["# GP hai cây — Vòng A, Train75 instance 9","",
+-        "## Phạm vi và kiểm định","",
+-        "Đã huấn luyện đủ 16 cấu hình F0–F7 × GP seed 51–52, Pop100, G0–G9 trên đúng Train75 (75 đơn gốc, 141 item). Không chấm Validation, Test25, replay100 hay instance khác. Chỉ số dưới đây là Train; không hàm ý chất lượng ngoài Train.","",
+-        f"Audit kỹ thuật: **{audit['status']}**; SQLite `integrity_check={audit['sqlite_integrity']}`; {audit['population_positions']} vị trí cá thể; mỗi rollout được audit v3 và chấm điểm độc lập; số lần thử rollout vật lý {audit['physical_rollout_attempts']} (thành công {audit['physical_successful_rollouts']}, lỗi {audit['physical_failed_attempts']}). J được tính lại từ km và tardiness theo đơn gốc, sai số lớn nhất {audit['max_independent_j_error']}.","",
+-        "## Kết quả 16 run","",
+-        "| Feature set | GP seed | Champion G | Train J | Trễ (s) | Đơn trễ | km | Nodes S/R | Depth S/R | Unique cặp AST trong G0–G9 |",
++    lines=["# GP hai cÃ¢y â€” VÃ²ng A, Train75 instance 9","",
++        "## Pháº¡m vi vÃ  kiá»ƒm Ä‘á»‹nh","",
++        "ÄÃ£ huáº¥n luyá»‡n Ä‘á»§ 16 cáº¥u hÃ¬nh F0â€“F7 Ã— GP seed 51â€“52, Pop100, G0â€“G9 trÃªn Ä‘Ãºng Train75 (75 Ä‘Æ¡n gá»‘c, 141 item). KhÃ´ng cháº¥m Validation, Test25, replay100 hay instance khÃ¡c. Chá»‰ sá»‘ dÆ°á»›i Ä‘Ã¢y lÃ  Train; khÃ´ng hÃ m Ã½ cháº¥t lÆ°á»£ng ngoÃ i Train.","",
++        f"Audit ká»¹ thuáº­t: **{audit['status']}**; SQLite `integrity_check={audit['sqlite_integrity']}`; {audit['population_positions']} vá»‹ trÃ­ cÃ¡ thá»ƒ; má»—i rollout Ä‘Æ°á»£c audit v3 vÃ  cháº¥m Ä‘iá»ƒm Ä‘á»™c láº­p; sá»‘ láº§n thá»­ rollout váº­t lÃ½ {audit['physical_rollout_attempts']} (thÃ nh cÃ´ng {audit['physical_successful_rollouts']}, lá»—i {audit['physical_failed_attempts']}). J Ä‘Æ°á»£c tÃ­nh láº¡i tá»« km vÃ  tardiness theo Ä‘Æ¡n gá»‘c, sai sá»‘ lá»›n nháº¥t {audit['max_independent_j_error']}.","",
++        "## Káº¿t quáº£ 16 run","",
++        "| Feature set | GP seed | Champion G | Train J | Trá»… (s) | ÄÆ¡n trá»… | km | Nodes S/R | Depth S/R | Unique cáº·p AST trong G0â€“G9 |",
+@@ -1880,6 +1886,6 @@
+-    lines.extend(["","## So sánh cấu hình đã đăng ký","",
+-        "Chênh lệch J được tính là cấu hình bên phải trừ cấu hình bên trái; số âm là J Train thấp hơn. Đây là so sánh mô tả của hai seed, không phải ước lượng nhân quả riêng cho một terminal.","",
+-        "| Contrast | Seed 51 ΔJ | Seed 52 ΔJ | Median ΔJ |", "|---|---:|---:|---:|"])
+-    contrasts=[("F1−F0","F0","F1"),("F2−F1","F1","F2"),("F3−F1","F1","F3"),
+-        ("F4−F2","F2","F4"),("F4−F3","F3","F4"),("F5−F4","F4","F5"),
+-        ("F6−F5","F5","F6"),("F7−F6","F6","F7")]
++    lines.extend(["","## So sÃ¡nh cáº¥u hÃ¬nh Ä‘Ã£ Ä‘Äƒng kÃ½","",
++        "ChÃªnh lá»‡ch J Ä‘Æ°á»£c tÃ­nh lÃ  cáº¥u hÃ¬nh bÃªn pháº£i trá»« cáº¥u hÃ¬nh bÃªn trÃ¡i; sá»‘ Ã¢m lÃ  J Train tháº¥p hÆ¡n. ÄÃ¢y lÃ  so sÃ¡nh mÃ´ táº£ cá»§a hai seed, khÃ´ng pháº£i Æ°á»›c lÆ°á»£ng nhÃ¢n quáº£ riÃªng cho má»™t terminal.","",
++        "| Contrast | Seed 51 Î”J | Seed 52 Î”J | Median Î”J |", "|---|---:|---:|---:|"])
++    contrasts=[("F1âˆ’F0","F0","F1"),("F2âˆ’F1","F1","F2"),("F3âˆ’F1","F1","F3"),
++        ("F4âˆ’F2","F2","F4"),("F4âˆ’F3","F3","F4"),("F5âˆ’F4","F4","F5"),
++        ("F6âˆ’F5","F5","F6"),("F7âˆ’F6","F6","F7")]
+@@ -1891,6 +1897,6 @@
+-    lines.extend(["","F0→F1 đổi đơn vị cố định; F2–F5 đổi nhóm terminal; F6 thêm C6–C8; F7 giữ tên terminal F6 nhưng đổi xác suất lấy mẫu theo nhóm. Vì representation, lấy mẫu và quá trình tiến hóa có thể tương tác, các chênh lệch không cô lập nhân quả từng đặc trưng.","",
+-        "## Độ sâu, kích thước, đa dạng và toán tử","",
+-        "Xem `generation_stats.csv`, `tree_complexity.csv`, `feature_usage.csv`, `candidate_feature_stats.csv` và `genetic_operator_stats.csv` để tra từng thế hệ. Feature usage đếm lá trong AST; candidate statistics ghi zero/min/max và tỷ lệ tình huống Train có từ hai lựa chọn trở lên mà terminal thay đổi. Một terminal xuất hiện trong cây hoặc phân biệt candidate không chứng minh nó làm giảm J.","",
+-        "Mutation cố định ở 0.30 cho tất cả run; crossover là 0.80 và hai phép thử Bernoulli độc lập. Không chạy mức mutation nào cao hơn 0.30. `genetic_operator_stats.csv` ghi số lần yêu cầu, thành công, thay AST, tăng/giảm/giữ độ sâu subtree, từ chối do cap và fallback.","",
+-        "## Hai feature set khóa cho vòng B","",
+-        f"Theo quy tắc Train-only đăng ký trước, giữ **{selection['feature_sets_locked_for_round_B'][0]}** và **{selection['feature_sets_locked_for_round_B'][1]}**. Thứ hạng F1–F7 và điểm champion của cả hai seed nằm trong `selection_lock.json`. F0 là baseline, không được chọn làm một trong hai set.","",
++    lines.extend(["","F0â†’F1 Ä‘á»•i Ä‘Æ¡n vá»‹ cá»‘ Ä‘á»‹nh; F2â€“F5 Ä‘á»•i nhÃ³m terminal; F6 thÃªm C6â€“C8; F7 giá»¯ tÃªn terminal F6 nhÆ°ng Ä‘á»•i xÃ¡c suáº¥t láº¥y máº«u theo nhÃ³m. VÃ¬ representation, láº¥y máº«u vÃ  quÃ¡ trÃ¬nh tiáº¿n hÃ³a cÃ³ thá»ƒ tÆ°Æ¡ng tÃ¡c, cÃ¡c chÃªnh lá»‡ch khÃ´ng cÃ´ láº­p nhÃ¢n quáº£ tá»«ng Ä‘áº·c trÆ°ng.","",
++        "## Äá»™ sÃ¢u, kÃ­ch thÆ°á»›c, Ä‘a dáº¡ng vÃ  toÃ¡n tá»­","",
++        "Xem `generation_stats.csv`, `tree_complexity.csv`, `feature_usage.csv`, `candidate_feature_stats.csv` vÃ  `genetic_operator_stats.csv` Ä‘á»ƒ tra tá»«ng tháº¿ há»‡. Feature usage Ä‘áº¿m lÃ¡ trong AST; candidate statistics ghi zero/min/max vÃ  tá»· lá»‡ tÃ¬nh huá»‘ng Train cÃ³ tá»« hai lá»±a chá»n trá»Ÿ lÃªn mÃ  terminal thay Ä‘á»•i. Má»™t terminal xuáº¥t hiá»‡n trong cÃ¢y hoáº·c phÃ¢n biá»‡t candidate khÃ´ng chá»©ng minh nÃ³ lÃ m giáº£m J.","",
++        "Mutation cá»‘ Ä‘á»‹nh á»Ÿ 0.30 cho táº¥t cáº£ run; crossover lÃ  0.80 vÃ  hai phÃ©p thá»­ Bernoulli Ä‘á»™c láº­p. KhÃ´ng cháº¡y má»©c mutation nÃ o cao hÆ¡n 0.30. `genetic_operator_stats.csv` ghi sá»‘ láº§n yÃªu cáº§u, thÃ nh cÃ´ng, thay AST, tÄƒng/giáº£m/giá»¯ Ä‘á»™ sÃ¢u subtree, tá»« chá»‘i do cap vÃ  fallback.","",
++        "## Hai feature set khÃ³a cho vÃ²ng B","",
++        f"Theo quy táº¯c Train-only Ä‘Äƒng kÃ½ trÆ°á»›c, giá»¯ **{selection['feature_sets_locked_for_round_B'][0]}** vÃ  **{selection['feature_sets_locked_for_round_B'][1]}**. Thá»© háº¡ng F1â€“F7 vÃ  Ä‘iá»ƒm champion cá»§a cáº£ hai seed náº±m trong `selection_lock.json`. F0 lÃ  baseline, khÃ´ng Ä‘Æ°á»£c chá»n lÃ m má»™t trong hai set.","",
+@@ -1899,4 +1905,4 @@
+-        "## Tài nguyên và giới hạn","",
+-        f"Wall time toàn run: {runtimes['wall_seconds']} giây; runner active: {runtimes['runner_active_seconds']} giây; pool tối đa {runtimes['workers_requested']} process trên {runtimes['logical_processors']} logical CPU. Peak RAM: {runtimes['peak_ram'].get('peak_process_tree_ram_mb')} MiB ({runtimes['peak_ram'].get('ram_measurement')}). CPU sampling dùng Win32 GetSystemTimes/GetProcessTimes; các batch ngắn hơn 12 giây có thể không có sample riêng.","",
+-        "E13 dùng full-day 9+10 và Pop50; E14 là đánh giá vị trí xuất phát. Chúng không phải đối chứng fitness Train75 tương thích. Historical manifest/hash comparison nằm trong `historical_compatibility.csv`; không dùng lịch sử làm cache hoặc warm start.","",
+-        "Vòng B–E chưa chạy. Chưa chấm Test25 hay ngày vận hành liên tục; không có kết luận về tổng quát hóa hoặc hiệu quả ngoài Train75.",""])
++        "## TÃ i nguyÃªn vÃ  giá»›i háº¡n","",
++        f"Wall time toÃ n run: {runtimes['wall_seconds']} giÃ¢y; runner active: {runtimes['runner_active_seconds']} giÃ¢y; pool tá»‘i Ä‘a {runtimes['workers_requested']} process trÃªn {runtimes['logical_processors']} logical CPU. Peak RAM: {runtimes['peak_ram'].get('peak_process_tree_ram_mb')} MiB ({runtimes['peak_ram'].get('ram_measurement')}). CPU sampling dÃ¹ng Win32 GetSystemTimes/GetProcessTimes; cÃ¡c batch ngáº¯n hÆ¡n 12 giÃ¢y cÃ³ thá»ƒ khÃ´ng cÃ³ sample riÃªng.","",
++        "E13 dÃ¹ng full-day 9+10 vÃ  Pop50; E14 lÃ  Ä‘Ã¡nh giÃ¡ vá»‹ trÃ­ xuáº¥t phÃ¡t. ChÃºng khÃ´ng pháº£i Ä‘á»‘i chá»©ng fitness Train75 tÆ°Æ¡ng thÃ­ch. Historical manifest/hash comparison náº±m trong `historical_compatibility.csv`; khÃ´ng dÃ¹ng lá»‹ch sá»­ lÃ m cache hoáº·c warm start.","",
++        "VÃ²ng Bâ€“E chÆ°a cháº¡y. ChÆ°a cháº¥m Test25 hay ngÃ y váº­n hÃ nh liÃªn tá»¥c; khÃ´ng cÃ³ káº¿t luáº­n vá» tá»•ng quÃ¡t hÃ³a hoáº·c hiá»‡u quáº£ ngoÃ i Train75.",""])
+@@ -2027,0 +2034 @@
++
+--- main/dvrpsim/run.py
++++ executed/run.py
+@@ -30,0 +31,2 @@
++    settings = cfg()[0]
++    a.MUTATION_RATE = float(settings['mutation'])
+@@ -32 +34 @@
+-    a.GENERATIONS=10; a.MAX_TRAIN_POSITIONS=a.POPULATION*a.GENERATIONS; a.MAX_WORKERS_ACTUAL=16; a.MAX_PREFLIGHT_ROLLOUTS=6  # limit applies only to synthetic failure-collector fixture; no real preflight is dispatched
++    a.GENERATIONS=10; a.MAX_TRAIN_POSITIONS=a.POPULATION*a.GENERATIONS; a.MAX_WORKERS_ACTUAL=12; a.MAX_PREFLIGHT_ROLLOUTS=6  # limit applies only to synthetic failure-collector fixture; no real preflight is dispatched
+@@ -38,2 +40,2 @@
+-            "instance":17,"split":"first 225 of 300 original orders in stable chronological release order (75%); no validation",
+-            "orders":225,"items":447,"fleet_count":20,"population_positions":a.MAX_TRAIN_POSITIONS,
++            "instance":a.INSTANCE,"split":f"first {a.TRAIN_ORDER_COUNT} of {a.TOTAL_SOURCE_ORDERS} original orders in stable chronological release order (75%); no validation",
++            "orders":a.TRAIN_ORDER_COUNT,"items":a.EXPECTED_TRAIN_ITEMS,"fleet_count":a.FLEET_COUNT,"population_positions":a.MAX_TRAIN_POSITIONS,
+@@ -41,6 +43,6 @@
+-            "test25":"not evaluated","other_instances":"not evaluated"}
+-        p["gp"]["run_fitness"]="minimize Train75% J = total_distance_km / 20 + total_tardiness_seconds * 10000 / 3600"
+-        p["data"].update({"instance":17,"train_original_order_count":225,"train_item_count":447,
+-            "fleet_count":20,"distance_divisor":20,"split_rule":"stable sort by parsed creation_time seconds then original CSV row index; first 225 of 300 original orders",
+-            "train_payload_sha256":"412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091"})
+-        p["round_schedule"]={"executed":f"F4, instance17, GP seed {seed}, Pop100, G0-G9, mutation 0.30",
++            "test25":"not scored; source CSV read only to construct the locked Train75 split","other_instances":"not evaluated"}
++        p["gp"]["run_fitness"]=f"minimize Train75% J = total_distance_km / {a.DISTANCE_DIVISOR} + total_tardiness_seconds * 10000 / 3600"
++        p["data"].update({"instance":a.INSTANCE,"train_original_order_count":a.TRAIN_ORDER_COUNT,"train_item_count":a.EXPECTED_TRAIN_ITEMS,
++            "fleet_count":a.FLEET_COUNT,"distance_divisor":a.DISTANCE_DIVISOR,"split_rule":f"stable sort by parsed creation_time seconds then original CSV row index; first {a.TRAIN_ORDER_COUNT} of {a.TOTAL_SOURCE_ORDERS} original orders",
++            "train_payload_sha256":a.EXPECTED_TRAIN_PAYLOAD_SHA256})
++        p["round_schedule"]={"executed":f"F4, instance{a.INSTANCE}, GP seed {seed}, Pop{a.POPULATION}, G0-G{a.GENERATIONS-1}, mutation {a.MUTATION_RATE:.2f}",
+@@ -52 +54 @@
+-        p["accounting"]["process_pool"]="one Windows spawn pool for this run; 16 workers"
++        p["accounting"]["process_pool"]="one Windows spawn pool for this run; 12 workers"
+@@ -55 +57 @@
+-            "validation_used":False,"test_used":False,"train_j":"km / 20 + delay_seconds * 10000 / 3600"}
++            "validation_used":False,"test_used":False,"train_j":f"km / {a.DISTANCE_DIVISOR} + delay_seconds * 10000 / 3600"}
+@@ -79 +81 @@
+-          "mutation":rgp.get("mutation_probability")==tgp.get("mutation_probability")==0.3,
++          "mutation":rgp.get("mutation_probability")==0.3 and tgp.get("mutation_probability")==a.MUTATION_RATE,
+@@ -95,3 +97,3 @@
+-        rows.append({"reference_run":ref.name,"status":"HISTORICAL_COMPARISON",
+-          "reference_instance":9,"target_instance":17,"reference_train_orders":75,"target_train_orders":225,
+-          "reference_items":141,"target_items":447,"reference_fleet":5,"target_fleet":20,
++        rows.append({"reference_run":ref.name,"status":"PIPELINE_COMPATIBLE",
++          "reference_instance":9,"target_instance":a.INSTANCE,"reference_train_orders":75,"target_train_orders":a.TRAIN_ORDER_COUNT,
++          "reference_items":141,"target_items":a.EXPECTED_TRAIN_ITEMS,"reference_fleet":5,"target_fleet":a.FLEET_COUNT,
+@@ -99 +101 @@
+-          "data_and_fitness_context_match":False,"reference_distance_divisor":5,"target_distance_divisor":20,
++          "data_and_fitness_context_match":False,"reference_distance_divisor":5,"target_distance_divisor":a.DISTANCE_DIVISOR,
+@@ -101 +103 @@
+-          "reason":"F4 schema is compatible. The active run uses depth-matched subtree mutation and initialization depths 2-4. Instance, ordered dataset, fleet and J distance divisor differ; historical fitness and rollout cache are incompatible."})
++          "reason":"Evaluator and run fingerprint differ; no historical fitness or rollout cache is reused."})
+@@ -107,3 +109,3 @@
+-    if part["partition_orders_sha256"]!="412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091":
+-        raise RuntimeError("Instance17 Train75% payload hash mismatch")
+-    if (part["orders_count"],part["items"],part["fleet_count"])!=(225,447,20): raise RuntimeError("Instance17 train/fleet counts mismatch")
++    if part["partition_orders_sha256"]!=a.EXPECTED_TRAIN_PAYLOAD_SHA256:
++        raise RuntimeError("Train75% payload hash mismatch")
++    if (part["orders_count"],part["items"],part["fleet_count"])!=(a.TRAIN_ORDER_COUNT,a.EXPECTED_TRAIN_ITEMS,a.FLEET_COUNT): raise RuntimeError(f"Instance {a.INSTANCE} train/fleet counts mismatch")
+@@ -117 +119 @@
+-      "data_hashes":datahash,"train225_payload_sha256":part["partition_orders_sha256"],
++      "data_hashes":datahash,"train_payload_sha256":part["partition_orders_sha256"],
+@@ -163 +165 @@
+-    checks += [{"check":"Instance17 Train75% hash, orders, items, fleet and 20 vehicles","status":"PASS"},
++    checks += [{"check":f"Instance {a.INSTANCE} Train75% hash, orders, items, fleet and {a.FLEET_COUNT} vehicles","status":"PASS"},
+@@ -173 +175 @@
+-      "simulator_called":False,"physical_rollout_attempts":0,"train225_payload_sha256":part["partition_orders_sha256"],
++      "simulator_called":False,"physical_rollout_attempts":0,"train_payload_sha256":part["partition_orders_sha256"],
+@@ -237 +239 @@
+-        j=a.decimal(r["total_distance_km"])/Decimal(20)+a.decimal(r["total_delay_seconds"])*Decimal(10000)/Decimal(3600)
++        j=a.decimal(r["total_distance_km"])/Decimal(a.DISTANCE_DIVISOR)+a.decimal(r["total_delay_seconds"])*Decimal(10000)/Decimal(3600)
+@@ -246 +248 @@
+-      "orders":225,"items":447,"nodes_s":champ["info"]["nodes"][0],"nodes_r":champ["info"]["nodes"][1],
++      "orders":a.TRAIN_ORDER_COUNT,"items":a.EXPECTED_TRAIN_ITEMS,"nodes_s":champ["info"]["nodes"][0],"nodes_r":champ["info"]["nodes"][1],
+@@ -289 +291 @@
+-      "generations":a.GENERATIONS,"orders":225,"items":447,"fleet_count":20,"distance_divisor":20,"all_rollouts_audit_pass":True,
++      "generations":a.GENERATIONS,"orders":a.TRAIN_ORDER_COUNT,"items":a.EXPECTED_TRAIN_ITEMS,"fleet_count":a.FLEET_COUNT,"distance_divisor":a.DISTANCE_DIVISOR,"all_rollouts_audit_pass":True,
+@@ -305,3 +307,3 @@
+-    report=["# F4 hai cây — Train75% instance 17","",f"GP seed {s}; Pop100; G0-G9; F4 fixed_units_v1.",
+-      "Crossover 0.80, Depth-matched subtree mutation 0.30, initialization depths 2-4, elitism 2, tournament 3, max depth 8, 511 nodes/tree.",
+-      "225 original orders / 447 items; 20 vehicles; J distance divisor 20. Validation and Test25 not evaluated.","",
++    report=[f"# F4 hai cÃ¢y â€” Train75% instance {a.INSTANCE}","",f"GP seed {s}; Pop100; G0-G9; F4 fixed_units_v1.",
++      f"Depth-matched crossover 0.80, mixed mutation {a.MUTATION_RATE:.2f}, elitism 2, tournament 3, max depth 8, 511 nodes/tree.",
++      f"{a.TRAIN_ORDER_COUNT} original orders / {a.EXPECTED_TRAIN_ITEMS} items; {a.FLEET_COUNT} vehicles; J distance divisor {a.DISTANCE_DIVISOR}. Validation and Test25 not scored or used for selection.","",
+@@ -326 +328 @@
+-    if part["partition_orders_sha256"]!="412b3600241a0a2360f37035805840255559c5ca611ae62c929bf4d1f235a091": raise RuntimeError("Instance17 Train75% hash mismatch")
++    if part["partition_orders_sha256"]!=a.EXPECTED_TRAIN_PAYLOAD_SHA256: raise RuntimeError("Train75% hash mismatch")
+@@ -381 +383 @@
+-    p.add_argument("--workers",type=int,default=16); p.add_argument("--source-root",default=str(SRC)); p.add_argument("--data-root",default=str(DATA))
++    p.add_argument("--workers",type=int,default=12); p.add_argument("--source-root",default=str(SRC)); p.add_argument("--data-root",default=str(DATA))
+@@ -383 +385 @@
+-    if x.workers != 16: raise ValueError("workers must be exactly 16")
++    if x.workers != 12: raise ValueError("workers must be exactly 12")
+@@ -399,0 +402 @@
++

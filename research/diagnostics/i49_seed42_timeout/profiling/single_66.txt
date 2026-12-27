@@ -1,0 +1,633 @@
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "gp2t_core.py", line 544 in _record_set_variation
+  File "speed.py", line 169 in generate
+  File "replay.py", line 160 in measured
+  File "dpdp_insertion.py", line 376 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "dpdp_insertion.py", line 372 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "gp2t_core.py", line 508 in _record_terminal_values
+  File "speed.py", line 165 in generate
+  File "replay.py", line 160 in measured
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "next_adapter.py", line 214 in <genexpr>
+  File "next_adapter.py", line 214 in compact_metrics
+  File "replay.py", line 85 in measure
+  File "speed.py", line 21 in materialize
+  File "speed.py", line 23 in __getitem__
+  File "speed.py", line 133 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "speed.py", line 70 in node
+  File "speed.py", line 92 in encode
+  File "replay.py", line 85 in measure
+  File "speed.py", line 135 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "speed.py", line 66 in encode
+  File "replay.py", line 85 in measure
+  File "speed.py", line 135 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "dpdp_feasibility.py", line 84 in _item_quantities
+  File "<running_load>", line 35 in _validate
+  File "dpdp_feasibility.py", line 62 in validate
+  File "dpdp_insertion.py", line 156 in check
+  File "base_adapter.py", line 88 in check
+  File "replay.py", line 85 in measure
+  File "dpdp_insertion.py", line 403 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 172 in measured
+  <invalid frame>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "<running_load>", line 129 in _validate
+  File "dpdp_feasibility.py", line 62 in validate
+  File "dpdp_insertion.py", line 156 in check
+  File "base_adapter.py", line 88 in check
+  File "replay.py", line 85 in measure
+  File "run_dpdp_insertion.py", line 87 in guard_raw_decision
+  File "run_dpdp_insertion.py", line 176 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "next_adapter.py", line 198 in forecast
+  File "next_adapter.py", line 208 in compact_metrics
+  File "replay.py", line 85 in measure
+  File "speed.py", line 21 in materialize
+  File "speed.py", line 23 in __getitem__
+  File "speed.py", line 133 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "gp2t_core.py", line 159 in role_scope
+  <invalid frame>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 107 in snapshot
+  File "dpdp_insertion.py", line 330 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "next_adapter.py", line 213 in compact_metrics
+  File "replay.py", line 85 in measure
+  File "speed.py", line 21 in materialize
+  File "speed.py", line 23 in __getitem__
+  File "speed.py", line 133 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 85 in measure
+  File "next_adapter.py", line 215 in compact_metrics
+  File "replay.py", line 85 in measure
+  File "speed.py", line 21 in materialize
+  File "speed.py", line 23 in __getitem__
+  File "speed.py", line 133 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "dpdp_contract.py", line 175 in record
+  File "run_dpdp_insertion.py", line 90 in guard_raw_decision
+  File "run_dpdp_insertion.py", line 176 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "speed.py", line 70 in node
+  File "speed.py", line 94 in encode
+  File "replay.py", line 85 in measure
+  File "speed.py", line 135 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "__init__", line ??? in __init__
+  <invalid frame>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "dpdp_feasibility.py", line 83 in _item_quantities
+  File "<running_load>", line 35 in _validate
+  File "dpdp_feasibility.py", line 62 in validate
+  File "dpdp_insertion.py", line 156 in check
+  File "base_adapter.py", line 88 in check
+  File "replay.py", line 85 in measure
+  File "dpdp_insertion.py", line 331 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "replay.py", line 134 in batch
+  File "speed.py", line 136 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "dpdp_insertion.py", line 372 in <genexpr>
+  File "dpdp_insertion.py", line 372 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "next_adapter.py", line 216 in compact_metrics
+  File "replay.py", line 85 in measure
+  File "speed.py", line 21 in materialize
+  File "speed.py", line 23 in __getitem__
+  File "speed.py", line 133 in generate
+  File "replay.py", line 158 in measured
+  File "dpdp_insertion.py", line 365 in decide
+  File "speed.py", line 216 in decide
+  File "run_dpdp_insertion.py", line 167 in routing_callback
+  File "hold.py", line 61 in routing
+  File "replay.py", line 197 in decision
+  File "model.py", line 298 in _routing
+  File "events.py", line 399 in _resume
+  File "core.py", line 198 in step
+  File "run_dpdp_insertion.py", line 262 in step_simulation_event
+  File "extra_guard.py", line 46 in instrument
+  File "replay.py", line 187 in step
+  File "round_a_runner.py", line 277 in guarded_step
+  File "e04_support.py", line 564 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "<frozen ntpath>", line ??? in normcase
+  <invalid frame>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "<hold-replay>", line 113 in audit
+  File "replay.py", line 85 in measure
+  File "e04_support.py", line 569 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
+Timeout (0:00:01)!
+Thread (most recent call first):
+  File "csv.py", line 186 in __next__
+  File "verify_dpdp_score.py", line 59 in csv_rows
+  File "verify_dpdp_score.py", line 119 in verify
+  File "replay.py", line 85 in measure
+  File "e04_support.py", line 571 in run_rollout
+  File "round_a_runner.py", line 301 in rollout
+  File "round_a_runner.py", line 358 in worker_rollout
+  File "replay.py", line 235 in profile
+  File "replay.py", line 291 in <module>
