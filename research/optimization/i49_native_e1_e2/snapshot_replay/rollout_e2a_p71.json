@@ -1,0 +1,20 @@
+{
+  "J_recalculated": "2292866.716",
+  "J_reported": "2292866.716",
+  "audit_status": "PASS",
+  "decision_signature_sha256": "839a260ec2bc5cdcc2a0b7541b852e325615c86a8df03bd4331ed86e07e3ceec",
+  "distance_km": "11671.6",
+  "elapsed_seconds": 47.289243600011105,
+  "eval_key": "fbd3e6323d7a20aeab3e8e5d3276834ee34507f7b30a2e2cd714195300c34482",
+  "late_orders": 559,
+  "native_backend": {
+    "f4batch_sha256": "44a4548f9f26120aa6f4b766b9b2ff5998490b0179554953c707038fb327380d",
+    "fast_forecast_sha256": "20ec6ee123fd56cffffb499472ab6c033226d527d463d537052e10a6d58d6904",
+    "hold_protocol": "experimental-fixed-tail-v1",
+    "module_dir": "D:\\LA\\opt49_build\\runtime_e2a_final"
+  },
+  "position": 71,
+  "status": "PASS",
+  "tardiness_seconds": "825390.0",
+  "variant": "E2A-final"
+}

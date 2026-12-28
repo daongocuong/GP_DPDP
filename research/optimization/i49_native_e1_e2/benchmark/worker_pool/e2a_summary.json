@@ -1,0 +1,27 @@
+{
+  "variant": "E2A-final-12worker",
+  "workers": 12,
+  "fixture": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\snapshot_replay\\snapshots\\p41\\position_41_group_1357.json.gz",
+  "wall_seconds": 1.0054770999995526,
+  "worker_batch_median_seconds": 0.09977209998760372,
+  "worker_batch_samples_seconds": [
+    0.08911239998997189,
+    0.12037459999555722,
+    0.08545469999080524,
+    0.1194649999961257,
+    0.0962901999882888,
+    0.11101819999748841,
+    0.11337529998854734,
+    0.07827190001262352,
+    0.11899529999936931,
+    0.08708359999582171,
+    0.07904789998428896,
+    0.09977209998760372
+  ],
+  "total_feasible_candidate_evaluations": 988668,
+  "candidate_throughput_per_second": 983282.4636189525,
+  "aggregate_worker_cpu_seconds": 8.828125,
+  "sum_of_per_process_peak_working_sets_mb": 1202.059,
+  "max_per_process_peak_working_set_mb": 100.664,
+  "note": "12 independent processes replay the same immutable snapshot; no training or ledger access"
+}

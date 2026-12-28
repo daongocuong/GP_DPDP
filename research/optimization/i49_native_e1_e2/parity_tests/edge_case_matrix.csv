@@ -1,0 +1,13 @@
+edge_case,status_and_evidence,fixture_or_artifact
+repeated visits to a factory,"PASS: captured real route state; P41 g1357 has 2,473 repeated visits; E0/E2 candidate and group parity exact",P41 g1357 snapshot
+"route longer than 1,000 stops","PASS: P41 route maximum 1,486; E0/E2 parity exact",P41 g1357 snapshot
+locked destination/visits,PASS: mode=4 present; E0/E2 parity exact,P41 g1357 snapshot
+current service in progress,PASS: mode=1 present; E0/E2 parity exact,P41 g1357 snapshot
+route coalescing changes stop structure,"PARTIAL: coalescing ran 47,276 times; a controlled stop-count-change case was not isolated",P41 g1357 E1 profile and snapshot
+no port waiting,PASS: E1 actual_port_wait_events=0; E2-A enabled only with exact no-queue proof,P41 g1357 E1 profile
+single factory with one port,NOT RUN: no targeted synthetic fixture,
+multiple vehicles with simultaneous arrival,NOT RUN: not isolated as a controlled fixture,
+pickup and delivery at the same factory,NOT RUN: all 18 captured group contexts have distinct pickup/delivery factories,18 snapshot contexts
+multiple tied candidates,NOT RUN: no targeted tie fixture or tie-specific assertion,
+cross-vehicle port contention and propagation,NOT RUN: captured P41/P38 profiles had zero actual waits,P41 g1357 and P38 g611 E1 profiles
+port waiting actually occurs,NOT RUN: no captured E1 profile with an actual wait event,

@@ -11,7 +11,21 @@ struct Summary {
   }
 };
 const int P=nodes[pk].loc,D=nodes[dl].loc;
+#ifdef F4_EXACT_DISTINCT
+bool quick=candidate_independent && L>=24 && P!=D && !force_full;
+#else
 bool quick=independent && L>=24 && P!=D && !force_full;
+#endif
+const bool initial_quick=quick;
+#ifdef F4_PROFILE
+#ifdef F4_EXACT_DISTINCT
+if(!candidate_independent)++profile.quick_disabled_independent;
+#else
+if(!independent)++profile.quick_disabled_independent;
+#endif
+if(L<24)++profile.quick_disabled_short_route;
+if(P==D)++profile.quick_disabled_same_factory;
+#endif
 vector<double> arr,leave,dist0,local0;
 vector<int> loc,last;
 vector<vector<double>> slack;
@@ -54,6 +68,9 @@ if(quick){
       for(double s:slack[i]){u.mn=min(u.mn,s);u.mx=max(u.mx,s);u.sum+=s;u.count++;}
    }
 }
+#ifdef F4_PROFILE
+if(initial_quick && !quick)++profile.quick_disabled_other;
+#endif
 double shift1=0,pickEnd=0,walk=0,walkKm=0;
 int joinP=0;
 Summary middle;

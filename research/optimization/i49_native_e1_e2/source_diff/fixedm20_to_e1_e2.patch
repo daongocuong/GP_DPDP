@@ -1,0 +1,646 @@
+diff --git a/dvrpsim/native/f4batch.cpp b/dvrpsim/native/f4batch.cpp
+index 61dfa72..2a5dde3 100644
+--- a/dvrpsim/native/f4batch.cpp
++++ b/dvrpsim/native/f4batch.cpp
+@@ -4,6 +4,7 @@
+ #include <pybind11/stl.h>
+ #include <algorithm>
+ #include <array>
++#include <chrono>
+ #include <cmath>
+ #include <cstdint>
+ #include <cstring>
+@@ -20,7 +21,63 @@ using Op=pair<int,double>;
+ using NodeIn=tuple<int,double,double,vector<int>>; // location, delivery qty, pickup qty, original orders
+ using Start=tuple<int,int,double,double,double,int,double,double,double,int>; // mode, current index, arr,start,depart,origin,initial,after current,peak,locked
+ using Order=array<double,4>; // due, before latest (-1 for new), delivered part, old flag
++#ifdef F4_PROFILE
++struct NativeProfile {
++ double total_s=0, setup_s=0, base_simulation_s=0, full_simulation_s=0;
++ double prefix_s=0, segments_init_s=0, segments_evaluation_s=0;
++ double trial_route_s=0, unchanged_others_s=0, unchanged_others_exclusive_s=0;
++ double record_in_unchanged_s=0, distance_s=0, feature_s=0;
++ double capacity_check_s=0, lifo_check_s=0, port_independence_s=0;
++ double route_coalescing_s=0, route_build_exclusive_s=0, route_growth_s=0;
++ double score_s=0, winner_s=0, heap_push_s=0, heap_pop_s=0;
++ double port_select_s=0, record_s=0, simulation_residual_s=0;
++ long long examined_candidates=0, feasible_candidates=0, accelerated_candidates=0;
++ long long quick_disabled_independent=0, quick_disabled_short_route=0;
++ long long quick_disabled_same_factory=0, quick_disabled_other=0;
++ long long reuse_attempts=0, reuse_successes=0, unchanged_others_failures=0;
++ long long full_simulation_calls=0, heap_pushes=0, heap_pops=0;
++ long long total_route_nodes_scanned=0, total_feature_elements_scanned=0;
++ long long unchanged_route_nodes_scanned=0;
++ long long factories_exceeding_capacity=0, actual_port_wait_events=0;
++ long long nodes_reallocations=0, route_reallocations=0, route_nodes_copied=0;
++ long long route_coalescing_ops=0, route_growth_events=0;
++ py::dict as_dict() const {
++   py::dict d;
++#define F4_PROFILE_FIELD(x) d[#x]=x
++   F4_PROFILE_FIELD(total_s); F4_PROFILE_FIELD(setup_s);
++   F4_PROFILE_FIELD(base_simulation_s); F4_PROFILE_FIELD(full_simulation_s);
++   F4_PROFILE_FIELD(prefix_s); F4_PROFILE_FIELD(segments_init_s);
++   F4_PROFILE_FIELD(segments_evaluation_s); F4_PROFILE_FIELD(trial_route_s);
++   F4_PROFILE_FIELD(unchanged_others_s); F4_PROFILE_FIELD(unchanged_others_exclusive_s);
++   F4_PROFILE_FIELD(record_in_unchanged_s); F4_PROFILE_FIELD(distance_s);
++   F4_PROFILE_FIELD(capacity_check_s); F4_PROFILE_FIELD(lifo_check_s);
++   F4_PROFILE_FIELD(port_independence_s); F4_PROFILE_FIELD(route_coalescing_s);
++   F4_PROFILE_FIELD(route_build_exclusive_s); F4_PROFILE_FIELD(route_growth_s);
++   F4_PROFILE_FIELD(feature_s); F4_PROFILE_FIELD(score_s); F4_PROFILE_FIELD(winner_s);
++   F4_PROFILE_FIELD(heap_push_s); F4_PROFILE_FIELD(heap_pop_s);
++   F4_PROFILE_FIELD(port_select_s); F4_PROFILE_FIELD(record_s);
++   F4_PROFILE_FIELD(simulation_residual_s);
++   F4_PROFILE_FIELD(examined_candidates); F4_PROFILE_FIELD(feasible_candidates);
++   F4_PROFILE_FIELD(accelerated_candidates); F4_PROFILE_FIELD(quick_disabled_independent);
++   F4_PROFILE_FIELD(quick_disabled_short_route); F4_PROFILE_FIELD(quick_disabled_same_factory);
++   F4_PROFILE_FIELD(quick_disabled_other); F4_PROFILE_FIELD(reuse_attempts);
++   F4_PROFILE_FIELD(reuse_successes); F4_PROFILE_FIELD(unchanged_others_failures);
++   F4_PROFILE_FIELD(full_simulation_calls); F4_PROFILE_FIELD(heap_pushes);
++   F4_PROFILE_FIELD(heap_pops); F4_PROFILE_FIELD(total_route_nodes_scanned);
++   F4_PROFILE_FIELD(total_feature_elements_scanned); F4_PROFILE_FIELD(factories_exceeding_capacity);
++   F4_PROFILE_FIELD(unchanged_route_nodes_scanned);
++   F4_PROFILE_FIELD(actual_port_wait_events); F4_PROFILE_FIELD(nodes_reallocations);
++   F4_PROFILE_FIELD(route_reallocations); F4_PROFILE_FIELD(route_nodes_copied);
++   F4_PROFILE_FIELD(route_coalescing_ops); F4_PROFILE_FIELD(route_growth_events);
++#undef F4_PROFILE_FIELD
++   return d;
++ }
++};
++#endif
+ struct Node {int loc; double unload,load,service; vector<int> orders;};
++#ifdef F4_CAPTURE
++struct CandidateRecord {int vehicle,pickup,delivery;bool accelerated;Row features;double score;};
++#endif
+ struct Event {double key,arr; int serial,v,i;};
+ struct Later {
+  bool operator()(const Event &a,const Event &b)const{
+@@ -59,6 +116,13 @@ struct Score {
+ };
+ struct Graph {
+  bool force_full=false; long long accelerated=0;
++#ifdef F4_CAPTURE
++ bool capture_candidates=false;
++ vector<CandidateRecord> candidate_records;
++#endif
++#ifdef F4_PROFILE
++ NativeProfile last_profile;
++#endif
+  vector<int> caps,base;
+  vector<double> travel,dist;
+  int m;
+@@ -70,7 +134,15 @@ struct Graph {
+  py::tuple batch(double now,double cap,const vector<NodeIn>& input,const vector<Start>& init,
+       vector<vector<int>> routes,const vector<Order>& orders,const vector<Op>& code,
+       double beforeDist,double beforeWait,int pk,int dl){
++#ifdef F4_CAPTURE
++   candidate_records.clear();
++#endif
+    const int n=int(routes.size()),k=int(orders.size());
++#ifdef F4_PROFILE
++   using ProfileClock=chrono::steady_clock;
++   NativeProfile profile;
++   const auto profile_start=ProfileClock::now();
++#endif
+    require(n>0&&n==int(init.size())&&k>0&&cap>0,"empty batch");
+    int level=0;
+    require(code.size()<=511,"oversized tree");
+@@ -103,15 +175,37 @@ struct Graph {
+    vector<double> ports(base.back());vector<Event> queue;queue.reserve(n+1);
+    vector<int> trial;
+    vector<int> count(m),used(m,-1);
+-   auto note=[&](int v,int idx){int f=nodes[idx].loc;if(used[f]!=v){used[f]=v;count[f]++;}};
++#ifdef F4_EXACT_DISTINCT
++   const int insertion_pickup_factory=nodes[pk].loc;
++   const int insertion_delivery_factory=nodes[dl].loc;
++   const bool exact_distinct_needed=!force_full && insertion_pickup_factory!=insertion_delivery_factory &&
++      any_of(routes.begin(),routes.end(),[](const vector<int>& route){return route.size()>=24;});
++   vector<vector<unsigned char>> seen_factory;
++   if(exact_distinct_needed)seen_factory.assign(n,vector<unsigned char>(m));
++#endif
++   auto note=[&](int v,int idx){int f=nodes[idx].loc;if(used[f]!=v){used[f]=v;count[f]++;}
++#ifdef F4_EXACT_DISTINCT
++      if(exact_distinct_needed)seen_factory[v][f]=1;
++#endif
++   };
+    for(int v=0;v<n;v++){
+      if(mode[v]<3)note(v,cur[v]);
+      for(int z:routes[v])note(v,z);
+    }
+    // No queue can form if each visiting vehicle has a port, including the new stops.
++#ifdef F4_EXACT_DISTINCT
++   const vector<int> existing_vehicle_count=exact_distinct_needed?count:vector<int>{};
++#endif
+    count[nodes[pk].loc]++;count[nodes[dl].loc]++;
+    bool independent=true;
++#ifdef F4_PROFILE
++   const auto port_independence_start=ProfileClock::now();
++#endif
+    for(int i=0;i<m;i++)if(count[i]>caps[i])independent=false;
++#ifdef F4_PROFILE
++   profile.port_independence_s+=chrono::duration<double>(ProfileClock::now()-port_independence_start).count();
++   for(int i=0;i<m;i++)if(count[i]>caps[i])++profile.factories_exceeding_capacity;
++#endif
+    Score score{code};
+ 
+    auto push=[&](int id){
+@@ -119,12 +213,27 @@ struct Graph {
+      if(!trial.empty()){
+         const auto &a=nodes[trial.back()];
+         if(a.loc==b.loc && !(a.load>0 && b.unload>0)){
++#ifdef F4_PROFILE
++           const auto coalesce_start=ProfileClock::now();
++#endif
+            Node z{a.loc,a.unload+b.unload,a.load+b.load,a.service+b.service-1800.,a.orders};
+            z.orders.insert(z.orders.end(),b.orders.begin(),b.orders.end());
+-           trial.back()=int(nodes.size());nodes.push_back(move(z));return;
++           trial.back()=int(nodes.size());nodes.push_back(move(z));
++#ifdef F4_PROFILE
++           profile.route_coalescing_s+=chrono::duration<double>(ProfileClock::now()-coalesce_start).count();
++           ++profile.route_coalescing_ops;
++#endif
++           return;
+         }
+      }
++#ifdef F4_PROFILE
++     const bool grows=trial.size()==trial.capacity();
++     const auto growth_start=grows?ProfileClock::now():ProfileClock::time_point{};
++#endif
+      trial.push_back(id);
++#ifdef F4_PROFILE
++     if(grows){profile.route_growth_s+=chrono::duration<double>(ProfileClock::now()-growth_start).count();++profile.route_growth_events;}
++#endif
+    };
+    // Record the unmodified FCFS schedule once per group. A changed route can
+    // reuse other arrivals only if it cannot change any other port assignment.
+@@ -137,18 +246,36 @@ struct Graph {
+    bool collecting=true;
+    double wait=0;
+    auto record=[&](int v,const Node& z,double arr,double start){
++#ifdef F4_PROFILE
++     const auto record_start=ProfileClock::now();
++#endif
+      if(collecting){
+        const bool iscurrent=mode[v]<3 && &z==&nodes[cur[v]];
+        if(!iscurrent)futureWait[v]+=start-arr;
+-       if(start>max(now,arr))queued[z.loc]=true;
++       if(start>max(now,arr)){
++          queued[z.loc]=true;
++#ifdef F4_PROFILE
++          ++profile.actual_port_wait_events;
++#endif
++       }
+        busy[z.loc].push_back({v,start,start+z.service});
+        for(int o:z.orders)drops.push_back({iscurrent?-1:v,o,arr});
+      }
+      for(int o:z.orders)latest[o]=max(latest[o],arr);
+      wait+=start-arr;
++#ifdef F4_PROFILE
++     profile.total_feature_elements_scanned+=z.orders.size();
++     profile.record_s+=chrono::duration<double>(ProfileClock::now()-record_start).count();
++#endif
+      return tails[v]=start+z.service;
+    };
+    auto simulation=[&](){
++#ifdef F4_PROFILE
++     const auto simulation_start=ProfileClock::now();
++     const double heap_push_before=profile.heap_push_s,heap_pop_before=profile.heap_pop_s;
++     const double port_before=profile.port_select_s,record_before=profile.record_s;
++     ++profile.full_simulation_calls;
++#endif
+      wait=0;latest=current;
+      if(independent){
+        for(int v=0;v<n;v++){
+@@ -162,12 +289,24 @@ struct Graph {
+              t=record(v,z,a,max(now,a));loc=z.loc;
+           }
+        }
++#ifdef F4_PROFILE
++       const double elapsed=chrono::duration<double>(ProfileClock::now()-simulation_start).count();
++       profile.full_simulation_s+=elapsed;
++       profile.simulation_residual_s+=max(0.,elapsed-(profile.record_s-record_before));
++#endif
+        return;
+      }
+      int serial=0;fill(ports.begin(),ports.end(),now);
+      auto enqueue=[&](int v,int i,double a){
+         queue.push_back({max(now,a),a,++serial,v,i});
++#ifdef F4_PROFILE
++        const auto heap_start=ProfileClock::now();
++#endif
+         push_heap(queue.begin(),queue.end(),Later{});
++#ifdef F4_PROFILE
++        profile.heap_push_s+=chrono::duration<double>(ProfileClock::now()-heap_start).count();
++        ++profile.heap_pushes;
++#endif
+      };
+      auto next=[&](int v,int i,int f,double depart){
+         if(i<int(routes[v].size()))enqueue(v,i,depart+travel[f*m+nodes[routes[v][i]].loc]);
+@@ -176,7 +315,13 @@ struct Graph {
+         const Node &z=nodes[cur[v]];int f=z.loc;
+         double t=record(v,z,get<2>(init[v]),get<3>(init[v]));
+         auto end=ports.begin()+base[f+1];
++#ifdef F4_PROFILE
++        const auto port_start=ProfileClock::now();
++#endif
+         auto available=find(ports.begin()+base[f],end,now);
++#ifdef F4_PROFILE
++        profile.port_select_s+=chrono::duration<double>(ProfileClock::now()-port_start).count();
++#endif
+         require(available!=end && t>=now,"invalid ongoing service");
+         *available=t;next(v,0,f,t);
+      }
+@@ -185,13 +330,38 @@ struct Graph {
+         else if(mode[v]>2)next(v,0,origin[v],get<4>(init[v]));
+      }
+      while(!queue.empty()){
++#ifdef F4_PROFILE
++        const auto heap_start=ProfileClock::now();
++#endif
+         pop_heap(queue.begin(),queue.end(),Later{});Event e=queue.back();queue.pop_back();
++#ifdef F4_PROFILE
++        profile.heap_pop_s+=chrono::duration<double>(ProfileClock::now()-heap_start).count();
++        ++profile.heap_pops;
++#endif
+         const Node &z=nodes[e.i==-1?cur[e.v]:routes[e.v][e.i]];int f=z.loc;
++#ifdef F4_PROFILE
++        const auto port_start=ProfileClock::now();
++#endif
+         auto available=min_element(ports.begin()+base[f],ports.begin()+base[f+1]);
++#ifdef F4_PROFILE
++        profile.port_select_s+=chrono::duration<double>(ProfileClock::now()-port_start).count();
++#endif
+         *available=record(e.v,z,e.arr,max(e.arr,*available));next(e.v,e.i+1,f,*available);
+      }
++#ifdef F4_PROFILE
++     const double elapsed=chrono::duration<double>(ProfileClock::now()-simulation_start).count();
++     profile.full_simulation_s+=elapsed;
++     profile.simulation_residual_s+=max(0.,elapsed-(profile.heap_push_s-heap_push_before)-
++         (profile.heap_pop_s-heap_pop_before)-(profile.port_select_s-port_before)-(profile.record_s-record_before));
++#endif
+    };
++#ifdef F4_PROFILE
++   profile.setup_s=chrono::duration<double>(ProfileClock::now()-profile_start).count();
++#endif
+    simulation();
++#ifdef F4_PROFILE
++   profile.base_simulation_s=profile.full_simulation_s;
++#endif
+    collecting=false;
+    require(wait==beforeWait,"base waiting mismatch");
+    for(int o=0;o<k;o++)require(latest[o]==orders[o][1],"base arrival mismatch");
+@@ -207,6 +377,10 @@ struct Graph {
+       latest=fixed;wait=beforeWait-futureWait[v];
+       int f=origin[v];double t=departure[v];
+       for(int id:routes[v]){
++#ifdef F4_PROFILE
++         ++profile.unchanged_route_nodes_scanned;
++         ++profile.total_route_nodes_scanned;
++#endif
+          const Node& z=nodes[id];
+          double a=t+travel[f*m+z.loc];f=z.loc;
+          double start=max(now,a);
+@@ -221,17 +395,48 @@ struct Graph {
+       return true;
+    };
+    vector<double> prefix(n+1);vector<vector<double>> edges(n);
++#ifdef F4_PROFILE
++   const auto prefix_start=ProfileClock::now();
++#endif
+    for(int v=0;v<n;v++){
+       int from=origin[v];double d=prefix[v];
+-      for(int z:routes[v]){int f=nodes[z].loc;double e=dist[from*m+f];d+=e;edges[v].push_back(e);from=f;}
++      for(int z:routes[v]){int f=nodes[z].loc;double e=dist[from*m+f];d+=e;edges[v].push_back(e);from=f;
++#ifdef F4_PROFILE
++         ++profile.total_route_nodes_scanned;
++#endif
++      }
+       prefix[v+1]=d;
+    }
++#ifdef F4_PROFILE
++   profile.prefix_s=chrono::duration<double>(ProfileClock::now()-prefix_start).count();
++#endif
+    require(prefix[n]==beforeDist,"distance order mismatch");
+    py::list winners;
+    long long lifo=0,capacity=0,feasible=0;
+    Row globalMin{},globalMax{};array<long long,13> zeros{};
+    for(int v=0;v<n;v++){
+       vector<int> old;old.swap(routes[v]);int L=int(old.size());
++#ifdef F4_PROFILE
++      profile.total_route_nodes_scanned+=L;
++#endif
++#ifdef F4_EXACT_DISTINCT
++      bool candidate_independent=true;
++      if(exact_distinct_needed && L>=24){
++      const int pickup_factory=nodes[pk].loc,delivery_factory=nodes[dl].loc;
++      const int added_pickup=seen_factory[v][pickup_factory]?0:1;
++      const int added_delivery=(delivery_factory==pickup_factory || seen_factory[v][delivery_factory])?0:1;
++#ifdef F4_PROFILE
++      const auto candidate_independence_start=ProfileClock::now();
++#endif
++      for(int f=0;f<m;f++)if(existing_vehicle_count[f]+
++          ((f==pickup_factory)?added_pickup:0)+((f==delivery_factory)?added_delivery:0)>caps[f]){
++         candidate_independent=false;break;
++      }
++#ifdef F4_PROFILE
++      profile.port_independence_s+=chrono::duration<double>(ProfileClock::now()-candidate_independence_start).count();
++#endif
++      }
++#endif
+       bool reuse=!queued[nodes[pk].loc] && !queued[nodes[dl].loc];
+       for(int z:old)if(queued[nodes[z].loc])reuse=false;
+       if(reuse){
+@@ -248,38 +453,141 @@ struct Graph {
+       long long nv=0;double best=0,tail=0,km=0,newload=0;
+       int bp=-1,bd=-1,stops=0;
+       Row bestrow{},lo{},hi{};
++#ifdef F4_PROFILE
++      const auto segments_init_start=ProfileClock::now();
++#endif
+       #include "segments.inc"
++#ifdef F4_PROFILE
++      profile.segments_init_s+=chrono::duration<double>(ProfileClock::now()-segments_init_start).count();
++#endif
+       for(int p=get<9>(init[v]);p<=L;p++){
+         double top=load[p];
+-        if(top+qty>cap){capacity+=L-p+1;continue;}
++#ifdef F4_PROFILE
++         const auto capacity_start=ProfileClock::now();
++#endif
++         const bool top_over_capacity=top+qty>cap;
++#ifdef F4_PROFILE
++         profile.capacity_check_s+=chrono::duration<double>(ProfileClock::now()-capacity_start).count();
++#endif
++         if(top_over_capacity){capacity+=L-p+1;
++#ifdef F4_PROFILE
++            profile.examined_candidates+=L-p+1;
++#endif
++            continue;}
+         if(quick)beginP(p);
+         for(int q=p;q<=L;q++){
+           // With positive item weights, popping below the prefix removes a protected item.
+           // Ending at its original load without crossing it restores exactly that stack.
+           if(q>p){
+-             if(load[q-1]-nodes[old[q-1]].unload<load[p]){lifo+=L-q+1;break;}
+-             if(load[q]+qty>cap){capacity+=L-q+1;break;}
++#ifdef F4_PROFILE
++             const auto lifo_start=ProfileClock::now();
++#endif
++             const bool below_prefix=load[q-1]-nodes[old[q-1]].unload<load[p];
++#ifdef F4_PROFILE
++             profile.lifo_check_s+=chrono::duration<double>(ProfileClock::now()-lifo_start).count();
++#endif
++             if(below_prefix){lifo+=L-q+1;
++#ifdef F4_PROFILE
++                profile.examined_candidates+=L-q+1;
++#endif
++                break;}
++#ifdef F4_PROFILE
++             const auto capacity_start=ProfileClock::now();
++#endif
++             const bool q_over_capacity=load[q]+qty>cap;
++#ifdef F4_PROFILE
++             profile.capacity_check_s+=chrono::duration<double>(ProfileClock::now()-capacity_start).count();
++#endif
++             if(q_over_capacity){capacity+=L-q+1;
++#ifdef F4_PROFILE
++                profile.examined_candidates+=L-q+1;
++#endif
++                break;}
+              top=max(top,load[q]);
+              if(quick)advanceQ(p,q-1);
+           }
+-          if(load[q]!=load[p]){++lifo;continue;}
++#ifdef F4_PROFILE
++          const auto lifo_start=ProfileClock::now();
++#endif
++          const bool wrong_load=load[q]!=load[p];
++#ifdef F4_PROFILE
++          profile.lifo_check_s+=chrono::duration<double>(ProfileClock::now()-lifo_start).count();
++#endif
++          if(wrong_load){++lifo;
++#ifdef F4_PROFILE
++             ++profile.examined_candidates;
++#endif
++             continue;}
+           Row x;
+           double candidateTail,routeKm;
+           int stopCount;
+           if(quick){
++ #ifdef F4_PROFILE
++             const auto segment_start=ProfileClock::now();
++ #endif
+              x=segments(p,q,top,candidateTail,routeKm,stopCount);++accelerated;
++#ifdef F4_PROFILE
++             profile.segments_evaluation_s+=chrono::duration<double>(ProfileClock::now()-segment_start).count();
++             ++profile.accelerated_candidates;
++#endif
+           }else{
++#ifdef F4_PROFILE
++          const auto trial_start=ProfileClock::now();
++#endif
++          const size_t node_capacity=nodes.capacity(),route_capacity=trial.capacity();
+           nodes.resize(N);trial.clear();
+           for(int i=0;i<=L;i++){
+             if(i==p)push(pk);
+             if(i==q)push(dl);
+             if(i<L)push(old[i]);
+           }
++#ifdef F4_PROFILE
++          profile.trial_route_s+=chrono::duration<double>(ProfileClock::now()-trial_start).count();
++          profile.route_nodes_copied+=L;
++          if(nodes.capacity()!=node_capacity)++profile.nodes_reallocations;
++          if(trial.capacity()!=route_capacity)++profile.route_reallocations;
++#endif
+           routes[v].swap(trial);
+-          if(!reuse || !unchanged_others(v))simulation();
++          bool keep_schedule=reuse;
++          if(reuse){
++#ifdef F4_PROFILE
++             ++profile.reuse_attempts;
++             const auto unchanged_start=ProfileClock::now();
++             const double record_before=profile.record_s;
++#endif
++             keep_schedule=unchanged_others(v);
++#ifdef F4_PROFILE
++             const double unchanged_elapsed=chrono::duration<double>(ProfileClock::now()-unchanged_start).count();
++             const double nested_record=profile.record_s-record_before;
++             profile.unchanged_others_s+=unchanged_elapsed;
++             profile.unchanged_others_exclusive_s+=max(0.,unchanged_elapsed-nested_record);
++             profile.record_in_unchanged_s+=nested_record;
++             if(!keep_schedule)++profile.unchanged_others_failures;
++#endif
++          }
++          if(keep_schedule){
++#ifdef F4_PROFILE
++             ++profile.reuse_successes;
++#endif
++          }else simulation();
++#ifdef F4_PROFILE
++          const auto distance_start=ProfileClock::now();
++#endif
+           double d=prefix[v];routeKm=0.;int f=origin[v];
+-          for(int z:routes[v]){int to=nodes[z].loc;double e=dist[f*m+to];routeKm+=e;d+=e;f=to;}
+-          for(int w=v+1;w<n;w++)for(double e:edges[w])d+=e;
++          for(int z:routes[v]){int to=nodes[z].loc;double e=dist[f*m+to];routeKm+=e;d+=e;f=to;
++#ifdef F4_PROFILE
++             ++profile.total_route_nodes_scanned;
++#endif
++          }
++          for(int w=v+1;w<n;w++)for(double e:edges[w]){d+=e;
++#ifdef F4_PROFILE
++             ++profile.total_route_nodes_scanned;
++#endif
++          }
++#ifdef F4_PROFILE
++          profile.distance_s+=chrono::duration<double>(ProfileClock::now()-distance_start).count();
++          const auto feature_start=ProfileClock::now();
++#endif
+           double tard=0,pushsum=0,loss=0,pushmax=0,slackmin=0,slackpos=0,maxtardy=0;
+           int tight=0,late=0;bool first=true;
+           for(int o=0;o<k;o++){
+@@ -297,14 +605,31 @@ struct Graph {
+           x={d-beforeDist,tard-tard0,wait-beforeWait,orders.back()[0]-latest.back(),
+                  cap-max(peak,top+qty),pushsum/600.,loss/600.,pushmax/600.,slackmin/600.,
+                  nold?slackpos/nold/600.:0.,nold?double(tight)/nold:0.,double(late),maxtardy/600.};
++#ifdef F4_PROFILE
++          profile.feature_s+=chrono::duration<double>(ProfileClock::now()-feature_start).count();
++          profile.total_feature_elements_scanned+=k;
++#endif
+           candidateTail=max(0.,tails[v]-now);stopCount=int(routes[v].size());
+           routes[v].swap(trial);
+           }
++#ifdef F4_PROFILE
++          const auto score_start=ProfileClock::now();
++#endif
+           double value=score(x,cap);
++#ifdef F4_CAPTURE
++          if(capture_candidates)candidate_records.push_back({v,p,q+1,quick,x,value});
++#endif
++#ifdef F4_PROFILE
++          profile.score_s+=chrono::duration<double>(ProfileClock::now()-score_start).count();
++          const auto winner_start=ProfileClock::now();
++#endif
+           if(!nv || value<best){
+             best=value;bp=p;bd=q+1;bestrow=x;tail=candidateTail;
+             km=routeKm;newload=load[p]+qty;stops=stopCount;
+           }
++#ifdef F4_PROFILE
++          profile.winner_s+=chrono::duration<double>(ProfileClock::now()-winner_start).count();
++#endif
+           for(int j=0;j<13;j++){
+              if(!nv || x[j]<lo[j])lo[j]=x[j];
+              if(!nv || x[j]>hi[j])hi[j]=x[j];
+@@ -313,14 +638,44 @@ struct Graph {
+              zeros[j]+=abs(x[j])<=1e-12;
+           }
+           ++nv;++feasible;
++#ifdef F4_PROFILE
++          ++profile.examined_candidates;
++          ++profile.feasible_candidates;
++#endif
+         }
+       }
+       routes[v].swap(old);
+       if(nv)winners.append(py::make_tuple(v,bp,bd,bestrow,tail,km,stops,newload,nv,lo,hi));
+    }
++#ifdef F4_PROFILE
++   profile.route_build_exclusive_s=max(0.,profile.trial_route_s-profile.route_coalescing_s-profile.route_growth_s);
++#endif
++ #ifdef F4_PROFILE
++   profile.total_s=chrono::duration<double>(ProfileClock::now()-profile_start).count();
++   last_profile=profile;
++ #endif
+    return py::make_tuple(winners,feasible,lifo,capacity,globalMin,globalMax,zeros,score.divs,score.sat);
+  }
++#ifdef F4_PROFILE
++ py::dict get_last_profile()const{return last_profile.as_dict();}
++#endif
++#ifdef F4_CAPTURE
++ py::list get_candidates()const{
++   py::list out;
++   for(const auto& r:candidate_records)out.append(py::make_tuple(r.vehicle,r.pickup,r.delivery,r.accelerated,r.features,r.score));
++   return out;
++ }
++#endif
+ };
+ PYBIND11_MODULE(f4batch,m){
+- py::class_<Graph>(m,"Graph").def(py::init<vector<int>,vector<double>,vector<double>>()).def("batch",&Graph::batch).def_readwrite("force_full",&Graph::force_full).def_readonly("accelerated",&Graph::accelerated);
++ auto graph=py::class_<Graph>(m,"Graph").def(py::init<vector<int>,vector<double>,vector<double>>())
++     .def("batch",&Graph::batch).def_readwrite("force_full",&Graph::force_full)
++     .def_readonly("accelerated",&Graph::accelerated);
++#ifdef F4_PROFILE
++ graph.def_property_readonly("last_profile",&Graph::get_last_profile);
++#endif
++#ifdef F4_CAPTURE
++ graph.def_readwrite("capture_candidates",&Graph::capture_candidates)
++      .def_property_readonly("candidate_records",&Graph::get_candidates);
++#endif
+ }
+diff --git a/dvrpsim/native/segments.inc b/dvrpsim/native/segments.inc
+index fc7f35c..90f4465 100644
+--- a/dvrpsim/native/segments.inc
++++ b/dvrpsim/native/segments.inc
+@@ -11,7 +11,21 @@ struct Summary {
+   }
+ };
+ const int P=nodes[pk].loc,D=nodes[dl].loc;
++#ifdef F4_EXACT_DISTINCT
++bool quick=candidate_independent && L>=24 && P!=D && !force_full;
++#else
+ bool quick=independent && L>=24 && P!=D && !force_full;
++#endif
++const bool initial_quick=quick;
++#ifdef F4_PROFILE
++#ifdef F4_EXACT_DISTINCT
++if(!candidate_independent)++profile.quick_disabled_independent;
++#else
++if(!independent)++profile.quick_disabled_independent;
++#endif
++if(L<24)++profile.quick_disabled_short_route;
++if(P==D)++profile.quick_disabled_same_factory;
++#endif
+ vector<double> arr,leave,dist0,local0;
+ vector<int> loc,last;
+ vector<vector<double>> slack;
+@@ -54,6 +68,9 @@ if(quick){
+       for(double s:slack[i]){u.mn=min(u.mn,s);u.mx=max(u.mx,s);u.sum+=s;u.count++;}
+    }
+ }
++#ifdef F4_PROFILE
++if(initial_quick && !quick)++profile.quick_disabled_other;
++#endif
+ double shift1=0,pickEnd=0,walk=0,walkKm=0;
+ int joinP=0;
+ Summary middle;
+diff --git a/dvrpsim/setup_native.py b/dvrpsim/setup_native.py
+index f3591f1..4be9ade 100644
+--- a/dvrpsim/setup_native.py
++++ b/dvrpsim/setup_native.py
+@@ -1,4 +1,5 @@
+ import sys
++import os
+ from pathlib import Path
+ 
+ if sys.platform != "win32":
+@@ -12,6 +13,13 @@ ROOT = Path(__file__).resolve().parent
+ NATIVE = ROOT / "native"
+ C_FLAGS = ["/O2", "/fp:strict"]
+ CPP_FLAGS = ["/O2", "/std:c++17", "/fp:strict"]
++F4_MACROS = []
++if os.environ.get("F4_PROFILE") == "1":
++    F4_MACROS.append(("F4_PROFILE", "1"))
++if os.environ.get("F4_EXACT_DISTINCT") == "1":
++    F4_MACROS.append(("F4_EXACT_DISTINCT", "1"))
++if os.environ.get("F4_CAPTURE") == "1":
++    F4_MACROS.append(("F4_CAPTURE", "1"))
+ 
+ extensions = [
+     Extension(
+@@ -25,6 +33,7 @@ extensions = [
+         [str(NATIVE / "f4batch.cpp")],
+         depends=[str(NATIVE / "segments.inc")],
+         include_dirs=[pybind11.get_include(), str(NATIVE)],
++        define_macros=F4_MACROS,
+         language="c++",
+         extra_compile_args=CPP_FLAGS,
+     ),

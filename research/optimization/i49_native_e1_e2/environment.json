@@ -1,0 +1,57 @@
+{
+  "build_manifests": "profiling/builds/*.json",
+  "checkpoint_staged_or_written": false,
+  "compiler": "MSVC 19.44.35230",
+  "cpu": "Intel Core i5-12500H",
+  "feature_set": "F4",
+  "final_native_binary_sha256": {
+    "E0_release": {
+      "f4batch.cp313-win_amd64.pyd": "0c4028d6d81461731122ce2f442b59cb92a36cc7b2a22ec83a9b19e8a6b0274e",
+      "fast_forecast.cp313-win_amd64.pyd": "60557c2fa6064b0bbdc3d0d25993aeea40e205af21ea0ae3fe9074053c2d6e1f"
+    },
+    "E1_profile": {
+      "f4batch.cp313-win_amd64.pyd": "7b7049e4a2905a62a8aefe340a0a1c4e1540a1896470ca56a9e8db4b95e8700f",
+      "fast_forecast.cp313-win_amd64.pyd": "17ec566628310a18994e96fe82005adfb208d3667e92fa0cb8e0fa0a74a494b9"
+    },
+    "E2A_capture": {
+      "f4batch.cp313-win_amd64.pyd": "b87cd94d368e55a797383a01bd63c15f8e51931cfe59990fa8ea58862d972062",
+      "fast_forecast.cp313-win_amd64.pyd": "5b6c758e46fcafc5a3ed6328ff9b66066179787bcf5bba953dce7294d13b8355"
+    },
+    "E2A_profile": {
+      "f4batch.cp313-win_amd64.pyd": "61828d8f8929838c48db374ad29c861d6be22d0488065ae43686231300691813",
+      "fast_forecast.cp313-win_amd64.pyd": "eca839b83b39ff093f25c4046b424ab5bb37edd9b497554820a9d5942bf8731d"
+    },
+    "E2A_release": {
+      "f4batch.cp313-win_amd64.pyd": "44a4548f9f26120aa6f4b766b9b2ff5998490b0179554953c707038fb327380d",
+      "fast_forecast.cp313-win_amd64.pyd": "20ec6ee123fd56cffffb499472ab6c033226d527d463d537052e10a6d58d6904"
+    }
+  },
+  "final_source_sha256": {
+    "native/f4batch.cpp": "67d944f9fca3590a95dde5c5c308ab05876486563c41bb9819e7bae698e4c52c",
+    "native/segments.inc": "9250b8f1adf796891df63c3148e9bf6e41ea38e5d62b92067b13f0def842aca0",
+    "setup_native.py": "f501aea40c966314073f6385e9612d7d236bdba20ae137aedf59f95a6cccc55b"
+  },
+  "flags": [
+    "/O2",
+    "/std:c++17",
+    "/fp:strict"
+  ],
+  "gp_seed": 42,
+  "instance": 49,
+  "ledger_staged_or_written": false,
+  "logical_cpus": 16,
+  "native_backend": "f4batch.cp313-win_amd64.pyd + fast_forecast.cp313-win_amd64.pyd",
+  "os": "Windows x64",
+  "partition": "Train75 only",
+  "physical_cores": 12,
+  "python": "3.13.17",
+  "python_abi": "cp313-win_amd64",
+  "ram_bytes": 16782307328,
+  "schema": "gpdp-i49-e1-e2-environment-v1",
+  "simulator_seed": 0,
+  "test25_read": false,
+  "toolset": "14.44.35207",
+  "training_executed": false,
+  "windows_sdk": "10.0.22621.0",
+  "workers_in_run_config": 12
+}

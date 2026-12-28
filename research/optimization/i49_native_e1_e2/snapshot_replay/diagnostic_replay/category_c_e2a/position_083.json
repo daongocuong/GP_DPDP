@@ -1,0 +1,12 @@
+{
+  "censor_limit_s": 300.0,
+  "completed_runtime_seconds": null,
+  "elapsed_seconds": 300.0262861251831,
+  "error": "isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",
+  "error_type": "DiagnosticWallCap",
+  "position": 83,
+  "retry": false,
+  "right_censored": true,
+  "status": "TIMEOUT",
+  "variant": "E2A-category-C"
+}

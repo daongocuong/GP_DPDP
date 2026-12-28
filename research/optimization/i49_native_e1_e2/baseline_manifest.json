@@ -1,0 +1,102 @@
+{
+  "base_commit": "818fadbb16f460621ceda04c53c25eb2a1ff9ba2",
+  "branch": "optimization/i49-native-e1-e2",
+  "build_environment": {
+    "abi": "cp313-win_amd64",
+    "compiler": "MSVC 19.44.35230",
+    "fast_math": false,
+    "flags": [
+      "/O2",
+      "/std:c++17",
+      "/fp:strict"
+    ],
+    "python": "3.13.17",
+    "toolset": "14.44.35207",
+    "windows_sdk": "10.0.22621.0"
+  },
+  "configuration": {
+    "crossover_probability": 0.8,
+    "mutation_mix": {
+      "constant": 0.2,
+      "feature": 0.3,
+      "subtree": 0.5
+    },
+    "mutation_probability": 0.2
+  },
+  "created_utc": "2026-12-28T04:08:31.638104+00:00",
+  "feature_set": "F4",
+  "final_build_binary_sha256": {
+    "E0_release": {
+      "f4batch.cp313-win_amd64.pyd": "0c4028d6d81461731122ce2f442b59cb92a36cc7b2a22ec83a9b19e8a6b0274e",
+      "fast_forecast.cp313-win_amd64.pyd": "60557c2fa6064b0bbdc3d0d25993aeea40e205af21ea0ae3fe9074053c2d6e1f"
+    },
+    "E1_profile": {
+      "f4batch.cp313-win_amd64.pyd": "7b7049e4a2905a62a8aefe340a0a1c4e1540a1896470ca56a9e8db4b95e8700f",
+      "fast_forecast.cp313-win_amd64.pyd": "17ec566628310a18994e96fe82005adfb208d3667e92fa0cb8e0fa0a74a494b9"
+    },
+    "E2A_capture": {
+      "f4batch.cp313-win_amd64.pyd": "b87cd94d368e55a797383a01bd63c15f8e51931cfe59990fa8ea58862d972062",
+      "fast_forecast.cp313-win_amd64.pyd": "5b6c758e46fcafc5a3ed6328ff9b66066179787bcf5bba953dce7294d13b8355"
+    },
+    "E2A_profile": {
+      "f4batch.cp313-win_amd64.pyd": "61828d8f8929838c48db374ad29c861d6be22d0488065ae43686231300691813",
+      "fast_forecast.cp313-win_amd64.pyd": "eca839b83b39ff093f25c4046b424ab5bb37edd9b497554820a9d5942bf8731d"
+    },
+    "E2A_release": {
+      "f4batch.cp313-win_amd64.pyd": "44a4548f9f26120aa6f4b766b9b2ff5998490b0179554953c707038fb327380d",
+      "fast_forecast.cp313-win_amd64.pyd": "20ec6ee123fd56cffffb499472ab6c033226d527d463d537052e10a6d58d6904"
+    }
+  },
+  "gp_seed": 42,
+  "input_data_hashes": {
+    "factory_info.csv": {
+      "bytes": 8162,
+      "sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4"
+    },
+    "instance_49/vehicle_info_100.csv": {
+      "bytes": 1724,
+      "sha256": "25533ed72a77153346224a6606f8d82c1f431fc4fcaf20b92d821d4f881ffb53"
+    },
+    "route_info.csv": {
+      "bytes": 2660760,
+      "sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550"
+    },
+    "train75_instance49_first_2251_lines": {
+      "bytes": 256406,
+      "path": "instance_49/3000_1.csv (first 2,251 lines only; Test25 not read)",
+      "sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc"
+    }
+  },
+  "instance": 49,
+  "optimized_source_sha256": {
+    "native/f4batch.cpp": "67d944f9fca3590a95dde5c5c308ab05876486563c41bb9819e7bae698e4c52c",
+    "native/segments.inc": "9250b8f1adf796891df63c3148e9bf6e41ea38e5d62b92067b13f0def842aca0",
+    "setup_native.py": "f501aea40c966314073f6385e9612d7d236bdba20ae137aedf59f95a6cccc55b"
+  },
+  "preservation_evidence": {
+    "checkpoint_json_sha256": "78ebedcba2ac1dc9d40410c40000d119327ac5167d31cf2e02b6d2503085a255",
+    "evaluation_table_digest": "53673053c01513ea9bca442ca7b0b049c3b5d15067f3d5f0e5dc328e6a95706f",
+    "evidence_source": "research/diagnostics/i49_seed42_timeout/integrity_before.json and integrity_after.json",
+    "fitness_count_before_after": 83,
+    "ledger_before_after_integrity": "ok",
+    "run_checkpoints_digest": "4eac0ba3b19a594b62396088fd64fcd84a3ab52df94d7a58670ca3be25876ccc",
+    "training_ledger_opened_for_writing": false
+  },
+  "schema": "gpdp-i49-e1-e2-baseline-manifest-v1",
+  "simulator_seed": 0,
+  "source_and_runtime_sha256": {
+    "FixedM20/native/f4batch.cpp": "b7a2bc00dbdd65531f20d53b8f1a3a1e6cf108c1f631973c142b691dc04c143a",
+    "FixedM20/native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+    "FixedM20/native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "FixedM20/setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80",
+    "run_config/config.json": "b14bc4845bc37072f8bb81ef3ff8fca316cc6a48f584f58017fcf4caf05a31de",
+    "run_config/input_manifest.json": "c06a9d091d5ec44d7ed8266baf8628f86f9d2b25e4ae3f74f47dcfd680d0ef70",
+    "run_config/native_build_manifest.json": "291aa6178451ec018128630c639e72b1d9bbbdebf8c52dfa94678cb5fdde1225",
+    "run_config/run_config.json": "444e40f1c3fbceead6439b3279e64cabd3d50e9a6a1092f0e37c476ba7a9e7a8",
+    "running_binary/f4batch.cp313-win_amd64.pyd": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+    "running_binary/fast_forecast.cp313-win_amd64.pyd": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+  },
+  "train_fraction": 0.75,
+  "training_run": "F4_DMC_MIXW_D24_I49_seed42_M20",
+  "workers": 12
+}

@@ -1,0 +1,18 @@
+censor_limit_s,completed_runtime_seconds,elapsed_seconds,error,error_type,position,retry,right_censored,status,variant
+300.0,,300.016254901886,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,3,False,True,TIMEOUT,E2A-category-C
+300.0,,300.0080578327179,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,12,False,True,TIMEOUT,E2A-category-C
+300.0,,300.60959553718567,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,18,False,True,TIMEOUT,E2A-category-C
+300.0,,300.601393699646,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,22,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5915832519531,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,38,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5802924633026,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,41,False,True,TIMEOUT,E2A-category-C
+300.0,,300.56945848464966,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,42,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5592460632324,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,43,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5498700141907,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,45,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5404636859894,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,53,False,True,TIMEOUT,E2A-category-C
+300.0,,300.5310204029083,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,58,False,True,TIMEOUT,E2A-category-C
+300.0,,300.52236676216125,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,68,False,True,TIMEOUT,E2A-category-C
+300.0,,300.0262861251831,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,83,False,True,TIMEOUT,E2A-category-C
+300.0,,300.01775217056274,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,90,False,True,TIMEOUT,E2A-category-C
+300.0,,300.0581579208374,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,91,False,True,TIMEOUT,E2A-category-C
+300.0,,300.04285955429077,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,93,False,True,TIMEOUT,E2A-category-C
+300.0,,300.03587460517883,"isolated replay reached the 300s diagnostic wall cap; right-censored, not a completed runtime",DiagnosticWallCap,94,False,True,TIMEOUT,E2A-category-C

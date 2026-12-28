@@ -1,4 +1,5 @@
 import sys
+import os
 from pathlib import Path
 
 if sys.platform != "win32":
@@ -12,6 +13,13 @@ ROOT = Path(__file__).resolve().parent
 NATIVE = ROOT / "native"
 C_FLAGS = ["/O2", "/fp:strict"]
 CPP_FLAGS = ["/O2", "/std:c++17", "/fp:strict"]
+F4_MACROS = []
+if os.environ.get("F4_PROFILE") == "1":
+    F4_MACROS.append(("F4_PROFILE", "1"))
+if os.environ.get("F4_EXACT_DISTINCT") == "1":
+    F4_MACROS.append(("F4_EXACT_DISTINCT", "1"))
+if os.environ.get("F4_CAPTURE") == "1":
+    F4_MACROS.append(("F4_CAPTURE", "1"))
 
 extensions = [
     Extension(
@@ -25,6 +33,7 @@ extensions = [
         [str(NATIVE / "f4batch.cpp")],
         depends=[str(NATIVE / "segments.inc")],
         include_dirs=[pybind11.get_include(), str(NATIVE)],
+        define_macros=F4_MACROS,
         language="c++",
         extra_compile_args=CPP_FLAGS,
     ),

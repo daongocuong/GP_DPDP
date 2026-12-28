@@ -1,0 +1,21 @@
+{
+  "base_commit": "818fadbb16f460621ceda04c53c25eb2a1ff9ba2",
+  "baseline_source_sha256": {
+    "FixedM20/native/f4batch.cpp": "b7a2bc00dbdd65531f20d53b8f1a3a1e6cf108c1f631973c142b691dc04c143a",
+    "FixedM20/native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+    "FixedM20/native/segments.inc": "724b8648ea7751aa3409e184c15293b4af47a0ab9b4d01097a4ef7555b82d781",
+    "FixedM20/setup_native.py": "51f26c94b525489c2c879751ff3308fdc79d918f759b72a7b010c909cdcafc80",
+    "run_config/config.json": "b14bc4845bc37072f8bb81ef3ff8fca316cc6a48f584f58017fcf4caf05a31de",
+    "run_config/input_manifest.json": "c06a9d091d5ec44d7ed8266baf8628f86f9d2b25e4ae3f74f47dcfd680d0ef70",
+    "run_config/native_build_manifest.json": "291aa6178451ec018128630c639e72b1d9bbbdebf8c52dfa94678cb5fdde1225",
+    "run_config/run_config.json": "444e40f1c3fbceead6439b3279e64cabd3d50e9a6a1092f0e37c476ba7a9e7a8",
+    "running_binary/f4batch.cp313-win_amd64.pyd": "0980be7ecf049adcd8f39480b9fba1588320c7ace296575d687a0ce697ed1943",
+    "running_binary/fast_forecast.cp313-win_amd64.pyd": "787618e9180dfc0d338a0cf9d5201f56c109c58268e8bb03a1414dcbd4010108"
+  },
+  "optimized_source_sha256": {
+    "native/f4batch.cpp": "67d944f9fca3590a95dde5c5c308ab05876486563c41bb9819e7bae698e4c52c",
+    "native/segments.inc": "9250b8f1adf796891df63c3148e9bf6e41ea38e5d62b92067b13f0def842aca0",
+    "setup_native.py": "f501aea40c966314073f6385e9612d7d236bdba20ae137aedf59f95a6cccc55b"
+  },
+  "patch_sha256": "0f75e7a2bc2238d45744b2d4d645a37f5cc07127f384374a568290173cd69627"
+}

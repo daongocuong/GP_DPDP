@@ -1,0 +1,3 @@
+variant,workers,wall_seconds,candidate_throughput_per_second,aggregate_worker_cpu_seconds,sum_of_per_process_peak_working_sets_mb,max_per_process_peak_working_set_mb
+E0-12worker,12,119.23566710000159,8291.713579048586,1414.8125,1199.484,100.473
+E2A-final-12worker,12,1.0054770999995526,983282.4636189525,8.828125,1202.059,100.664

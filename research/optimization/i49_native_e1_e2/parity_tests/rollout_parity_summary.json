@@ -1,0 +1,39 @@
+{
+  "rollouts": 2,
+  "passed": 2,
+  "failed": 0,
+  "rows": [
+    {
+      "position": 66,
+      "category": "A",
+      "E0_seconds": 44.664947899989784,
+      "E2A_seconds": 44.68504800001392,
+      "rollout_speedup": 0.9995501828704731,
+      "E0_audit": "PASS",
+      "E2A_audit": "PASS",
+      "decision_signature_exact": true,
+      "ledger_signature_and_J_match": true,
+      "J": "2497114.095333333333333333333",
+      "distance_km": "10576.2",
+      "tardiness_seconds": "898923.0",
+      "late_orders": 632,
+      "status": "PASS"
+    },
+    {
+      "position": 71,
+      "category": "A",
+      "E0_seconds": 47.27535069998703,
+      "E2A_seconds": 47.289243600011105,
+      "rollout_speedup": 0.9997062143742119,
+      "E0_audit": "PASS",
+      "E2A_audit": "PASS",
+      "decision_signature_exact": true,
+      "ledger_signature_and_J_match": true,
+      "J": "2292866.716",
+      "distance_km": "11671.6",
+      "tardiness_seconds": "825390.0",
+      "late_orders": 559,
+      "status": "PASS"
+    }
+  ]
+}

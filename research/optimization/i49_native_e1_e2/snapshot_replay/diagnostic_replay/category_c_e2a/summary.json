@@ -1,0 +1,16 @@
+{
+  "category": "C",
+  "requested": 17,
+  "pass": 0,
+  "timeout": 17,
+  "error": 0,
+  "process_error": 0,
+  "workers": 12,
+  "wall_seconds": 601.7415838000015,
+  "ledger_access": false,
+  "training": false,
+  "completed_rollouts": 0,
+  "right_censored": 17,
+  "censor_limit_s": 300.0,
+  "completed_runtime_seconds_recorded_for_censored": false
+}
