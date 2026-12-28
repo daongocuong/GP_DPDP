@@ -1,0 +1,75 @@
+case_id,vehicles,ports_pickup,ports_delivery,pickup_factory,delivery_factory,same_factory,baseline_wait_seconds,base_distance,route_lengths,E0_candidates,E2A_candidates,E0_accelerated,E2A_accelerated,accelerated_restored,S_score_self_check,candidate_features_S_exact,group_result_exact,R_scores_exact,R_ranking_exact,selected_insertion_exact,selected_insertion,status
+repeated_visits_distinct_count,2,2,2,0,1,False,0.0,138.0,"[24, 24]",650,650,0,650,650,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+vehicles_less_than_ports,2,3,3,0,1,False,0.0,182.0,"[24, 24]",650,650,650,650,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+vehicles_equal_ports,2,2,2,0,1,False,0.0,170.0,"[24, 24]",650,650,0,650,650,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+vehicles_more_than_ports,3,2,2,0,1,False,1800.0,240.0,"[24, 24, 24]",975,975,0,0,0,True,True,True,True,True,True,"{""vehicle"":2,""pickup_index"":0,""delivery_index"":1}",PASS
+simultaneous_arrivals,2,2,2,1,2,False,1800.0,104.0,"[24, 24]",650,650,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+active_service_and_waiting_vehicle,2,2,2,1,2,False,1800.0,202.0,"[25, 25]",702,702,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+insertion_changes_factory_order,2,2,2,0,1,False,0.0,192.0,"[28, 28]",870,870,0,870,870,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+cross_vehicle_real_port_contention,3,2,2,1,2,False,5400.0,261.0,"[26, 26, 26]",1134,1134,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+same_factory_pickup_delivery_guard,2,2,2,1,1,True,0.0,8.0,"[24, 24]",650,650,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+short_route_guard,2,2,2,0,1,False,0.0,150.0,"[23, 23]",600,600,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_00,4,4,4,2,2,True,28060.0,336.0,"[27, 28, 31, 29]",1806,1806,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_01,2,2,1,1,0,False,1860.0,179.0,"[30, 26]",874,874,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_02,2,1,1,1,1,True,8300.0,143.0,"[30, 31]",1024,1024,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_03,1,3,3,0,0,True,0.0,57.0,[26],378,378,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_04,3,3,3,1,1,True,400.0,254.0,"[33, 33, 32]",1717,1717,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_05,2,4,3,2,1,False,6880.0,164.0,"[33, 34]",1225,1225,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_06,1,2,2,1,1,True,0.0,62.0,[29],465,465,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_07,4,3,1,0,2,False,40440.0,286.0,"[26, 30, 27, 28]",1627,1627,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":1,""delivery_index"":2}",PASS
+random_08,3,3,3,2,2,True,2620.0,227.0,"[31, 31, 32]",1617,1617,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_09,3,2,2,1,3,False,4360.0,191.0,"[26, 26, 27]",1162,1162,0,0,0,True,True,True,True,True,True,"{""vehicle"":2,""pickup_index"":0,""delivery_index"":1}",PASS
+random_10,2,3,3,0,0,True,7740.0,139.0,"[27, 29]",871,871,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_11,2,4,3,2,3,False,3620.0,192.0,"[33, 32]",1156,1156,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_12,1,2,1,1,0,False,700.0,65.0,[35],666,666,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_13,4,2,2,2,0,False,54300.0,297.0,"[29, 30, 28, 30]",1892,1892,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":3,""delivery_index"":19}",PASS
+random_14,2,4,1,4,2,False,1320.0,128.0,"[28, 26]",813,813,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_15,1,3,3,3,1,False,0.0,67.0,[27],406,406,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_16,2,2,2,2,2,True,0.0,169.0,"[32, 29]",1026,1026,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_17,4,4,1,2,1,False,53160.0,325.0,"[31, 30, 33, 33]",2214,2214,0,0,0,True,True,True,True,True,True,"{""vehicle"":3,""pickup_index"":0,""delivery_index"":1}",PASS
+random_18,1,3,4,1,0,False,0.0,64.0,[31],496,496,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_19,2,1,2,2,3,False,8400.0,158.0,"[27, 25]",703,703,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":1,""delivery_index"":2}",PASS
+random_20,3,4,3,1,0,False,35660.0,271.0,"[33, 35, 32]",1822,1822,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_21,3,3,3,1,1,True,5780.0,162.0,"[28, 27, 27]",1247,1247,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_22,2,1,3,2,1,False,8260.0,151.0,"[29, 30]",961,961,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_23,4,4,3,0,1,False,9380.0,418.0,"[35, 33, 33, 35]",2452,2452,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":9,""delivery_index"":25}",PASS
+random_24,2,2,2,0,1,False,200.0,161.0,"[30, 31]",1024,1024,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_25,4,2,1,2,1,False,56820.0,299.0,"[26, 29, 30, 29]",1774,1774,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_26,1,2,1,2,1,False,0.0,83.0,[29],435,435,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_27,1,2,2,2,2,True,0.0,75.0,[28],435,435,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_28,2,4,3,0,1,False,900.0,172.0,"[29, 30]",930,930,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_29,1,2,1,2,0,False,0.0,62.0,[27],406,406,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_30,3,1,3,2,0,False,34120.0,234.0,"[28, 31, 31]",1491,1491,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_31,3,4,1,1,0,False,11180.0,279.0,"[31, 31, 30]",1552,1552,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_32,4,4,1,0,2,False,22860.0,321.0,"[30, 33, 31, 30]",2115,2115,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_33,1,2,2,1,0,False,0.0,79.0,[31],496,496,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_34,1,4,4,2,2,True,0.0,40.0,[27],406,406,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_35,1,2,2,3,2,False,700.0,80.0,[28],435,435,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_36,2,1,2,3,2,False,0.0,127.0,"[32, 32]",1089,1089,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_37,1,1,4,2,3,False,0.0,63.0,[25],351,351,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_38,1,3,2,0,2,False,700.0,77.0,[32],561,561,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_39,3,1,3,3,2,False,9060.0,232.0,"[32, 30, 33]",1652,1652,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_40,2,1,1,2,2,True,13420.0,140.0,"[27, 27]",812,812,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_41,4,2,2,0,0,True,23700.0,405.0,"[31, 33, 31, 31]",2147,2147,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_42,3,1,3,1,0,False,40520.0,161.0,"[25, 28, 25]",1137,1137,0,0,0,True,True,True,True,True,True,"{""vehicle"":2,""pickup_index"":0,""delivery_index"":1}",PASS
+random_43,1,4,4,3,4,False,0.0,78.0,[27],406,406,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_44,4,2,2,1,1,True,47840.0,283.0,"[25, 25, 25, 27]",1459,1459,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_45,2,2,1,0,2,False,16180.0,125.0,"[31, 34]",1158,1158,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_46,2,4,4,1,1,True,9920.0,128.0,"[24, 27]",731,731,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_47,3,1,1,2,2,True,27800.0,242.0,"[27, 25, 28]",1192,1192,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_48,1,1,4,1,2,False,700.0,93.0,[30],496,496,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_49,1,1,4,0,1,False,700.0,66.0,[27],406,406,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_50,1,3,2,1,3,False,0.0,70.0,[29],435,435,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":1,""delivery_index"":2}",PASS
+random_51,3,1,1,3,1,False,26980.0,248.0,"[26, 28, 28]",1219,1219,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_52,2,4,4,0,0,True,11060.0,129.0,"[28, 26]",813,813,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_53,3,2,4,0,1,False,400.0,229.0,"[26, 25, 28]",1164,1164,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_54,2,4,1,0,2,False,6280.0,122.0,"[27, 29]",871,871,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_55,3,3,3,1,0,False,1400.0,218.0,"[32, 33, 33]",1751,1751,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_56,3,4,1,3,2,False,19900.0,222.0,"[28, 27, 27]",1247,1247,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_57,2,1,2,1,0,False,13880.0,151.0,"[31, 31]",1056,1056,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_58,4,1,3,2,1,False,12240.0,352.0,"[34, 30, 30, 31]",2119,2119,0,0,0,True,True,True,True,True,True,"{""vehicle"":3,""pickup_index"":0,""delivery_index"":1}",PASS
+random_59,2,3,3,2,0,False,0.0,122.0,"[28, 32]",996,996,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_60,3,2,1,2,0,False,14860.0,224.0,"[31, 34, 30]",1654,1654,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_61,1,2,2,0,2,False,0.0,96.0,[32],561,561,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
+random_62,2,3,1,1,3,False,1620.0,166.0,"[32, 32]",1122,1122,0,0,0,True,True,True,True,True,True,"{""vehicle"":1,""pickup_index"":0,""delivery_index"":1}",PASS
+random_63,1,3,2,1,2,False,0.0,79.0,[33],595,595,0,0,0,True,True,True,True,True,True,"{""vehicle"":0,""pickup_index"":0,""delivery_index"":1}",PASS
