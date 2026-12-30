@@ -1,0 +1,378 @@
+﻿{
+    "schema":  "gpdp-suspended-run-processes-v1",
+    "suspended_at":  "2026-12-29T19:20:43.1443035+07:00",
+    "driver_status_path":  "research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\background_driver_status.json",
+    "processes":  [
+                      {
+                          "role":  "driver",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  14480,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  1.609375,
+                          "rss_mb":  87.1
+                      },
+                      {
+                          "role":  "scheduler",
+                          "variant":  "E0",
+                          "key":  "",
+                          "pid":  6524,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "scheduler",
+                          "variant":  "E2A",
+                          "key":  "priority11",
+                          "pid":  7788,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E0",
+                          "key":  "I49_p38",
+                          "pid":  8872,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.15625,
+                          "rss_mb":  66.6
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E0",
+                          "key":  "I49_p41",
+                          "pid":  10448,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  694.75,
+                          "rss_mb":  74.6
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E0",
+                          "key":  "I57_p38",
+                          "pid":  16420,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  687.984375,
+                          "rss_mb":  70
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E0",
+                          "key":  "I57_p41",
+                          "pid":  10956,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  694.796875,
+                          "rss_mb":  76.2
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E0",
+                          "key":  "I57_p42",
+                          "pid":  15980,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.859375,
+                          "rss_mb":  79.3
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p38",
+                          "pid":  19924,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.921875,
+                          "rss_mb":  66.6
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p41",
+                          "pid":  3676,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  693.1875,
+                          "rss_mb":  77.9
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p42",
+                          "pid":  16872,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  693.40625,
+                          "rss_mb":  80.5
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I57_p38",
+                          "pid":  7108,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.828125,
+                          "rss_mb":  70.4
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I57_p41",
+                          "pid":  2960,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  693.171875,
+                          "rss_mb":  92.8
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I57_p42",
+                          "pid":  12448,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.375,
+                          "rss_mb":  81.6
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p12",
+                          "pid":  12400,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  689.828125,
+                          "rss_mb":  71.5
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I57_p12",
+                          "pid":  14548,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  692.796875,
+                          "rss_mb":  74.6
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p86",
+                          "pid":  21492,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.25,
+                          "rss_mb":  71.4
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I57_p86",
+                          "pid":  18964,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.765625,
+                          "rss_mb":  72.4
+                      },
+                      {
+                          "role":  "rollout",
+                          "variant":  "E2A",
+                          "key":  "I49_p17",
+                          "pid":  18392,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  691.8125,
+                          "rss_mb":  75.8
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  2200,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.34375,
+                          "rss_mb":  15.1
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  2528,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.03125,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  7380,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  9676,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  11828,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  12056,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  12188,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  12564,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  12596,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  15328,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  15852,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  17648,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  18908,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  19256,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  19364,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  19556,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.375,
+                          "rss_mb":  14.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  20764,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0,
+                          "rss_mb":  3.9
+                      },
+                      {
+                          "role":  "rollout_wrapper_or_child",
+                          "variant":  "",
+                          "key":  "",
+                          "pid":  22804,
+                          "result":  "suspended",
+                          "ntstatus":  0,
+                          "cpu_before":  0.015625,
+                          "rss_mb":  3.9
+                      }
+                  ],
+    "updated_at":  "2026-12-29T19:23:36.6631649+07:00"
+}

@@ -1,0 +1,122 @@
+# Kiểm toán runtime E0 và E2-A
+
+Mốc đo 2026-12-30 08:32:33 (+07:00). Nhánh `optimization/i49-native-e1-e2`. Đã đọc 151 tệp benchmark.
+
+- E0 có 30 PASS và 5 đang chạy. E2-A có 4 PASS, 4 đang chạy, 4 tạm giữ và 23 chưa khởi chạy. Ba cặp hoàn tất khớp parity.
+- Ghi nhận tối thiểu 98.808 CPU-hours của rollout, trong đó 3.076 CPU-hours từ mẫu các lượt bị gián đoạn. Tổng CPU-hours đầy đủ là UNKNOWN.
+- Mốc start sớm nhất còn trong marker là 2026-12-29 14:14:25 (+07:00), cách mốc đo 18:18:08. Wall-clock từ lần khởi chạy đầu tiên, thời gian mất do restart và tổng thời gian suspend ngoài lịch là UNKNOWN. Thời gian chồng lấn giữa các worker chỉ tính một lần trên đồng hồ chung.
+- Có 15 lần cooldown, tương ứng 45 phút wall-clock và 7 giờ 15 phút cộng dồn trên các slot rollout được nghỉ.
+- Có 9 worker đang tính, 4 rollout tạm giữ trong RAM và 3 slot tính toán còn trống dưới trần 12. CPU toàn máy khoảng 60.95%. Tổng RSS của 13 PID rollout là 875.5 MiB. RAM toàn máy UNKNOWN.
+- Scheduler E0 thoát khoảng 02:29 với WinError 5 khi thay progress.json. Cả 5 worker E0 còn sống và tăng CPU. Cả 4 worker E2-A đang tính cũng tăng khoảng 14 giây CPU giữa hai mẫu. Bốn PID tạm giữ tăng 0 giây CPU. Log thiếu mốc quyết định mô phỏng nên chưa xác định được số bước tiến triển hay kết luận bị treo.
+- JSON PASS lưu runtime hoàn thành và CPU time, còn timestamp start/end chính xác là UNKNOWN. CSV ghi riêng mtime để tham khảo. Elapsed của PID hiện tại bao gồm khoảng nghỉ. Số lượt gián đoạn/chạy lại trong archive là mức tối thiểu. QUEUED biểu thị ca chưa có hồ sơ khởi chạy tại mốc đo.
+- Tỷ lệ thời gian chỉ là số đo quan sát vì hai phiên bản chạy chồng lấn và có cooldown.
+
+## Bảng 35 cặp
+
+| instance | individual | E0_status | E0_start | E0_end | E0_runtime_hms | E0_cpu_hms | E0_elapsed_unfinished | E0_archived_interruptions_min | E0_archived_restarts_min | E0_all_attempt_wall_s | E2A_status | E2A_start | E2A_end | E2A_runtime_hms | E2A_cpu_hms | E2A_elapsed_unfinished | E2A_archived_interruptions_min | E2A_archived_restarts_min | E2A_all_attempt_wall_s | observed_ratio | parity |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 17 | P12 | PASS | UNKNOWN | UNKNOWN | 00:00:10 | 00:00:06 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 17 | P41 | PASS | UNKNOWN | UNKNOWN | 00:00:13 | 00:00:08 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 17 | P86 | PASS | UNKNOWN | UNKNOWN | 00:00:07 | 00:00:05 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 17 | P87 | PASS | UNKNOWN | UNKNOWN | 00:00:06 | 00:00:04 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 17 | P00 | PASS | UNKNOWN | UNKNOWN | 00:00:05 | 00:00:05 | UNKNOWN | 0 | 0 | UNKNOWN | PASS | UNKNOWN | UNKNOWN | 00:00:04 | 00:00:04 | UNKNOWN | 0 | 0 | UNKNOWN | 1.1168 | PASS |
+| 41 | P12 | PASS | UNKNOWN | UNKNOWN | 01:27:10 | 00:41:15 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P38 | PASS | UNKNOWN | UNKNOWN | 02:40:03 | 02:39:22 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P41 | PASS | UNKNOWN | UNKNOWN | 00:05:09 | 00:02:28 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P42 | PASS | UNKNOWN | UNKNOWN | 01:23:23 | 00:39:27 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P86 | PASS | UNKNOWN | UNKNOWN | 00:26:12 | 00:12:36 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P17 | PASS | UNKNOWN | UNKNOWN | 00:36:07 | 00:17:16 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P54 | PASS | UNKNOWN | UNKNOWN | 00:22:26 | 00:10:44 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P87 | PASS | UNKNOWN | UNKNOWN | 00:06:44 | 00:03:10 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P28 | PASS | UNKNOWN | UNKNOWN | 00:07:27 | 00:03:33 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 41 | P00 | PASS | UNKNOWN | UNKNOWN | 00:02:42 | 00:01:18 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P12 | PASS | UNKNOWN | UNKNOWN | 03:20:49 | 02:23:07 | UNKNOWN | 0 | 0 | UNKNOWN | PASS | UNKNOWN | UNKNOWN | 02:12:39 | 01:59:15 | UNKNOWN | 2 | 2 | UNKNOWN | 1.5139 | PASS |
+| 49 | P38 | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:22 | 08:14:13 | 2 | 2 | UNKNOWN | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:26 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P41 | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:25 | 08:14:13 | 2 | 2 | UNKNOWN | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:24 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P42 | PASS | UNKNOWN | UNKNOWN | 03:17:39 | 03:16:45 | UNKNOWN | 0 | 0 | UNKNOWN | PASS | UNKNOWN | UNKNOWN | 02:48:28 | 02:31:55 | UNKNOWN | 2 | 2 | UNKNOWN | 1.1732 | PASS |
+| 49 | P86 | PASS | UNKNOWN | UNKNOWN | 01:42:52 | 00:49:18 | UNKNOWN | 0 | 0 | UNKNOWN | SUSPENDED | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 00:10:27 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P17 | PASS | UNKNOWN | UNKNOWN | 01:39:14 | 00:46:56 | UNKNOWN | 0 | 0 | UNKNOWN | SUSPENDED | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 00:10:27 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P54 | PASS | UNKNOWN | UNKNOWN | 01:27:14 | 00:41:15 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P87 | PASS | UNKNOWN | UNKNOWN | 00:24:55 | 00:12:01 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P28 | PASS | UNKNOWN | UNKNOWN | 00:25:09 | 00:12:04 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 49 | P00 | PASS | UNKNOWN | UNKNOWN | 00:05:40 | 00:02:39 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P12 | PASS | UNKNOWN | UNKNOWN | 03:33:34 | 03:32:36 | UNKNOWN | 0 | 0 | UNKNOWN | SUSPENDED | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 00:10:28 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P38 | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:25 | 08:14:13 | 2 | 2 | UNKNOWN | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:26 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P41 | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:26 | 08:14:13 | 2 | 2 | UNKNOWN | PASS | UNKNOWN | UNKNOWN | 00:14:29 | 00:10:51 | UNKNOWN | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P42 | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:24 | 08:14:13 | 2 | 2 | UNKNOWN | RUNNING | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 07:26:26 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P86 | PASS | UNKNOWN | UNKNOWN | 02:38:02 | 01:56:59 | UNKNOWN | 0 | 0 | UNKNOWN | SUSPENDED | 2026-12-30T00:18:20+07:00 | UNKNOWN | UNKNOWN | 00:10:30 | 08:14:13 | 2 | 2 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P17 | PASS | UNKNOWN | UNKNOWN | 02:38:43 | 01:59:54 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P54 | PASS | UNKNOWN | UNKNOWN | 01:56:44 | 01:42:56 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P87 | PASS | UNKNOWN | UNKNOWN | 00:37:54 | 00:26:30 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P28 | PASS | UNKNOWN | UNKNOWN | 00:34:37 | 00:24:39 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+| 57 | P00 | PASS | UNKNOWN | UNKNOWN | 00:04:21 | 00:02:58 | UNKNOWN | 0 | 0 | UNKNOWN | QUEUED | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN | 0 | 0 | UNKNOWN | UNKNOWN | INCOMPLETE |
+
+## Mẫu CPU Windows của các rollout còn PID
+
+| case | variant | pid | state | sample1 | sample2 | cpu1_s | cpu2_s | delta_cpu_s | rss_mib |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I49_p38 | E0 | 22000 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26768.359375 | 26782.421875 | 14.0625 | 66.82 |
+| I49_p38 | E2A | 22124 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26772.265625 | 26786.328125 | 14.0625 | 67.66 |
+| I49_p41 | E0 | 10332 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26771.046875 | 26785.078125 | 14.03125 | 70.29 |
+| I49_p41 | E2A | 18880 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26770.328125 | 26784.421875 | 14.09375 | 66.16 |
+| I49_p86 | E2A | 22356 | SUSPENDED | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 626.515625 | 626.515625 | 0.0 | 56.48 |
+| I49_p17 | E2A | 22292 | SUSPENDED | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 626.609375 | 626.609375 | 0.0 | 64.61 |
+| I57_p12 | E2A | 20132 | SUSPENDED | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 628.265625 | 628.265625 | 0.0 | 63.11 |
+| I57_p38 | E0 | 21292 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26771.1875 | 26785.28125 | 14.09375 | 70.36 |
+| I57_p38 | E2A | 22404 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26771.984375 | 26786.015625 | 14.03125 | 72.43 |
+| I57_p41 | E0 | 2060 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26771.5 | 26785.59375 | 14.09375 | 66.45 |
+| I57_p42 | E0 | 19816 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26769.546875 | 26783.640625 | 14.09375 | 76.11 |
+| I57_p42 | E2A | 22504 | RUNNING | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 26771.984375 | 26786.0625 | 14.078125 | 76.07 |
+| I57_p86 | E2A | 22444 | SUSPENDED | 2026-12-30T08:32:19+07:00 | 2026-12-30T08:32:33+07:00 | 630.03125 | 630.03125 | 0.0 | 58.97 |
+
+## Thống kê theo instance
+
+| variant | instance | n | min | median | mean | max |
+| --- | --- | --- | --- | --- | --- | --- |
+| E0 | 17 | 5 | 00:00:05 | 00:00:07 | 00:00:08 | 00:00:13 |
+| E0 | 41 | 10 | 00:02:42 | 00:24:19 | 00:43:44 | 02:40:03 |
+| E0 | 49 | 8 | 00:05:40 | 01:33:14 | 01:32:57 | 03:20:49 |
+| E0 | 57 | 7 | 00:04:21 | 01:56:44 | 01:43:25 | 03:33:34 |
+| E2A | 17 | 1 | 00:00:04 | 00:00:04 | 00:00:04 | 00:00:04 |
+| E2A | 41 | 0 | UNKNOWN | UNKNOWN | UNKNOWN | UNKNOWN |
+| E2A | 49 | 2 | 02:12:39 | 02:30:33 | 02:30:33 | 02:48:28 |
+| E2A | 57 | 1 | 00:14:29 | 00:14:29 | 00:14:29 | 00:14:29 |
+
+## Rollout hoàn tất, từ chậm đến nhanh
+
+| case | instance | variant | runtime_s | runtime_hms |
+| --- | --- | --- | --- | --- |
+| I57_p12 | 57 | E0 | 12814.443314 | 03:33:34 |
+| I49_p12 | 49 | E0 | 12049.069347 | 03:20:49 |
+| I49_p42 | 49 | E0 | 11858.852728 | 03:17:39 |
+| I49_p42 | 49 | E2A | 10107.899753 | 02:48:28 |
+| I41_p38 | 41 | E0 | 9602.827592 | 02:40:03 |
+| I57_p17 | 57 | E0 | 9523.369096 | 02:38:43 |
+| I57_p86 | 57 | E0 | 9481.750529 | 02:38:02 |
+| I49_p12 | 49 | E2A | 7958.952643 | 02:12:39 |
+| I57_p54 | 57 | E0 | 7004.278574 | 01:56:44 |
+| I49_p86 | 49 | E0 | 6172.106151 | 01:42:52 |
+| I49_p17 | 49 | E0 | 5954.12398 | 01:39:14 |
+| I49_p54 | 49 | E0 | 5234.427564 | 01:27:14 |
+| I41_p12 | 41 | E0 | 5229.620944 | 01:27:10 |
+| I41_p42 | 41 | E0 | 5003.093267 | 01:23:23 |
+| I57_p87 | 57 | E0 | 2273.889153 | 00:37:54 |
+| I41_p17 | 41 | E0 | 2166.671483 | 00:36:07 |
+| I57_p28 | 57 | E0 | 2077.456042 | 00:34:37 |
+| I41_p86 | 41 | E0 | 1571.980151 | 00:26:12 |
+| I49_p28 | 49 | E0 | 1509.038138 | 00:25:09 |
+| I49_p87 | 49 | E0 | 1495.207526 | 00:24:55 |
+| I41_p54 | 41 | E0 | 1345.78178 | 00:22:26 |
+| I57_p41 | 57 | E2A | 868.744168 | 00:14:29 |
+| I41_p28 | 41 | E0 | 447.108724 | 00:07:27 |
+| I41_p87 | 41 | E0 | 403.826136 | 00:06:44 |
+| I49_p00 | 49 | E0 | 340.333981 | 00:05:40 |
+| I41_p41 | 41 | E0 | 308.717387 | 00:05:09 |
+| I57_p00 | 57 | E0 | 260.878548 | 00:04:21 |
+| I41_p00 | 41 | E0 | 161.963229 | 00:02:42 |
+| I17_p41 | 17 | E0 | 12.959599 | 00:00:13 |
+| I17_p12 | 17 | E0 | 9.931709 | 00:00:10 |
+| I17_p86 | 17 | E0 | 6.583257 | 00:00:07 |
+| I17_p87 | 17 | E0 | 6.320811 | 00:00:06 |
+| I17_p00 | 17 | E0 | 4.805319 | 00:00:05 |
+| I17_p00 | 17 | E2A | 4.302909 | 00:00:04 |

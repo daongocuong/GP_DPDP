@@ -21,7 +21,9 @@
     "57": [12, 38, 41, 42, 86, 17, 54, 87, 28, 0]
   },
   "selection_notes": "I17: two category-C, one category-B, and two category-A trees. I41/I49/I57: four C, three B, three A. Categories are historical I49 G0 timeout groups; the trees are controlled replay subjects, not independent instance-trained populations.",
-  "parallel_workers": 16,
+  "parallel_workers": 12,
+  "concurrent_worker_plan": "During the overlapping tail, keep five E0 rollout workers and seven E2-A rollout workers active. Park four lower-priority E2-A tasks in process memory. Once E0 is terminal, resume those four and continue the full E2-A matrix at a 12-worker cap.",
+  "cooling_policy": {"initial_break_seconds": 180, "break_interval_seconds": 1800, "break_duration_seconds": 180},
   "per_rollout_wall_timeout_seconds": null,
   "event_horizon_seconds": 31536000,
   "resume": "Each variant/instance/position has an atomic JSON result. PASS records are skipped. A live child PID is adopted after parent restart. Missing or INCOMPLETE records are queued again.",

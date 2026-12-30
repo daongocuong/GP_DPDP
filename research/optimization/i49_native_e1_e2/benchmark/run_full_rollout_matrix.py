@@ -51,9 +51,13 @@ def main() -> int:
     parser.add_argument("--results-root", type=Path, required=True)
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--poll-seconds", type=float, default=5.0)
+    parser.add_argument("--max-tasks", type=int,
+                        help="Run only the first N tasks in the configured priority order")
+    parser.add_argument("--progress-file", type=Path,
+                        help="Optional progress JSON path; defaults to <variant>/progress.json")
     args = parser.parse_args()
-    if args.workers != 16:
-        raise ValueError("The requested benchmark uses exactly 16 parallel rollout workers")
+    if not 1 <= args.workers <= 16:
+        raise ValueError("The benchmark worker limit must be between 1 and 16")
 
     build_runtime = args.build_runtime.resolve()
     source_root = args.source_root.resolve()
@@ -68,6 +72,27 @@ def main() -> int:
     measurements.mkdir(exist_ok=True)
     script = Path(__file__).with_name("full_rollout_one.py")
     tasks = [(instance, position) for instance, positions in SELECTION.items() for position in positions]
+    if args.variant == "E2A":
+        critical = [(49, 38), (49, 41), (49, 42),
+                    (57, 38), (57, 41), (57, 42)]
+        large_remaining = [(instance, position)
+                           for position in SELECTION[49]
+                           if position not in (38, 41, 42)
+                           for instance in (49, 57)]
+        small_instances = [(instance, position)
+                           for instance in (41, 17)
+                           for position in SELECTION[instance]]
+        tasks = critical + large_remaining + small_instances
+    matrix_task_count = len(tasks)
+    if args.max_tasks is not None:
+        if not 1 <= args.max_tasks <= matrix_task_count:
+            raise ValueError(f"--max-tasks must be between 1 and {matrix_task_count}")
+        tasks = tasks[:args.max_tasks]
+    scheduled_task_count = len(tasks)
+    task_scope = "priority-prefix" if scheduled_task_count < matrix_task_count else "full-matrix"
+    progress_path = (args.progress_file.resolve() if args.progress_file
+                     else root / "progress.json")
+    progress_path.parent.mkdir(parents=True, exist_ok=True)
     attempts: dict[str, int] = {}
     active: dict[str, tuple[subprocess.Popen | None, int, Path | None]] = {}
     started = time.perf_counter()
@@ -130,10 +155,12 @@ def main() -> int:
                         row["error"] = value.get("error", "adopted child exited before a PASS result")
         progress = {"schema": "gpdp-full-rollout-progress-v1", "variant": args.variant,
                     "worker_limit": args.workers, "wall_seconds": round(time.perf_counter() - started, 3),
+                    "task_scope": task_scope, "matrix_task_count": matrix_task_count,
+                    "scheduled_task_count": scheduled_task_count,
                     "completed_pass": sum(x["status"] == "PASS" for x in task_rows),
                     "incomplete": sum(x["status"] == "INCOMPLETE" for x in task_rows),
                     "running": len(active), "queued": len(queue), "tasks": task_rows}
-        atomic_json(root / "progress.json", progress)
+        atomic_json(progress_path, progress)
         print(json.dumps({k: progress[k] for k in ("variant", "completed_pass", "incomplete", "running", "queued", "wall_seconds")},
                          separators=(",", ":")), flush=True)
         if queue or active:
@@ -141,10 +168,12 @@ def main() -> int:
 
     final = {"schema": "gpdp-full-rollout-progress-v1", "variant": args.variant,
              "worker_limit": args.workers, "wall_seconds": round(time.perf_counter() - started, 3),
+             "task_scope": task_scope, "matrix_task_count": matrix_task_count,
+             "scheduled_task_count": scheduled_task_count,
              "completed_pass": sum(x["status"] == "PASS" for x in task_rows),
              "incomplete": sum(x["status"] != "PASS" for x in task_rows), "running": 0, "queued": 0,
              "tasks": task_rows}
-    atomic_json(root / "progress.json", final)
+    atomic_json(progress_path, final)
     print(json.dumps({k: final[k] for k in ("variant", "completed_pass", "incomplete", "wall_seconds")},
                      separators=(",", ":")), flush=True)
     return 0 if final["incomplete"] == 0 else 1

@@ -1,0 +1,90 @@
+{
+  "logs": [
+    [
+      "20261229_190811_E0_resume_5.stdout.log",
+      181,
+      {
+        "variant": "E0",
+        "completed_pass": 30,
+        "incomplete": 0,
+        "running": 5,
+        "queued": 0,
+        "wall_seconds": 0.038
+      },
+      {
+        "variant": "E0",
+        "completed_pass": 30,
+        "incomplete": 0,
+        "running": 5,
+        "queued": 0,
+        "wall_seconds": 900.694
+      }
+    ],
+    [
+      "20261229_190811_E2A_priority_11.stdout.log",
+      181,
+      {
+        "variant": "E2A",
+        "completed_pass": 0,
+        "incomplete": 0,
+        "running": 11,
+        "queued": 0,
+        "wall_seconds": 0.086
+      },
+      {
+        "variant": "E2A",
+        "completed_pass": 0,
+        "incomplete": 0,
+        "running": 11,
+        "queued": 0,
+        "wall_seconds": 900.696
+      }
+    ],
+    [
+      "20261230_001820_E0_resume_5.stdout.log",
+      1567,
+      {
+        "variant": "E0",
+        "completed_pass": 30,
+        "incomplete": 0,
+        "running": 5,
+        "queued": 0,
+        "wall_seconds": 0.047
+      },
+      {
+        "variant": "E0",
+        "completed_pass": 30,
+        "incomplete": 0,
+        "running": 5,
+        "queued": 0,
+        "wall_seconds": 7835.864
+      }
+    ],
+    [
+      "20261230_001820_E2A_priority_11.stdout.log",
+      5927,
+      {
+        "variant": "E2A",
+        "completed_pass": 0,
+        "incomplete": 0,
+        "running": 11,
+        "queued": 0,
+        "wall_seconds": 0.082
+      },
+      {
+        "variant": "E2A",
+        "completed_pass": 3,
+        "incomplete": 0,
+        "running": 8,
+        "queued": 0,
+        "wall_seconds": 29650.213
+      }
+    ]
+  ],
+  "errors_and_rollout_log_tails": [
+    [
+      "background_logs\\20261230_001820_E0_resume_5.stderr.log",
+      "Traceback (most recent call last):\n  File \"D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\run_full_rollout_matrix.py\", line 183, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\run_full_rollout_matrix.py\", line 163, in main\n    atomic_json(progress_path, progress)\n    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\run_full_rollout_matrix.py\", line 40, in atomic_json\n    os.replace(temporary, path)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^\nPermissionError: [WinError 5] Access is denied: 'D:\\\\LA\\\\opt49\\\\research\\\\optimization\\\\i49_native_e1_e2\\\\benchmark\\\\full_rollout\\\\E0\\\\progress.json.tmp' -> 'D:\\\\LA\\\\opt49\\\\research\\\\optimization\\\\i49_native_e1_e2\\\\benchmark\\\\full_rollout\\\\E0\\\\progress.json'"
+    ]
+  ]
+}

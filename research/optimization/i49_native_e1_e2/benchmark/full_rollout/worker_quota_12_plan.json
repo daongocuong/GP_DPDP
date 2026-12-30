@@ -1,0 +1,137 @@
+﻿{
+    "schema":  "gpdp-worker-quota-12-v1",
+    "created_at":  "2026-12-30T00:29:29.6537089+07:00",
+    "worker_cap":  12,
+    "e0_live_at_adjustment":  5,
+    "e2a_live_at_adjustment":  11,
+    "e2a_compute_workers_to_hold":  4,
+    "cooldown_interval_seconds":  1800,
+    "cooldown_duration_seconds":  180,
+    "old_driver_pid":  18788,
+    "e0_scheduler_pid":  22432,
+    "e2a_priority_scheduler_pid":  22060,
+    "e0_live_processes":  [
+                              {
+                                  "key":  "I49_p38",
+                                  "pid":  22000
+                              },
+                              {
+                                  "key":  "I49_p41",
+                                  "pid":  10332
+                              },
+                              {
+                                  "key":  "I57_p38",
+                                  "pid":  21292
+                              },
+                              {
+                                  "key":  "I57_p41",
+                                  "pid":  2060
+                              },
+                              {
+                                  "key":  "I57_p42",
+                                  "pid":  19816
+                              }
+                          ],
+    "e2a_live_processes":  [
+                               {
+                                   "key":  "I49_p38",
+                                   "pid":  22124
+                               },
+                               {
+                                   "key":  "I49_p41",
+                                   "pid":  18880
+                               },
+                               {
+                                   "key":  "I49_p42",
+                                   "pid":  15284
+                               },
+                               {
+                                   "key":  "I57_p38",
+                                   "pid":  22404
+                               },
+                               {
+                                   "key":  "I57_p41",
+                                   "pid":  22140
+                               },
+                               {
+                                   "key":  "I57_p42",
+                                   "pid":  22504
+                               },
+                               {
+                                   "key":  "I49_p12",
+                                   "pid":  5424
+                               },
+                               {
+                                   "key":  "I57_p12",
+                                   "pid":  20132
+                               },
+                               {
+                                   "key":  "I49_p86",
+                                   "pid":  22356
+                               },
+                               {
+                                   "key":  "I57_p86",
+                                   "pid":  22444
+                               },
+                               {
+                                   "key":  "I49_p17",
+                                   "pid":  22292
+                               }
+                           ],
+    "held_processes":  [
+                           {
+                               "key":  "I49_p17",
+                               "pid":  22292
+                           },
+                           {
+                               "key":  "I57_p86",
+                               "pid":  22444
+                           },
+                           {
+                               "key":  "I49_p86",
+                               "pid":  22356
+                           },
+                           {
+                               "key":  "I57_p12",
+                               "pid":  20132
+                           }
+                       ],
+    "hold_suspend_results":  [
+                                 {
+                                     "role":  "old_driver",
+                                     "key":  "",
+                                     "pid":  18788,
+                                     "ok":  true,
+                                     "ntstatus":  0
+                                 },
+                                 {
+                                     "role":  "quota_held_e2a",
+                                     "key":  "I49_p17",
+                                     "pid":  22292,
+                                     "ok":  true,
+                                     "ntstatus":  0
+                                 },
+                                 {
+                                     "role":  "quota_held_e2a",
+                                     "key":  "I57_p86",
+                                     "pid":  22444,
+                                     "ok":  true,
+                                     "ntstatus":  0
+                                 },
+                                 {
+                                     "role":  "quota_held_e2a",
+                                     "key":  "I49_p86",
+                                     "pid":  22356,
+                                     "ok":  true,
+                                     "ntstatus":  0
+                                 },
+                                 {
+                                     "role":  "quota_held_e2a",
+                                     "key":  "I57_p12",
+                                     "pid":  20132,
+                                     "ok":  true,
+                                     "ntstatus":  0
+                                 }
+                             ],
+    "held_resumed":  false
+}

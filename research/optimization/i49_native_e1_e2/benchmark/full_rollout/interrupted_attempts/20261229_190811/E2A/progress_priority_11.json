@@ -1,0 +1,92 @@
+{
+  "schema": "gpdp-full-rollout-progress-v1",
+  "variant": "E2A",
+  "worker_limit": 11,
+  "wall_seconds": 600.605,
+  "task_scope": "priority-prefix",
+  "matrix_task_count": 35,
+  "scheduled_task_count": 11,
+  "completed_pass": 0,
+  "incomplete": 0,
+  "running": 11,
+  "queued": 0,
+  "tasks": [
+    {
+      "key": "I49_p38",
+      "instance": 49,
+      "position": 38,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p38.json"
+    },
+    {
+      "key": "I49_p41",
+      "instance": 49,
+      "position": 41,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p41.json"
+    },
+    {
+      "key": "I49_p42",
+      "instance": 49,
+      "position": 42,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p42.json"
+    },
+    {
+      "key": "I57_p38",
+      "instance": 57,
+      "position": 38,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I57_p38.json"
+    },
+    {
+      "key": "I57_p41",
+      "instance": 57,
+      "position": 41,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I57_p41.json"
+    },
+    {
+      "key": "I57_p42",
+      "instance": 57,
+      "position": 42,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I57_p42.json"
+    },
+    {
+      "key": "I49_p12",
+      "instance": 49,
+      "position": 12,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p12.json"
+    },
+    {
+      "key": "I57_p12",
+      "instance": 57,
+      "position": 12,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I57_p12.json"
+    },
+    {
+      "key": "I49_p86",
+      "instance": 49,
+      "position": 86,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p86.json"
+    },
+    {
+      "key": "I57_p86",
+      "instance": 57,
+      "position": 86,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I57_p86.json"
+    },
+    {
+      "key": "I49_p17",
+      "instance": 49,
+      "position": 17,
+      "status": "RUNNING",
+      "result": "D:\\LA\\opt49\\research\\optimization\\i49_native_e1_e2\\benchmark\\full_rollout\\E2A\\results\\I49_p17.json"
+    }
+  ]
+}

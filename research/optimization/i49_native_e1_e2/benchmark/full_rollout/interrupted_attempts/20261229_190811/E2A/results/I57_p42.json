@@ -1,0 +1,9 @@
+{
+  "status": "RUNNING",
+  "variant": "E2A",
+  "instance": 57,
+  "position": 42,
+  "pid": 18908,
+  "started_unix": 1798542832.5646422,
+  "stage": "running_rollout"
+}

@@ -1,0 +1,24 @@
+﻿{
+    "schema":  "gpdp-12worker-cooling-driver-v1",
+    "updated_at":  "2026-12-30T08:45:14.5797433+07:00",
+    "driver_pid":  15396,
+    "old_driver_pid":  18788,
+    "stage":  "cooldown_break",
+    "actual_worker_cap":  12,
+    "e0_worker_cap":  5,
+    "e2a_priority_active_worker_cap":  7,
+    "e2a_priority_scheduler_pid":  22060,
+    "e0_scheduler_pid":  22432,
+    "e2a_full_scheduler_pid":  0,
+    "e2a_held_pids":  [
+                          22292,
+                          22444,
+                          22356,
+                          20132
+                      ],
+    "cooling_interval_seconds":  1800,
+    "cooling_duration_seconds":  180,
+    "next_cooling_at":  "2026-12-30T08:45:12.3759072+07:00",
+    "last_cooling_start":  "",
+    "last_cooling_end":  ""
+}
