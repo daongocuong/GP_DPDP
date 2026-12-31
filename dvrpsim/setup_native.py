@@ -18,6 +18,12 @@ if os.environ.get("F4_PROFILE") == "1":
     F4_MACROS.append(("F4_PROFILE", "1"))
 if os.environ.get("F4_EXACT_DISTINCT") == "1":
     F4_MACROS.append(("F4_EXACT_DISTINCT", "1"))
+if os.environ.get("F4_GAP_CHECK") == "1":
+    F4_MACROS.append(("F4_GAP_CHECK", "1"))
+if os.environ.get("F4_OCCUPANCY") == "1":
+    F4_MACROS.append(("F4_OCCUPANCY", "1"))
+if os.environ.get("F4_BLOCKING") == "1":
+    F4_MACROS.append(("F4_BLOCKING", "1"))
 if os.environ.get("F4_CAPTURE") == "1":
     F4_MACROS.append(("F4_CAPTURE", "1"))
 
@@ -31,7 +37,7 @@ extensions = [
     Extension(
         "f4batch",
         [str(NATIVE / "f4batch.cpp")],
-        depends=[str(NATIVE / "segments.inc")],
+        depends=[str(NATIVE / "segments.inc"), str(NATIVE / "gapcheck.inc")],
         include_dirs=[pybind11.get_include(), str(NATIVE)],
         define_macros=F4_MACROS,
         language="c++",

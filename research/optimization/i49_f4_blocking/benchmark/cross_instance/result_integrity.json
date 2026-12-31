@@ -1,0 +1,28 @@
+{
+  "schema": "gpdp-i41-i57-f4-blocking-result-integrity-v1",
+  "passed": true,
+  "expected_results": 8,
+  "result_files_found": 8,
+  "passed_results": 8,
+  "failed_or_missing_cases": {},
+  "configuration_checks": {
+    "manifest_worker_limit_12": true,
+    "manifest_rollout_timeout_7200s": true,
+    "scheduler_worker_limit_matches_manifest": true,
+    "scheduler_timeout_matches_manifest": true
+  },
+  "missing_result_files": [],
+  "unexpected_result_files": [],
+  "checks": [
+    "manifest identity",
+    "partition/orders/items",
+    "tree and pair hashes",
+    "eval keys",
+    "native binary SHA-256",
+    "worker/timeout config in manifest and scheduler",
+    "audit PASS",
+    "J reported/recalculated equality",
+    "zero J error",
+    "fitness assigned"
+  ]
+}

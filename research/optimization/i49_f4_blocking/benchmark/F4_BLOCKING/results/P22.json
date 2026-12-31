@@ -1,0 +1,360 @@
+{
+  "eval_key": "8f7d24afb9ced9bed3036e331135383241f1dd54dc9bd6247ea887d1084eda68",
+  "seed_gp": 42,
+  "architecture": "Q1p",
+  "tree_hashes_ordered": [
+    "e003d901791839092f562506f260669ced915902663633a36a38dcaf73de3b7b",
+    "8c89549ed25510e654a69a60bdc8dc262d5ee7b3908e06234abc089a928e603f"
+  ],
+  "instance": 49,
+  "partition": "train",
+  "simulator_seed": 0,
+  "contract": "dpdp-execution-commitment-v3",
+  "orders": 2250,
+  "items": 4796,
+  "total_distance_km": "33188.1",
+  "total_delay_seconds": "3454430696.0",
+  "late_original_orders": 1741,
+  "J_reported": "9595641154.103222222222222222",
+  "J_recalculated": "9595641154.103222222222222222",
+  "J_error": "0E-18",
+  "orders_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "audit_status": "PASS",
+  "audit_decisions": 10913,
+  "physical_deliveries": 4796,
+  "seq_evaluations": 0,
+  "routing_evaluations": 0,
+  "elapsed_seconds": 2118.073751,
+  "worker_pid": 4704,
+  "decision_signature_sha256": "b7038e7004bf21d439905c0188a9879fffe7a6a10105bc058acd01b0acfd1c7c",
+  "initial_locations_sha256": "a593d93cae4ebb112dd1ebdf5e220fc09b72a0dfce211ab50827837c630c789f",
+  "feature_diagnostics": {
+    "terminal_values": {
+      "S.delta_distance_km": {
+        "count": 20322462,
+        "zero": 1390967,
+        "min": -0.2000000000007276,
+        "max": 147.10000000001673
+      },
+      "S.delta_tardiness_seconds": {
+        "count": 20322462,
+        "zero": 129249,
+        "min": -3218271.0,
+        "max": 19444732.0
+      },
+      "S.delta_waiting_seconds": {
+        "count": 20322462,
+        "zero": 19641212,
+        "min": -38796.0,
+        "max": 52284.0
+      },
+      "S.new_order_slack_seconds": {
+        "count": 20322462,
+        "zero": 21,
+        "min": -6483079.0,
+        "max": 12432.0
+      },
+      "S.min_residual_capacity": {
+        "count": 20322462,
+        "zero": 19557207,
+        "min": 0.0,
+        "max": 14.75
+      },
+      "S.old_push_slots": {
+        "count": 20322462,
+        "zero": 186680,
+        "min": 0.0,
+        "max": 32319.36
+      },
+      "S.buffer_loss_slots": {
+        "count": 20322462,
+        "zero": 20146267,
+        "min": 0.0,
+        "max": 26.891666666666666
+      },
+      "S.max_old_push_slots": {
+        "count": 20322462,
+        "zero": 186680,
+        "min": 0.0,
+        "max": 45.46
+      },
+      "S.min_old_slack_slots": {
+        "count": 20322462,
+        "zero": 100,
+        "min": -10917.583333333334,
+        "max": 12.296666666666667
+      },
+      "S.mean_old_positive_slack_slots": {
+        "count": 20322462,
+        "zero": 178,
+        "min": 0.0,
+        "max": 12.296666666666667
+      },
+      "S.tight_old_fraction": {
+        "count": 20322462,
+        "zero": 303,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "S.old_late_order_count": {
+        "count": 20322462,
+        "zero": 303,
+        "min": 0.0,
+        "max": 1696.0
+      },
+      "S.max_old_tardiness_slots": {
+        "count": 20322462,
+        "zero": 303,
+        "min": 0.0,
+        "max": 10917.583333333334
+      },
+      "R.delta_distance_km": {
+        "count": 228300,
+        "zero": 2344,
+        "min": -0.10000000000218279,
+        "max": 119.30000000000109
+      },
+      "R.delta_tardiness_seconds": {
+        "count": 228300,
+        "zero": 127721,
+        "min": -3218271.0,
+        "max": 19315108.0
+      },
+      "R.delta_waiting_seconds": {
+        "count": 228300,
+        "zero": 142722,
+        "min": -36900.0,
+        "max": 52284.0
+      },
+      "R.new_order_slack_seconds": {
+        "count": 228300,
+        "zero": 12,
+        "min": -6268304.0,
+        "max": 12432.0
+      },
+      "R.min_residual_capacity": {
+        "count": 228300,
+        "zero": 28122,
+        "min": 0.0,
+        "max": 14.75
+      },
+      "R.remaining_work_slots": {
+        "count": 228300,
+        "zero": 0,
+        "min": 6.26,
+        "max": 10843.001666666667
+      },
+      "R.finish_extension_slots": {
+        "count": 228300,
+        "zero": 445,
+        "min": -2.94,
+        "max": 43.06
+      },
+      "R.committed_remaining_slots": {
+        "count": 228300,
+        "zero": 134159,
+        "min": 0.0,
+        "max": 25.38
+      },
+      "R.route_remaining_distance_km": {
+        "count": 228300,
+        "zero": 0,
+        "min": 0.1,
+        "max": 17373.599999999933
+      },
+      "R.route_stop_count": {
+        "count": 228300,
+        "zero": 0,
+        "min": 2.0,
+        "max": 2062.0
+      },
+      "R.assigned_unfinished_order_count": {
+        "count": 228300,
+        "zero": 0,
+        "min": 1.0,
+        "max": 1108.0
+      },
+      "R.current_load_fraction": {
+        "count": 228300,
+        "zero": 162839,
+        "min": 0.0,
+        "max": 1.0
+      },
+      "R.new_pickup_load_fraction": {
+        "count": 228300,
+        "zero": 0,
+        "min": 0.016666666666666666,
+        "max": 1.0
+      }
+    },
+    "candidate_sets": {
+      "R.remaining_work_slots": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 18255077.168333314
+      },
+      "R.min_residual_capacity": {
+        "sets_ge2": 2283,
+        "different": 2241,
+        "range_sum": 30375.25
+      },
+      "R.delta_waiting_seconds": {
+        "sets_ge2": 2283,
+        "different": 1035,
+        "range_sum": 21860319.0
+      },
+      "R.current_load_fraction": {
+        "sets_ge2": 2283,
+        "different": 2122,
+        "range_sum": 1745.6166666666634
+      },
+      "R.new_order_slack_seconds": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 2395357523.0
+      },
+      "R.delta_distance_km": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 93310.80000000118
+      },
+      "R.assigned_unfinished_order_count": {
+        "sets_ge2": 2283,
+        "different": 2282,
+        "range_sum": 1864077.0
+      },
+      "R.new_pickup_load_fraction": {
+        "sets_ge2": 2283,
+        "different": 2230,
+        "range_sum": 1920.9833333333602
+      },
+      "R.committed_remaining_slots": {
+        "sets_ge2": 2283,
+        "different": 2249,
+        "range_sum": 33093.24000000007
+      },
+      "R.finish_extension_slots": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 30305.276666666658
+      },
+      "R.route_stop_count": {
+        "sets_ge2": 2283,
+        "different": 2282,
+        "range_sum": 3468510.0
+      },
+      "R.route_remaining_distance_km": {
+        "sets_ge2": 2283,
+        "different": 2283,
+        "range_sum": 29215118.00000003
+      },
+      "R.delta_tardiness_seconds": {
+        "sets_ge2": 2283,
+        "different": 2281,
+        "range_sum": 10556327974.0
+      },
+      "S.max_old_push_slots": {
+        "sets_ge2": 89306,
+        "different": 89104,
+        "range_sum": 1353328.8916666524
+      },
+      "S.old_late_order_count": {
+        "sets_ge2": 89306,
+        "different": 54989,
+        "range_sum": 111948.0
+      },
+      "S.max_old_tardiness_slots": {
+        "sets_ge2": 89306,
+        "different": 75025,
+        "range_sum": 147387.3383333348
+      },
+      "S.min_residual_capacity": {
+        "sets_ge2": 89306,
+        "different": 49134,
+        "range_sum": 38593.25
+      },
+      "S.delta_waiting_seconds": {
+        "sets_ge2": 89306,
+        "different": 81169,
+        "range_sum": 687171654.0
+      },
+      "S.old_push_slots": {
+        "sets_ge2": 89306,
+        "different": 89105,
+        "range_sum": 119546656.94333427
+      },
+      "S.new_order_slack_seconds": {
+        "sets_ge2": 89306,
+        "different": 89191,
+        "range_sum": 11175623188.0
+      },
+      "S.buffer_loss_slots": {
+        "sets_ge2": 89306,
+        "different": 63171,
+        "range_sum": 263338.8116666837
+      },
+      "S.min_old_slack_slots": {
+        "sets_ge2": 89306,
+        "different": 75026,
+        "range_sum": 147399.6350000015
+      },
+      "S.mean_old_positive_slack_slots": {
+        "sets_ge2": 89306,
+        "different": 67522,
+        "range_sum": 436.28039536379026
+      },
+      "S.tight_old_fraction": {
+        "sets_ge2": 89306,
+        "different": 36500,
+        "range_sum": 49.66517862767543
+      },
+      "S.delta_distance_km": {
+        "sets_ge2": 89306,
+        "different": 89198,
+        "range_sum": 1741805.9000000712
+      },
+      "S.delta_tardiness_seconds": {
+        "sets_ge2": 89306,
+        "different": 88930,
+        "range_sum": 84178422084.0
+      }
+    },
+    "candidate_count": 20322462,
+    "sequencing_evaluations": 20322462,
+    "routing_evaluations": 228300,
+    "feature_extraction_seconds": 2072.2782686003193
+  },
+  "native_backend": {
+    "f4batch_sha256": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+    "fast_forecast_sha256": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212",
+    "module_dir": "D:\\LA\\opt49_f4_blocking\\dvrpsim",
+    "hold_protocol": "experimental-fixed-tail-v1"
+  },
+  "status": "PASS",
+  "variant": "F4_BLOCKING",
+  "position": 22,
+  "original_eval_key": "de0f72cc92c2d253cfe84fe4c7c29f9258eb1535407bda3216c1f6ae344c9115",
+  "pair_hash": "de02b9847c4210a1865836ae4e6bbeb22c58f97d106cc1d08222674780df68e6",
+  "runtime_seconds": 2118.073751,
+  "rollout_wall_seconds": 2118.2135239999916,
+  "process_wall_seconds": 2118.7132720999944,
+  "rollout_cpu_seconds": 1926.09375,
+  "process_cpu_seconds": 1926.578125,
+  "peak_working_set_mb": 128.637,
+  "graph_batch_calls": 2283,
+  "native_time_seconds": 2048.4124554004666,
+  "candidate_count": 20322462,
+  "sequencing_evaluations": 20322462,
+  "examined_candidates": 3142670355,
+  "feasible_candidates": 20322462,
+  "lifo_rejected": 621909664,
+  "capacity_rejected": 2500438229,
+  "accelerated_candidates": 9110776,
+  "general_candidates": 11211686,
+  "accelerated_ratio": 0.4483106426770536,
+  "simulated_finish_seconds": 6547800.0,
+  "partition_orders_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "workers": 1,
+  "benchmark_worker_pool_limit": 12,
+  "fitness_assigned": true
+}

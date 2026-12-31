@@ -16,6 +16,20 @@ bool quick=candidate_independent && L>=24 && P!=D && !force_full;
 #else
 bool quick=independent && L>=24 && P!=D && !force_full;
 #endif
+// F4_GAP_CHECK: when the distinct-vehicle proof fails, still use segments for every
+// candidate whose trial route passes the overlap test of unchanged_others().
+bool need_gap=false;
+#ifdef F4_GAP_CHECK
+#ifdef F4_EXACT_DISTINCT
+const bool proven_free=candidate_independent;
+#else
+const bool proven_free=independent;
+#endif
+if(!proven_free && reuse && L>=24 && P!=D && !force_full){quick=true;need_gap=true;}
+#endif
+#ifdef F4_BLOCKING
+if(futureWait[v]!=0)quick=false;
+#endif
 const bool initial_quick=quick;
 #ifdef F4_PROFILE
 #ifdef F4_EXACT_DISTINCT
@@ -74,6 +88,7 @@ if(initial_quick && !quick)++profile.quick_disabled_other;
 double shift1=0,pickEnd=0,walk=0,walkKm=0;
 int joinP=0;
 Summary middle;
+#include "gapcheck.inc"
 auto beginP=[&](int p){
    bool left=p>0 && loc[p]==P;
    bool right=p<L && loc[p+1]==P && nodes[old[p]].unload==0;
@@ -81,11 +96,13 @@ auto beginP=[&](int p){
    pickEnd=leave[p]+travel[loc[p]*m+P]+nodes[pk].service-1800*left;
    shift1=p<L?pickEnd+travel[P*m+loc[p+1]]-arr[p]-1800*right:0;
    middle=front[p];walk=dist0[p]+dist[loc[p]*m+P];walkKm=local0[p]+dist[loc[p]*m+P];
+   firstBadMid=L;
 };
 auto advanceQ=[&](int p,int i){
    if(i==p && loc[p+1]==P && nodes[old[p]].unload==0)++joinP;
    double e=i==p?dist[P*m+loc[p+1]]:edges[v][i];
    walk+=e;walkKm+=e;
+   if(quick && need_gap && firstBadMid==L && !(i==p && loc[p+1]==P && nodes[old[p]].unload==0) && inF(i,arr[i]+shift1))firstBadMid=i;
    for(double s:slack[i])middle.add(s,shift1);
 };
 // IEEE binary64, round-to-nearest-even. Inside one binade, adding the same

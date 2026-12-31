@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "position": 17,
+  "completed_batches": 3031,
+  "candidate_count": 20072771,
+  "native_time_seconds": 4473.411657599805,
+  "process_cpu_seconds": 4152.171875,
+  "rollout_cpu_seconds": 4151.75,
+  "peak_working_set_mb": 146.789,
+  "finished_unix": 1798656637.0648632
+}

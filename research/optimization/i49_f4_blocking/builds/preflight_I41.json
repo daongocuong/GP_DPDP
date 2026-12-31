@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "runtime": "D:\\LA\\opt49_f4_blocking\\dvrpsim",
+  "native_backend": {
+    "f4batch_sha256": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+    "fast_forecast_sha256": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212",
+    "module_dir": "D:\\LA\\opt49_f4_blocking\\dvrpsim",
+    "hold_protocol": "experimental-fixed-tail-v1"
+  },
+  "instance": 41,
+  "train_orders": 1500,
+  "train_items": 3271,
+  "train75_partition_sha256": "0922ae28ebcd09f680949eb74a29acc6d2d62a0422583be78b071540239233b8",
+  "train75_source_order_file": "instance_41/2000_1.csv",
+  "source_orders_count": 2000,
+  "fleet_sha256": "7b472748492b026a41f18d145ffdfcdc94840c0eddee38adb4833afdb3236f31",
+  "source_commit": "98c9f72d178cda3cca4c9818ab292b716ec1afa0",
+  "runner_instance": 41,
+  "runner_train_order_count": 1500,
+  "runner_expected_train_items": 3271,
+  "runner_fleet_count": 50,
+  "ledger_opened": false,
+  "test25_read": false
+}

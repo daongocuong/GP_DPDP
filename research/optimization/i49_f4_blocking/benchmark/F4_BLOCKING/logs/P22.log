@@ -1,0 +1,2 @@
+{"status":"PASS","position":22,"runtime_seconds":4.484734,"graph_batch_calls":227,"candidate_count":656130,"accelerated_ratio":0.9922515355188758,"audit_status":"PASS"}
+{"status":"PASS","position":22,"runtime_seconds":2118.073751,"graph_batch_calls":2283,"candidate_count":20322462,"accelerated_ratio":0.4483106426770536,"audit_status":"PASS"}

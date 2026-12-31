@@ -1,0 +1,419 @@
+diff --git a/dvrpsim/native/f4batch.cpp b/dvrpsim/native/f4batch.cpp
+index 2a5dde3..b059ed3 100644
+--- a/dvrpsim/native/f4batch.cpp
++++ b/dvrpsim/native/f4batch.cpp
+@@ -9,6 +9,10 @@
+ #include <cstdint>
+ #include <cstring>
+ #include <limits>
++#include <map>
++#if defined(F4_BLOCKING) && !(defined(F4_OCCUPANCY) && defined(F4_GAP_CHECK))
++#error "F4_BLOCKING requires F4_OCCUPANCY and F4_GAP_CHECK"
++#endif
+ static_assert(sizeof(double)==8 && std::numeric_limits<double>::is_iec559);
+ #include <stdexcept>
+ #include <tuple>
+@@ -238,6 +242,12 @@ struct Graph {
+    // Record the unmodified FCFS schedule once per group. A changed route can
+    // reuse other arrivals only if it cannot change any other port assignment.
+    struct Booking{int v;double start,end;};
++#ifdef F4_BLOCKING
++   struct Own{int f;double claim,start,end;};   // claim = place in the port queue
++   struct Waiting{int v;double from,to;};
++   vector<vector<Own>> own(n);                 // index = stop index in the base route
++   vector<vector<Waiting>> waits(m);
++#endif
+    struct Delivery{int v,o;double arr;};
+    vector<vector<Booking>> busy(m);
+    vector<Delivery> drops;
+@@ -259,6 +269,10 @@ struct Graph {
+ #endif
+        }
+        busy[z.loc].push_back({v,start,start+z.service});
++#ifdef F4_BLOCKING
++       if(!iscurrent)own[v].push_back({z.loc,max(now,arr),start,start+z.service});
++       if(start>max(now,arr))waits[z.loc].push_back({v,max(now,arr),start});
++#endif
+        for(int o:z.orders)drops.push_back({iscurrent?-1:v,o,arr});
+      }
+      for(int o:z.orders)latest[o]=max(latest[o],arr);
+@@ -373,6 +387,103 @@ struct Graph {
+          for(const auto& b:busy[nodes[cur[v]].loc])if(b.v==v){departure[v]=b.end;break;}
+       }
+    }
++#ifdef F4_OCCUPANCY
++   // full[f]: disjoint half-open ranges in which vehicles other than v already hold
++   // every port of f. With reuse, a visit of v waits if and only if it meets one.
++   vector<vector<pair<double,int>>> marks(m);          // (time, +1/-1), per other vehicle
++   vector<vector<int>> owner(m);
++   vector<vector<pair<double,double>>> full(m);
++   vector<int> fullFor(m,-1);
++   bool marksBuilt=false;
++   auto fullRanges=[&](int f,int v)->const vector<pair<double,double>>&{
++      if(!marksBuilt){
++         marksBuilt=true;
++         struct Mark{double t;int d,v;};
++         for(int g=0;g<m;g++){
++            vector<Mark> all;all.reserve(busy[g].size()*2);
++            for(const auto& b:busy[g]){all.push_back({b.start,1,b.v});all.push_back({b.end,-1,b.v});}
++            sort(all.begin(),all.end(),[](const Mark&a,const Mark&b){return a.t<b.t;});
++            for(const auto& a:all){marks[g].push_back({a.t,a.d});owner[g].push_back(a.v);}
++         }
++      }
++      if(fullFor[f]!=v){
++         fullFor[f]=v;full[f].clear();
++         int held=0;bool on=false;double open=0;
++         const size_t size=marks[f].size();
++         for(size_t i=0;i<size;){
++            const double t=marks[f][i].first;
++            for(;i<size && marks[f][i].first==t;++i)if(owner[f][i]!=v)held+=marks[f][i].second;
++            if(!on && held>=caps[f]){open=t;on=true;}
++            else if(on && held<caps[f]){full[f].push_back({open,t});on=false;}
++         }
++      }
++      return full[f];
++   };
++   auto portsTaken=[&](int f,int v,double start,double service){
++      const auto& F=fullRanges(f,v);
++      auto it=upper_bound(F.begin(),F.end(),start,[](double x,const pair<double,double>& r){return x<r.second;});
++      return it!=F.end() && it->first<start+service;
++   };
++#endif
++#ifdef F4_BLOCKING
++   // Another vehicle can be waiting partly because v holds a port. A trial route leaves
++   // that wait unchanged only if v still arrives strictly before the waiting vehicle
++   // (equal arrival times are decided by event order) and holds the port until hi.
++   struct Need{int j,f;double from,hi;bool waited;};
++   vector<vector<Need>> needs(n);
++   for(int v=0;v<n;v++){
++      require(own[v].size()==routes[v].size(),"base booking count");
++      for(int j=0;j<int(own[v].size());++j){
++         const Own& o=own[v][j];
++         for(const auto& w:waits[o.f])if(w.v!=v){
++            const double lo=max(o.claim,w.from),hi=min(o.end,w.to);
++            if(lo<hi)needs[v].push_back({j,o.f,w.from,hi,o.claim<o.start});
++         }
++      }
++   }
++#endif
++#ifdef F4_BLOCKING
++   vector<char> unmet;
++   // Does another vehicle start service at f in [from,to)?
++   auto startsWithin=[&](int f,int v,double from,double to){
++      auto i=lower_bound(marks[f].begin(),marks[f].end(),make_pair(from,-2))-marks[f].begin();
++      for(;i<int(marks[f].size()) && marks[f][i].first<to;++i)
++         if(marks[f][i].second>0 && owner[f][i]!=v)return true;
++      return false;
++   };
++   auto unchanged_others=[&](int v){
++      latest=fixed;wait=beforeWait-futureWait[v];
++      int f=origin[v];double t=departure[v];
++      const auto& need=needs[v];unmet.assign(need.size(),1);
++      bool same=true;size_t i=0;                 // `trial` holds the base route here
++      for(int id:routes[v]){
++#ifdef F4_PROFILE
++         ++profile.unchanged_route_nodes_scanned;
++         ++profile.total_route_nodes_scanned;
++#endif
++         const Node& z=nodes[id];
++         const double a=t+travel[f*m+z.loc];f=z.loc;
++         double start=max(now,a);
++         same=same && i<trial.size() && trial[i]==id;
++         if(same)start=own[v][i].start;          // untouched prefix, own waits included
++         else if(!independent){
++            const auto& F=fullRanges(f,v);
++            auto it=upper_bound(F.begin(),F.end(),start,[](double x,const pair<double,double>& r){return x<r.second;});
++            if(it!=F.end() && it->first<=start){ // v itself has to wait here
++               if(startsWithin(f,v,start,it->second))return false;
++               start=it->second;
++            }
++            if(portsTaken(f,v,start,z.service))return false;
++         }
++         for(size_t c=0;c<need.size();++c)
++            if(unmet[c] && (same ? int(i)==need[c].j
++                  : !need[c].waited && need[c].f==f && start<need[c].from && start+z.service>=need[c].hi))unmet[c]=0;
++         t=record(v,z,a,start);++i;
++      }
++      for(char u:unmet)if(u)return false;
++      return true;
++   };
++#else
+    auto unchanged_others=[&](int v){
+       latest=fixed;wait=beforeWait-futureWait[v];
+       int f=origin[v];double t=departure[v];
+@@ -384,16 +495,21 @@ struct Graph {
+          const Node& z=nodes[id];
+          double a=t+travel[f*m+z.loc];f=z.loc;
+          double start=max(now,a);
++#ifdef F4_OCCUPANCY
++         if(!independent && portsTaken(f,v,start,z.service))return false;
++#else
+          if(!independent && int(busy[f].size())>=caps[f]){
+            int overlap=0;
+            for(const auto &b:busy[f]){
+               if(b.v!=v && b.end>start && b.start<start+z.service && ++overlap>=caps[f])return false;
+            }
+          }
++#endif
+          t=record(v,z,a,start);
+       }
+       return true;
+    };
++#endif
+    vector<double> prefix(n+1);vector<vector<double>> edges(n);
+ #ifdef F4_PROFILE
+    const auto prefix_start=ProfileClock::now();
+@@ -439,6 +555,9 @@ struct Graph {
+ #endif
+       bool reuse=!queued[nodes[pk].loc] && !queued[nodes[dl].loc];
+       for(int z:old)if(queued[nodes[z].loc])reuse=false;
++#ifdef F4_BLOCKING
++      reuse=true;                              // decided per candidate
++#endif
+       if(reuse){
+          fixed=current;
+          for(const auto& a:drops)if(a.v!=v)fixed[a.o]=max(fixed[a.o],a.arr);
+@@ -521,7 +640,8 @@ struct Graph {
+           Row x;
+           double candidateTail,routeKm;
+           int stopCount;
+-          if(quick){
++          const bool used_segments=quick && (!need_gap || gapFree(p,q));
++          if(used_segments){
+  #ifdef F4_PROFILE
+              const auto segment_start=ProfileClock::now();
+  #endif
+@@ -548,8 +668,9 @@ struct Graph {
+           if(trial.capacity()!=route_capacity)++profile.route_reallocations;
+ #endif
+           routes[v].swap(trial);
+-          bool keep_schedule=reuse;
+-          if(reuse){
++          const bool reusable=reuse;
++          bool keep_schedule=reusable;
++          if(reusable){
+ #ifdef F4_PROFILE
+              ++profile.reuse_attempts;
+              const auto unchanged_start=ProfileClock::now();
+@@ -617,7 +738,7 @@ struct Graph {
+ #endif
+           double value=score(x,cap);
+ #ifdef F4_CAPTURE
+-          if(capture_candidates)candidate_records.push_back({v,p,q+1,quick,x,value});
++          if(capture_candidates)candidate_records.push_back({v,p,q+1,used_segments,x,value});
+ #endif
+ #ifdef F4_PROFILE
+           profile.score_s+=chrono::duration<double>(ProfileClock::now()-score_start).count();
+diff --git a/dvrpsim/native/gapcheck.inc b/dvrpsim/native/gapcheck.inc
+new file mode 100644
+index 0000000..b12d3b2
+--- /dev/null
++++ b/dvrpsim/native/gapcheck.inc
+@@ -0,0 +1,134 @@
++// F_i = set of start times at which old stop i would fail the overlap test of
++// unchanged_others(). All times are integers, so intervals are stored closed.
++using Iv=pair<long long,long long>;
++vector<vector<Iv>> forbid;
++vector<char> prefixBad;
++struct Piece{long long hi;int label;};          // map key = lo
++map<long long,Piece> lastBad;                   // shift -> largest old stop that fails
++vector<vector<double>> st,en;
++vector<char> built;
++int firstBadMid=0;
++if(quick && need_gap){
++  auto integral=[](double x){return x==std::floor(x) && std::abs(x)<1e15;};
++  if(!integral(now))quick=false;
++  for(int i=0;i<L && quick;i++)if(!integral(arr[i])||!integral(nodes[old[i]].service))quick=false;
++  if(!integral(nodes[pk].service)||!integral(nodes[dl].service))quick=false;
++}
++if(quick && need_gap){
++  st.resize(m);en.resize(m);built.assign(m,0);
++}
++auto others=[&](int f){
++  if(built[f])return;
++  built[f]=1;
++  for(const auto& b:busy[f])if(b.v!=v){
++    if(b.start!=std::floor(b.start)||b.end!=std::floor(b.end))quick=false;
++    st[f].push_back(b.start);en[f].push_back(b.end);
++  }
++  sort(st[f].begin(),st[f].end());sort(en[f].begin(),en[f].end());
++};
++// Same predicate as unchanged_others: count(b.end>start && b.start<start+service)>=cap.
++#ifdef F4_OCCUPANCY
++auto fails=[&](int f,double start,double service){
++  if(start<now)return true;
++  return portsTaken(f,v,start,service);
++};
++if(quick && need_gap){
++  forbid.resize(L);prefixBad.assign(L+1,0);
++  for(int i=0;i<L;i++){
++    const long long sv=(long long)nodes[old[i]].service;
++    for(const auto& r:fullRanges(loc[i+1],v)){
++      if(r.first!=std::floor(r.first)||r.second!=std::floor(r.second))quick=false;
++      const long long lo=(long long)r.first-sv+1,hi=(long long)r.second-1;
++      if(!forbid[i].empty() && lo<=forbid[i].back().second+1)forbid[i].back().second=hi;
++      else forbid[i].push_back({lo,hi});
++    }
++  }
++}
++#else
++auto fails=[&](int f,double start,double service){
++  if(start<now)return true;                       // let the general path decide
++  others(f);
++  long long c=(lower_bound(st[f].begin(),st[f].end(),start+service)-st[f].begin())
++             -(upper_bound(en[f].begin(),en[f].end(),start)-en[f].begin());
++  return c>=caps[f];
++};
++if(quick && need_gap){
++  forbid.resize(L);prefixBad.assign(L+1,0);
++  for(int i=0;i<L;i++){
++    const int f=loc[i+1];const double sv=nodes[old[i]].service;
++    others(f);
++    if(int(st[f].size())>=caps[f]){
++      // booking b overlaps iff start in (b.start-service, b.end)
++      size_t a=0,z=0;int c=0;long long open=0;bool on=false;
++      while(z<en[f].size()){
++        double lo=a<st[f].size()?st[f][a]-sv:1e300, hi=en[f][z];
++        double x=min(lo,hi);
++        while(z<en[f].size() && en[f][z]==x){--c;++z;}
++        if(on && c<caps[f]){ if(open+1<=(long long)x-1)forbid[i].push_back({open+1,(long long)x-1}); on=false; }
++        while(a<st[f].size() && st[f][a]-sv==x){++c;++a;}
++        if(!on && c>=caps[f]){open=(long long)x;on=true;}
++      }
++    }
++  }
++}
++#endif
++auto inF=[&](int i,double x){
++  if(x<now)return true;
++  const auto& F=forbid[i];
++  auto it=upper_bound(F.begin(),F.end(),Iv{(long long)x,std::numeric_limits<long long>::max()});
++  return it!=F.begin() && prev(it)->second>=(long long)x;
++};
++if(quick && need_gap){
++  for(int i=0;i<L;i++)prefixBad[i+1]=prefixBad[i]||inF(i,arr[i]);
++  // Highest stop first; only fill shifts that no later stop has already claimed.
++  for(int i=L-1;i>=0;--i)for(auto [lo0,hi0]:forbid[i]){
++    long long lo=lo0-(long long)arr[i], hi=hi0-(long long)arr[i];
++    auto it=lastBad.upper_bound(lo);
++    if(it!=lastBad.begin() && prev(it)->second.hi>=lo)lo=prev(it)->second.hi+1;
++    while(lo<=hi){
++      if(it==lastBad.end() || it->first>hi){lastBad.emplace_hint(it,lo,Piece{hi,i});break;}
++      if(it->first>lo)lastBad.emplace_hint(it,lo,Piece{it->first-1,i});
++      lo=it->second.hi+1;++it;
++    }
++  }
++}
++// Walk the trial route of (p,q) by its five parts, mirroring push() coalescing.
++auto gapFree=[&](int p,int q){
++  const bool leftP=p>0 && loc[p]==P;
++  const bool rightP=q>p && loc[p+1]==P && nodes[old[p]].unload==0;
++  if(prefixBad[p-leftP])return false;
++  double pickStart,pickService=nodes[pk].service;
++  if(leftP){pickStart=arr[p-1];pickService+=nodes[old[p-1]].service-1800;}
++  else{pickStart=leave[p]+travel[loc[p]*m+P];if(rightP)pickService+=nodes[old[p]].service-1800;}
++  if(fails(P,pickStart,pickService))return false;
++  const int from=p==q?P:loc[q];
++  const bool leftD=q>p && from==D && nodes[old[q-1]].load==0;
++  const bool rightD=q<L && loc[q+1]==D;
++  if(q>p && firstBadMid<q-leftD)return false;
++  const double day=p==q?pickEnd:leave[q]+shift1;
++  const double delivered=leftD?arr[q-1]+shift1:day+travel[from*m+D];
++  double dService=nodes[dl].service;
++  if(leftD)dService+=nodes[old[q-1]].service-1800;
++  else if(rightD)dService+=nodes[old[q]].service-1800;
++  if(fails(D,delivered,dService))return false;
++  if(q+rightD<L){
++    const double end=day+travel[from*m+D]+nodes[dl].service-1800*leftD;
++    const double shift2=end+travel[D*m+loc[q+1]]-arr[q]-1800*rightD;
++    const long long s=(long long)shift2;
++    if(shift2!=std::floor(shift2) || arr[q+rightD]+shift2<now)return false;
++    auto it=lastBad.upper_bound(s);
++    if(it!=lastBad.begin() && prev(it)->second.hi>=s && prev(it)->second.label>=q+rightD)return false;
++  }
++#ifdef F4_BLOCKING
++  for(const auto& c:needs[v]){
++    if(c.j<p)continue;              // unchanged, or merged: same start, longer service
++    double x;
++    if(c.j<q)x=(c.j==p && rightP)?pickStart:arr[c.j]+shift1;
++    else if(c.j==q && rightD)x=delivered;
++    else x=arr[c.j]+(day+travel[from*m+D]+nodes[dl].service-1800*leftD
++                     +travel[D*m+loc[q+1]]-arr[q]-1800*rightD);
++    if(c.waited || !(x<c.from && x+nodes[old[c.j]].service>=c.hi))return false;
++  }
++#endif
++  return quick;
++};
+diff --git a/dvrpsim/native/segments.inc b/dvrpsim/native/segments.inc
+index 90f4465..e222c3c 100644
+--- a/dvrpsim/native/segments.inc
++++ b/dvrpsim/native/segments.inc
+@@ -16,6 +16,20 @@ bool quick=candidate_independent && L>=24 && P!=D && !force_full;
+ #else
+ bool quick=independent && L>=24 && P!=D && !force_full;
+ #endif
++// F4_GAP_CHECK: when the distinct-vehicle proof fails, still use segments for every
++// candidate whose trial route passes the overlap test of unchanged_others().
++bool need_gap=false;
++#ifdef F4_GAP_CHECK
++#ifdef F4_EXACT_DISTINCT
++const bool proven_free=candidate_independent;
++#else
++const bool proven_free=independent;
++#endif
++if(!proven_free && reuse && L>=24 && P!=D && !force_full){quick=true;need_gap=true;}
++#endif
++#ifdef F4_BLOCKING
++if(futureWait[v]!=0)quick=false;
++#endif
+ const bool initial_quick=quick;
+ #ifdef F4_PROFILE
+ #ifdef F4_EXACT_DISTINCT
+@@ -74,6 +88,7 @@ if(initial_quick && !quick)++profile.quick_disabled_other;
+ double shift1=0,pickEnd=0,walk=0,walkKm=0;
+ int joinP=0;
+ Summary middle;
++#include "gapcheck.inc"
+ auto beginP=[&](int p){
+    bool left=p>0 && loc[p]==P;
+    bool right=p<L && loc[p+1]==P && nodes[old[p]].unload==0;
+@@ -81,11 +96,13 @@ auto beginP=[&](int p){
+    pickEnd=leave[p]+travel[loc[p]*m+P]+nodes[pk].service-1800*left;
+    shift1=p<L?pickEnd+travel[P*m+loc[p+1]]-arr[p]-1800*right:0;
+    middle=front[p];walk=dist0[p]+dist[loc[p]*m+P];walkKm=local0[p]+dist[loc[p]*m+P];
++   firstBadMid=L;
+ };
+ auto advanceQ=[&](int p,int i){
+    if(i==p && loc[p+1]==P && nodes[old[p]].unload==0)++joinP;
+    double e=i==p?dist[P*m+loc[p+1]]:edges[v][i];
+    walk+=e;walkKm+=e;
++   if(quick && need_gap && firstBadMid==L && !(i==p && loc[p+1]==P && nodes[old[p]].unload==0) && inF(i,arr[i]+shift1))firstBadMid=i;
+    for(double s:slack[i])middle.add(s,shift1);
+ };
+ // IEEE binary64, round-to-nearest-even. Inside one binade, adding the same
+diff --git a/dvrpsim/setup_native.py b/dvrpsim/setup_native.py
+index 4be9ade..a732422 100644
+--- a/dvrpsim/setup_native.py
++++ b/dvrpsim/setup_native.py
+@@ -18,6 +18,12 @@ if os.environ.get("F4_PROFILE") == "1":
+     F4_MACROS.append(("F4_PROFILE", "1"))
+ if os.environ.get("F4_EXACT_DISTINCT") == "1":
+     F4_MACROS.append(("F4_EXACT_DISTINCT", "1"))
++if os.environ.get("F4_GAP_CHECK") == "1":
++    F4_MACROS.append(("F4_GAP_CHECK", "1"))
++if os.environ.get("F4_OCCUPANCY") == "1":
++    F4_MACROS.append(("F4_OCCUPANCY", "1"))
++if os.environ.get("F4_BLOCKING") == "1":
++    F4_MACROS.append(("F4_BLOCKING", "1"))
+ if os.environ.get("F4_CAPTURE") == "1":
+     F4_MACROS.append(("F4_CAPTURE", "1"))
+ 
+@@ -31,7 +37,7 @@ extensions = [
+     Extension(
+         "f4batch",
+         [str(NATIVE / "f4batch.cpp")],
+-        depends=[str(NATIVE / "segments.inc")],
++        depends=[str(NATIVE / "segments.inc"), str(NATIVE / "gapcheck.inc")],
+         include_dirs=[pybind11.get_include(), str(NATIVE)],
+         define_macros=F4_MACROS,
+         language="c++",

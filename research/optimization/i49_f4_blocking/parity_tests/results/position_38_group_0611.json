@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "variant": "F4_BLOCKING_capture",
+  "position": 38,
+  "group_number": 611,
+  "eval_key": "1e9880377c81f179945a5f56d53bf9918af95f58b1bfae67c303c913e5b8ae2a",
+  "fixture": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_native_e1_e2\\snapshot_replay\\snapshots\\p38\\position_38_group_0611.json.gz",
+  "baseline_reference": "saved E2-A release/capture Graph.batch result",
+  "result_equal": true,
+  "candidate_records_equal": false,
+  "candidate_semantics_equal": true,
+  "acceleration_flag_differences": 24563,
+  "baseline_candidate_count": 24675,
+  "blocking_candidate_count": 24675,
+  "baseline_feasible": 24675,
+  "blocking_feasible": 24675,
+  "baseline_lifo_rejected": 92099,
+  "blocking_lifo_rejected": 92099,
+  "baseline_capacity_rejected": 17147,
+  "blocking_capacity_rejected": 17147,
+  "blocking_accelerated_candidates": 24563,
+  "replay_seconds": 0.01610790000995621,
+  "result_first_difference": null,
+  "candidate_first_difference": {
+    "path": "$[0][3]",
+    "expected": false,
+    "actual": true
+  },
+  "candidate_semantic_first_difference": null,
+  "driver_return_code": 0,
+  "driver_seconds": 0.41374350000114646,
+  "stderr": ""
+}

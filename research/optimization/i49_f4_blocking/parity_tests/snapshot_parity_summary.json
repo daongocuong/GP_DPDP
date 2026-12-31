@@ -1,0 +1,12 @@
+{
+  "schema": "gpdp-i49-f4-blocking-snapshot-parity-v1",
+  "native_dir": "D:\\LA\\opt49_f4_blocking\\dvrpsim",
+  "fixtures_available": 18,
+  "fixtures_completed": 18,
+  "pass": 18,
+  "mismatch": 0,
+  "incomplete": 0,
+  "parity_pass": true,
+  "elapsed_seconds": 10.579173300007824,
+  "csv": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_f4_blocking\\parity_tests\\snapshot_parity.csv"
+}

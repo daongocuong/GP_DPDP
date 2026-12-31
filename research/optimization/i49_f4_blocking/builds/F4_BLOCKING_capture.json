@@ -1,0 +1,88 @@
+{
+  "schema": "gpdp-i49-f4-blocking-build-manifest-v1",
+  "created_utc": "2026-12-30T16:11:31.629094+00:00",
+  "base_commit": "ab10cebcbdbffd18003408173f8f51dc36bb5dd9",
+  "branch": "benchmark/i49-f4-blocking",
+  "mode": "capture",
+  "configuration": {
+    "feature_set": "F4",
+    "instance": 49,
+    "train_fraction": 0.75,
+    "train_orders": 2250,
+    "gp_seed": 42,
+    "simulator_seed": 0,
+    "workers": 12,
+    "rollout_timeout_seconds": 7200
+  },
+  "macros": {
+    "F4_EXACT_DISTINCT": 1,
+    "F4_GAP_CHECK": 1,
+    "F4_OCCUPANCY": 1,
+    "F4_BLOCKING": 1,
+    "F4_SEGMENT_REPAIR": 0,
+    "F4_INCREMENTAL": 0,
+    "F4_PROFILE": 0,
+    "F4_CAPTURE": 1
+  },
+  "compiler": {
+    "name": "MSVC",
+    "version": "19.44.35230",
+    "toolset": "14.44.35207",
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.44.35207\\bin\\HostX64\\x64\\cl.exe",
+    "windows_sdk": "10.0.22621.0"
+  },
+  "compile_flags": {
+    "c": [
+      "/O2",
+      "/fp:strict"
+    ],
+    "cxx": [
+      "/O2",
+      "/std:c++17",
+      "/fp:strict"
+    ],
+    "fast_math": false
+  },
+  "python": {
+    "executable": "D:\\LA\\environments\\gp_dpdp\\Scripts\\python.exe",
+    "version": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "abi": "cp313-win_amd64"
+  },
+  "source_sha256": {
+    "native/f4batch.cpp": "175a31b6dc9e1f1d8587071c47deeecc4eb321ec84eda97613ce1f651460a9b3",
+    "native/segments.inc": "baad7106539c91e93a0ddb31e2615ef052d6635ebe2a77ba4fbb08b3c3ca5347",
+    "native/gapcheck.inc": "60a0d8391a29e064cb02d9839f33eca9759da1c061d465ea9c89cb047008a226",
+    "native/fast_forecast.pyx": "5b4796d2c6f31ac76d68b7e8d0194972031639826744f5b10365ad18714760c3",
+    "setup_native.py": "673acc00eec40e93c4923527865a7f8494202eaa50a404126a5da61679435500"
+  },
+  "binary_sha256": {
+    "f4batch.cp313-win_amd64.pyd": "1c62a1c1d6a5d0cdb6e6dc2310e95f2c42bdeb622a3f07a71a86de41cb0bdd98",
+    "fast_forecast.cp313-win_amd64.pyd": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212"
+  },
+  "patch_sha256": "e14fa3f9776d819c60a930b36bf227111f8c54cfaf0a331d9f9cea82cf8937dd",
+  "data_hashes": {
+    "factory_info.csv": {
+      "sha256": "ed0f987404c09c0bf562212478784f29e29ce41f52cebbb277e1e219dd9a81e4",
+      "bytes": 8162
+    },
+    "route_info.csv": {
+      "sha256": "26e6cc70cf96c2a73e0ce3fdd9d002715a0719c92802544aa810b669772a3550",
+      "bytes": 2660760
+    },
+    "instance_49_orders.csv": {
+      "sha256": "9df9c06faa804a2a769a270a84cd7b0b2b88a8fb746360bcc84a6b708c0fc82a",
+      "bytes": 341923
+    },
+    "instance_49_vehicle_info.csv": {
+      "sha256": "25533ed72a77153346224a6606f8d82c1f431fc4fcaf20b92d821d4f881ffb53",
+      "bytes": 1724
+    }
+  },
+  "train75_source_prefix_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 16
+  },
+  "ledger_access": "not opened",
+  "training_checkpoint_access": "not opened"
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "gpdp-i49-f4-blocking-historical-parity-v1",
+  "historical_root_label": "E0/E2A saved full_rollout results supplied at execution",
+  "comparisons": 40,
+  "counts": {
+    "PASS": 7,
+    "NO_SAVED_RESULT": 27,
+    "INCOMPLETE_REFERENCE": 6
+  },
+  "semantic_fields": [
+    "J_reported",
+    "J_recalculated",
+    "total_distance_km",
+    "total_delay_seconds",
+    "late_original_orders",
+    "audit_status",
+    "decision_signature_sha256"
+  ],
+  "identity_fields": [
+    "pair_hash",
+    "tree_hashes_ordered",
+    "instance",
+    "partition",
+    "orders",
+    "items",
+    "simulator_seed",
+    "seed_gp"
+  ],
+  "runtime_ratios_are_official_speedups": false,
+  "runtime_ratio_caveat": "Historical results used a 16-worker pool limit; F4_BLOCKING used 12. Ratios are contextual only.",
+  "csv": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_f4_blocking\\benchmark\\rollout_parity.csv"
+}

@@ -1,0 +1,126 @@
+{
+  "schema": "gpdp-i41-i57-f4-blocking-summary-v1",
+  "worker_limit": 12,
+  "selected_cases": 8,
+  "completed_pass": 8,
+  "timeouts": 0,
+  "incomplete": 0,
+  "running_at_end": 0,
+  "scheduler_wall_seconds_including_cooldowns": 4542.196134500002,
+  "scheduler_wall_hhmmss": "01:15:42",
+  "cooldown_count": 2,
+  "cooldown_seconds_total": 360.0,
+  "scheduler_wall_seconds_excluding_cooldowns": 4182.196134500002,
+  "active_rollout_runtime_statistics": {
+    "n": 8,
+    "min": 40.461386,
+    "median": 537.6280995,
+    "mean": 1626.426152625,
+    "p95_nearest_rank": 4179.639242,
+    "max": 4179.639242
+  },
+  "observed_rollout_runtime_statistics": {
+    "n": 8,
+    "min": 40.461386,
+    "median": 537.6280995,
+    "mean": 1761.426152625,
+    "p95_nearest_rank": 4539.639242,
+    "max": 4539.639242
+  },
+  "process_cpu_hours_total": 3.591306423611111,
+  "max_single_worker_peak_working_set_mb": 151.664,
+  "candidate_count_total": 200860566,
+  "accelerated_candidates_total": 129082642,
+  "general_candidates_total": 71777924,
+  "weighted_accelerated_ratio": 0.6426480048851401,
+  "weighted_general_ratio": 0.35735199511485993,
+  "candidate_throughput_per_scheduler_wall_second": 44221.02437945702,
+  "candidate_throughput_per_sum_active_rollout_second": 15437.264525952918,
+  "by_instance": {
+    "41": {
+      "count": 3,
+      "runtime_including_cooldown": {
+        "n": 3,
+        "min": 40.461386,
+        "median": 97.395583,
+        "mean": 88.71348833333334,
+        "p95_nearest_rank": 128.283496,
+        "max": 128.283496
+      },
+      "active_runtime_excluding_cooldown": {
+        "n": 3,
+        "min": 40.461386,
+        "median": 97.395583,
+        "mean": 88.71348833333334,
+        "p95_nearest_rank": 128.283496,
+        "max": 128.283496
+      },
+      "process_cpu_seconds_total": 265.734375,
+      "candidate_count_total": 78042405,
+      "accelerated_candidates_total": 76887780,
+      "weighted_accelerated_ratio": 0.9852051586570147,
+      "max_peak_working_set_mb": 108.195
+    },
+    "57": {
+      "count": 5,
+      "runtime_including_cooldown": {
+        "n": 5,
+        "min": 323.601348,
+        "median": 3986.69422,
+        "mean": 2765.0537512,
+        "p95_nearest_rank": 4539.639242,
+        "max": 4539.639242
+      },
+      "active_runtime_excluding_cooldown": {
+        "n": 5,
+        "min": 323.601348,
+        "median": 3626.69422,
+        "mean": 2549.0537512,
+        "p95_nearest_rank": 4179.639242,
+        "max": 4179.639242
+      },
+      "process_cpu_seconds_total": 12662.96875,
+      "candidate_count_total": 122818161,
+      "accelerated_candidates_total": 52194862,
+      "weighted_accelerated_ratio": 0.42497674264964774,
+      "max_peak_working_set_mb": 151.664
+    }
+  },
+  "historical_semantic_parity_counts": {
+    "PASS": 8,
+    "NO_SAVED_RESULT": 6,
+    "INCOMPLETE_REFERENCE": 2
+  },
+  "historical_speedups_official": false,
+  "historical_speedup_caveat": "Historical E0/E2A runs have a different worker-pool limit and concurrent workload; ratios are contextual only.",
+  "integrity": {
+    "schema": "gpdp-i41-i57-f4-blocking-result-integrity-v1",
+    "passed": true,
+    "expected_results": 8,
+    "result_files_found": 8,
+    "passed_results": 8,
+    "failed_or_missing_cases": {},
+    "configuration_checks": {
+      "manifest_worker_limit_12": true,
+      "manifest_rollout_timeout_7200s": true,
+      "scheduler_worker_limit_matches_manifest": true,
+      "scheduler_timeout_matches_manifest": true
+    },
+    "missing_result_files": [],
+    "unexpected_result_files": [],
+    "checks": [
+      "manifest identity",
+      "partition/orders/items",
+      "tree and pair hashes",
+      "eval keys",
+      "native binary SHA-256",
+      "worker/timeout config in manifest and scheduler",
+      "audit PASS",
+      "J reported/recalculated equality",
+      "zero J error",
+      "fitness assigned"
+    ]
+  },
+  "result_csv": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_f4_blocking\\benchmark\\cross_instance\\rollout_results.csv",
+  "historical_parity_csv": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_f4_blocking\\benchmark\\cross_instance\\historical_parity.csv"
+}

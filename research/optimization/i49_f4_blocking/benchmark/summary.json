@@ -1,0 +1,76 @@
+{
+  "schema": "gpdp-i49-f4-blocking-rollout-summary-v1",
+  "priority_cases": 20,
+  "completed_pass": 20,
+  "completion_rate": 1.0,
+  "worker_limit": 12,
+  "benchmark_wall_seconds_including_cooldowns": 3219.036226299999,
+  "cooldown_count": 1,
+  "cooldown_seconds_total": 180.0,
+  "worker_processes_suspended_and_resumed": 7,
+  "sum_of_rollout_process_cpu_hours": 6.283802083333334,
+  "max_single_worker_peak_working_set_mb": 138.453,
+  "candidate_count_total": 806279367,
+  "accelerated_candidate_count_total": 677478927,
+  "weighted_accelerated_ratio": 0.8402533349213189,
+  "accelerated_ratio_by_rollout": {
+    "min": 0.0,
+    "median": 0.760963402769613,
+    "mean": 0.6340520637316005,
+    "max": 0.9984373736255254
+  },
+  "timeout_count": 0,
+  "incomplete_count": 0,
+  "runtime_seconds_completed_only": {
+    "min": 87.951745,
+    "median": 970.5351169999999,
+    "mean": 1201.01064385,
+    "p95_nearest_rank": 2982.505936,
+    "max": 3075.509004
+  },
+  "active_runtime_seconds_excluding_cooldowns": {
+    "min": 87.951745,
+    "median": 970.5351169999999,
+    "mean": 1138.01064385,
+    "p95_nearest_rank": 2802.505936,
+    "max": 2895.509004
+  },
+  "timeout_runtime_treated_as_censored": true,
+  "timeouts": [],
+  "raw_old_run_ratios_are_official_speedups": false,
+  "reason": "historical E0/E2-A measurements used a different concurrent worker pool; ratios are contextual only",
+  "full_seed_i49_assessment": "INCONCLUSIVE: selected trees are intentionally enriched for slow/timeout cases and are not a representative population sample",
+  "csv": "D:\\LA\\opt49_f4_blocking\\research\\optimization\\i49_f4_blocking\\benchmark\\rollout_results.csv",
+  "cross_instance_I41_I57": {
+    "completed_pass": 8,
+    "selected_cases": 8,
+    "timeouts": 0,
+    "incomplete": 0,
+    "scheduler_wall_seconds_including_cooldowns": 4542.196134500002,
+    "active_runtime_statistics": {
+      "n": 8,
+      "min": 40.461386,
+      "median": 537.6280995,
+      "mean": 1626.426152625,
+      "p95_nearest_rank": 4179.639242,
+      "max": 4179.639242
+    },
+    "weighted_accelerated_ratio": 0.6426480048851401,
+    "historical_semantic_parity_counts": {
+      "PASS": 8,
+      "NO_SAVED_RESULT": 6,
+      "INCOMPLETE_REFERENCE": 2
+    },
+    "result_integrity_passed": true,
+    "detail_report": "benchmark/cross_instance/final_report.md"
+  },
+  "exact_historical_parity_pairs": [
+    "P42/E0",
+    "P42/E2A",
+    "P12/E0",
+    "P12/E2A",
+    "P17/E0",
+    "P54/E0",
+    "P86/E0"
+  ]
+}

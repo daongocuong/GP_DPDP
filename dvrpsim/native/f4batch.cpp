@@ -9,6 +9,10 @@
 #include <cstdint>
 #include <cstring>
 #include <limits>
+#include <map>
+#if defined(F4_BLOCKING) && !(defined(F4_OCCUPANCY) && defined(F4_GAP_CHECK))
+#error "F4_BLOCKING requires F4_OCCUPANCY and F4_GAP_CHECK"
+#endif
 static_assert(sizeof(double)==8 && std::numeric_limits<double>::is_iec559);
 #include <stdexcept>
 #include <tuple>
@@ -238,6 +242,12 @@ struct Graph {
    // Record the unmodified FCFS schedule once per group. A changed route can
    // reuse other arrivals only if it cannot change any other port assignment.
    struct Booking{int v;double start,end;};
+#ifdef F4_BLOCKING
+   struct Own{int f;double claim,start,end;};   // claim = place in the port queue
+   struct Waiting{int v;double from,to;};
+   vector<vector<Own>> own(n);                 // index = stop index in the base route
+   vector<vector<Waiting>> waits(m);
+#endif
    struct Delivery{int v,o;double arr;};
    vector<vector<Booking>> busy(m);
    vector<Delivery> drops;
@@ -259,6 +269,10 @@ struct Graph {
 #endif
        }
        busy[z.loc].push_back({v,start,start+z.service});
+#ifdef F4_BLOCKING
+       if(!iscurrent)own[v].push_back({z.loc,max(now,arr),start,start+z.service});
+       if(start>max(now,arr))waits[z.loc].push_back({v,max(now,arr),start});
+#endif
        for(int o:z.orders)drops.push_back({iscurrent?-1:v,o,arr});
      }
      for(int o:z.orders)latest[o]=max(latest[o],arr);
@@ -373,6 +387,103 @@ struct Graph {
          for(const auto& b:busy[nodes[cur[v]].loc])if(b.v==v){departure[v]=b.end;break;}
       }
    }
+#ifdef F4_OCCUPANCY
+   // full[f]: disjoint half-open ranges in which vehicles other than v already hold
+   // every port of f. With reuse, a visit of v waits if and only if it meets one.
+   vector<vector<pair<double,int>>> marks(m);          // (time, +1/-1), per other vehicle
+   vector<vector<int>> owner(m);
+   vector<vector<pair<double,double>>> full(m);
+   vector<int> fullFor(m,-1);
+   bool marksBuilt=false;
+   auto fullRanges=[&](int f,int v)->const vector<pair<double,double>>&{
+      if(!marksBuilt){
+         marksBuilt=true;
+         struct Mark{double t;int d,v;};
+         for(int g=0;g<m;g++){
+            vector<Mark> all;all.reserve(busy[g].size()*2);
+            for(const auto& b:busy[g]){all.push_back({b.start,1,b.v});all.push_back({b.end,-1,b.v});}
+            sort(all.begin(),all.end(),[](const Mark&a,const Mark&b){return a.t<b.t;});
+            for(const auto& a:all){marks[g].push_back({a.t,a.d});owner[g].push_back(a.v);}
+         }
+      }
+      if(fullFor[f]!=v){
+         fullFor[f]=v;full[f].clear();
+         int held=0;bool on=false;double open=0;
+         const size_t size=marks[f].size();
+         for(size_t i=0;i<size;){
+            const double t=marks[f][i].first;
+            for(;i<size && marks[f][i].first==t;++i)if(owner[f][i]!=v)held+=marks[f][i].second;
+            if(!on && held>=caps[f]){open=t;on=true;}
+            else if(on && held<caps[f]){full[f].push_back({open,t});on=false;}
+         }
+      }
+      return full[f];
+   };
+   auto portsTaken=[&](int f,int v,double start,double service){
+      const auto& F=fullRanges(f,v);
+      auto it=upper_bound(F.begin(),F.end(),start,[](double x,const pair<double,double>& r){return x<r.second;});
+      return it!=F.end() && it->first<start+service;
+   };
+#endif
+#ifdef F4_BLOCKING
+   // Another vehicle can be waiting partly because v holds a port. A trial route leaves
+   // that wait unchanged only if v still arrives strictly before the waiting vehicle
+   // (equal arrival times are decided by event order) and holds the port until hi.
+   struct Need{int j,f;double from,hi;bool waited;};
+   vector<vector<Need>> needs(n);
+   for(int v=0;v<n;v++){
+      require(own[v].size()==routes[v].size(),"base booking count");
+      for(int j=0;j<int(own[v].size());++j){
+         const Own& o=own[v][j];
+         for(const auto& w:waits[o.f])if(w.v!=v){
+            const double lo=max(o.claim,w.from),hi=min(o.end,w.to);
+            if(lo<hi)needs[v].push_back({j,o.f,w.from,hi,o.claim<o.start});
+         }
+      }
+   }
+#endif
+#ifdef F4_BLOCKING
+   vector<char> unmet;
+   // Does another vehicle start service at f in [from,to)?
+   auto startsWithin=[&](int f,int v,double from,double to){
+      auto i=lower_bound(marks[f].begin(),marks[f].end(),make_pair(from,-2))-marks[f].begin();
+      for(;i<int(marks[f].size()) && marks[f][i].first<to;++i)
+         if(marks[f][i].second>0 && owner[f][i]!=v)return true;
+      return false;
+   };
+   auto unchanged_others=[&](int v){
+      latest=fixed;wait=beforeWait-futureWait[v];
+      int f=origin[v];double t=departure[v];
+      const auto& need=needs[v];unmet.assign(need.size(),1);
+      bool same=true;size_t i=0;                 // `trial` holds the base route here
+      for(int id:routes[v]){
+#ifdef F4_PROFILE
+         ++profile.unchanged_route_nodes_scanned;
+         ++profile.total_route_nodes_scanned;
+#endif
+         const Node& z=nodes[id];
+         const double a=t+travel[f*m+z.loc];f=z.loc;
+         double start=max(now,a);
+         same=same && i<trial.size() && trial[i]==id;
+         if(same)start=own[v][i].start;          // untouched prefix, own waits included
+         else if(!independent){
+            const auto& F=fullRanges(f,v);
+            auto it=upper_bound(F.begin(),F.end(),start,[](double x,const pair<double,double>& r){return x<r.second;});
+            if(it!=F.end() && it->first<=start){ // v itself has to wait here
+               if(startsWithin(f,v,start,it->second))return false;
+               start=it->second;
+            }
+            if(portsTaken(f,v,start,z.service))return false;
+         }
+         for(size_t c=0;c<need.size();++c)
+            if(unmet[c] && (same ? int(i)==need[c].j
+                  : !need[c].waited && need[c].f==f && start<need[c].from && start+z.service>=need[c].hi))unmet[c]=0;
+         t=record(v,z,a,start);++i;
+      }
+      for(char u:unmet)if(u)return false;
+      return true;
+   };
+#else
    auto unchanged_others=[&](int v){
       latest=fixed;wait=beforeWait-futureWait[v];
       int f=origin[v];double t=departure[v];
@@ -384,16 +495,21 @@ struct Graph {
          const Node& z=nodes[id];
          double a=t+travel[f*m+z.loc];f=z.loc;
          double start=max(now,a);
+#ifdef F4_OCCUPANCY
+         if(!independent && portsTaken(f,v,start,z.service))return false;
+#else
          if(!independent && int(busy[f].size())>=caps[f]){
            int overlap=0;
            for(const auto &b:busy[f]){
               if(b.v!=v && b.end>start && b.start<start+z.service && ++overlap>=caps[f])return false;
            }
          }
+#endif
          t=record(v,z,a,start);
       }
       return true;
    };
+#endif
    vector<double> prefix(n+1);vector<vector<double>> edges(n);
 #ifdef F4_PROFILE
    const auto prefix_start=ProfileClock::now();
@@ -439,6 +555,9 @@ struct Graph {
 #endif
       bool reuse=!queued[nodes[pk].loc] && !queued[nodes[dl].loc];
       for(int z:old)if(queued[nodes[z].loc])reuse=false;
+#ifdef F4_BLOCKING
+      reuse=true;                              // decided per candidate
+#endif
       if(reuse){
          fixed=current;
          for(const auto& a:drops)if(a.v!=v)fixed[a.o]=max(fixed[a.o],a.arr);
@@ -521,7 +640,8 @@ struct Graph {
           Row x;
           double candidateTail,routeKm;
           int stopCount;
-          if(quick){
+          const bool used_segments=quick && (!need_gap || gapFree(p,q));
+          if(used_segments){
  #ifdef F4_PROFILE
              const auto segment_start=ProfileClock::now();
  #endif
@@ -548,8 +668,9 @@ struct Graph {
           if(trial.capacity()!=route_capacity)++profile.route_reallocations;
 #endif
           routes[v].swap(trial);
-          bool keep_schedule=reuse;
-          if(reuse){
+          const bool reusable=reuse;
+          bool keep_schedule=reusable;
+          if(reusable){
 #ifdef F4_PROFILE
              ++profile.reuse_attempts;
              const auto unchanged_start=ProfileClock::now();
@@ -617,7 +738,7 @@ struct Graph {
 #endif
           double value=score(x,cap);
 #ifdef F4_CAPTURE
-          if(capture_candidates)candidate_records.push_back({v,p,q+1,quick,x,value});
+          if(capture_candidates)candidate_records.push_back({v,p,q+1,used_segments,x,value});
 #endif
 #ifdef F4_PROFILE
           profile.score_s+=chrono::duration<double>(ProfileClock::now()-score_start).count();
