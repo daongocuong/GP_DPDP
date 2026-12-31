@@ -1,0 +1,48 @@
+{
+  "schema": "gpdp-i49-f4-blocking-seed42-training-config-v1",
+  "repository": "daongocuong/GP_DPDP",
+  "branch": "training/i49-f4-blocking-seed42",
+  "baseline_commit": "3c410e13fdcc3cdb19ce6445e678c681a6be3d14",
+  "instance": 49,
+  "gp_seed": 42,
+  "simulator_seed": 0,
+  "dataset": "Train75",
+  "orders": 2250,
+  "population": 100,
+  "generations": 10,
+  "feature_set": "F4",
+  "native_variant": "F4_BLOCKING",
+  "native_flags": {
+    "F4_EXACT_DISTINCT": 1,
+    "F4_GAP_CHECK": 1,
+    "F4_OCCUPANCY": 1,
+    "F4_BLOCKING": 1,
+    "F4_SEGMENT_REPAIR": 0,
+    "F4_INCREMENTAL": 0,
+    "F4_PROFILE": 0,
+    "F4_CAPTURE": 0
+  },
+  "workers": 12,
+  "rollout_timeout_seconds": 7200,
+  "checkpoint_frequency": "after_each_generation",
+  "cooldown_seconds_after_generation": 180,
+  "f4_gp_r04": {
+    "crossover_probability": 0.8,
+    "mutation_probability": 0.2,
+    "mutation_operator": "mixed",
+    "mutation_mix": {
+      "feature": 0.3,
+      "constant": 0.2,
+      "subtree": 0.5
+    },
+    "initial_target_depths": [2, 3, 4],
+    "elitism": 2,
+    "tournament": 3,
+    "max_depth_per_tree": 8,
+    "max_nodes_per_tree": 511,
+    "max_nodes_pair": 1022
+  },
+  "test25_scored_or_used_for_selection": false,
+  "historical_ledger_modified": false,
+  "new_run_ledger": true
+}
