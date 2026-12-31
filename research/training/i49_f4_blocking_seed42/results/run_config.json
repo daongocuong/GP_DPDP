@@ -1,0 +1,41 @@
+{
+  "run_id": "I49_F4_BLOCKING_seed42_M20",
+  "instance": 49,
+  "gp_seed": 42,
+  "simulator_seed": 0,
+  "feature_set": "F4",
+  "scaling": "fixed_units_v1",
+  "train_fraction": 0.75,
+  "mutation": 0.2,
+  "mutation_operator": "mixed",
+  "initial_target_depths": [
+    2,
+    3,
+    4
+  ],
+  "workers": 12,
+  "repo_revision": "507312d5383a5a5156528fc41d26e40cdc0c99fb",
+  "train_orders": 2250,
+  "test_orders": 750,
+  "test_payload_sha256": null,
+  "crossover_operator": "depth_matched_subtree",
+  "crossover_probability": 0.8,
+  "mutation_mix": {
+    "feature": 0.3,
+    "constant": 0.2,
+    "subtree": 0.5
+  },
+  "subtree_mutation_operator": "standard_subtree",
+  "mutation_unavailable_policy": "renormalize",
+  "crossover_attempts": 10,
+  "crossover_reject_identical": true,
+  "rollout_timeout_seconds": 7200,
+  "checkpoint_frequency": "after_each_generation",
+  "cooldown_seconds_after_generation": 180,
+  "native_variant": "F4_BLOCKING",
+  "native_build_manifest_sha256": "3b4bd88487e4291cd968862321b16d23cade5432d81a689dbde9e052424727a7",
+  "native_binary_sha256": {
+    "f4batch.cp313-win_amd64.pyd": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+    "fast_forecast.cp313-win_amd64.pyd": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212"
+  }
+}

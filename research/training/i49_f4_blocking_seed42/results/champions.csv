@@ -1,0 +1,2 @@
+run_id,gp_seed,feature_set,first_generation,train_J,total_delay_seconds,late_orders,km,orders,items,nodes_s,nodes_r,depth_s,depth_r,hash_s,hash_r,pair_hash,unique_pair_asts,audit
+F4_seed42,42,F4,8,545290.3122222222222222222222,196271.0,175,9309.0,2250,4796,31,13,4,4,49c0219f3e41af6abd18ca91183402efd08f3cf7b608416aa9308708ce5274a7,25da2374ad62d4b80abd3ddf873a8c0cd2a87424c1466fd4b476aec6eaf42ac4,a432677f136418cf85506e4192aae4bc122dfaba1f197cf51b1b2fc76fb322ed,808,PASS
