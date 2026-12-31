@@ -10,18 +10,18 @@
 - Train75: 2,250 orders / 4,796 items / 100 vehicles; payload SHA-256 `4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc`.
 - Exact prior replay import: **20/20 matched and re-keyed** into the new ledger after tree, build, data, audit and J checks. The old training ledger was not opened or modified; no other historical fitness was imported.
 
-## Latest sample (`2026-12-31T03:33:49Z`)
+## Latest sample (`2026-12-31T03:37:30Z`)
 
 | Measure | Value |
 |---|---:|
 | Generation | G0 |
 | Reused G0 evaluations | 20 |
-| New G0 rollouts PASS | 7 / 80 |
-| New G0 rollouts still pending | 73 |
+| New G0 rollouts PASS | 13 / 80 |
+| New G0 rollouts still pending | 67 |
 | Training rollout failures/timeouts | 0 |
 | Requested workers | 12 |
-| Machine / Python CPU sample | 85.31% / 74.06% |
-| Process-tree peak RAM so far | 1,131.58 MB |
+| Machine / Python CPU sample | 89.85% / 74.39% |
+| Process-tree peak RAM so far | 1,197.07 MB |
 | Current checkpoint | G0 population and RNG state, `next_generation=0` |
 | SQLite integrity at read-only sample | `ok` |
 
