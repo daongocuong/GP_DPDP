@@ -1,0 +1,18 @@
+{
+  "schema": "gpdp-i49-f4-blocking-target-training-config-v1",
+  "purpose": "User-specified target for a future full-seed training run; not used by the saved-tree benchmark.",
+  "instance": 49,
+  "gp_seed": 42,
+  "simulator_seed": 0,
+  "population": 100,
+  "generation_count": 10,
+  "feature_set": "F4",
+  "native_variant": "F4_BLOCKING",
+  "worker_count": 12,
+  "worker_count_condition": "Use 12 only when the training run uses the same machine as this benchmark.",
+  "rollout_timeout_seconds": 7200,
+  "checkpoint_frequency": "after_each_individual",
+  "dataset_partition": "Train75",
+  "training_started_by_this_benchmark": false,
+  "checkpoint_frequency_verified_by_saved_tree_benchmark": false
+}

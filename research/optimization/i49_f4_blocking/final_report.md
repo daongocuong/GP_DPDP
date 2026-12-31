@@ -7,6 +7,7 @@
 - Compile macros: EXACT_DISTINCT, GAP_CHECK, OCCUPANCY, BLOCKING on; SEGMENT_REPAIR, INCREMENTAL, PROFILE, CAPTURE off in release.
 - Worker pool: 12. Per-rollout timeout: 7,200 seconds.
 - The training ledger and checkpoint were not opened.
+- The target full-seed training settings are recorded separately from this saved-tree benchmark; this report does not claim that a Pop100 x Gen10 training run was executed.
 
 ## Runtime and CPU cooldown
 
@@ -78,3 +79,23 @@
 
 - I49 plus I41/I57: 28/28 selected saved-tree rollouts passed; zero timeout and incomplete cases; all corresponding result-integrity checks passed.
 - This confirms the build completed the selected slow/timeout-focused trees on the measured Windows setup. The selected set is not a random population sample and does not establish full-seed completion time or population-wide performance.
+
+## User-specified target full-seed training configuration
+
+This is the proposed configuration for a future I49 full-seed run. The rollout benchmark above only replayed saved trees.
+
+| Parameter | Value |
+|---|---|
+| Instance | I49 |
+| GP seed | 42 |
+| Simulator seed | 0 |
+| Population | 100 |
+| Generations | 10 |
+| Feature set | F4 |
+| Native | F4_BLOCKING |
+| Workers | 12 when using the same machine as this benchmark |
+| Rollout timeout | 7,200 seconds |
+| Checkpoint | after_each_individual |
+| Dataset | Train75 |
+
+The per-individual checkpoint frequency is recorded as the requested target; it was not exercised or validated by saved-tree replay.

@@ -225,6 +225,7 @@ def main() -> int:
     parity = read_json(exp / "parity_tests/snapshot_parity_summary.json")
     historical_parity = read_json(exp / "benchmark/rollout_parity_summary.json")
     integrity = read_json(exp / "benchmark/result_integrity.json")
+    target_config = read_json(exp / "target_training_config.json")
     cooldown_positions = ", ".join(sorted(cooldown_by_case)) or "none"
     parity_rows = []
     parity_csv = exp / "benchmark/rollout_parity.csv"
@@ -248,6 +249,7 @@ def main() -> int:
         "- Compile macros: EXACT_DISTINCT, GAP_CHECK, OCCUPANCY, BLOCKING on; SEGMENT_REPAIR, INCREMENTAL, PROFILE, CAPTURE off in release.",
         "- Worker pool: 12. Per-rollout timeout: 7,200 seconds.",
         "- The training ledger and checkpoint were not opened.",
+        "- The target full-seed training settings are recorded separately from this saved-tree benchmark; this report does not claim that a Pop100 x Gen10 training run was executed.",
         "",
         "## Runtime and CPU cooldown",
         "",
@@ -314,7 +316,31 @@ def main() -> int:
             f"- I49 plus I41/I57: {len(completed_rows) + int(cross_summary.get('completed_pass', 0))}/{len(rows) + int(cross_summary.get('selected_cases', 0))} selected saved-tree rollouts passed; zero timeout and incomplete cases; all corresponding result-integrity checks passed.",
             "- This confirms the build completed the selected slow/timeout-focused trees on the measured Windows setup. The selected set is not a random population sample and does not establish full-seed completion time or population-wide performance.",
         ])
-    (exp / "final_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if target_config:
+        lines.extend([
+            "",
+            "## User-specified target full-seed training configuration",
+            "",
+            "This is the proposed configuration for a future I49 full-seed run. The rollout benchmark above only replayed saved trees.",
+            "",
+            "| Parameter | Value |",
+            "|---|---|",
+            f"| Instance | I{target_config.get('instance')} |",
+            f"| GP seed | {target_config.get('gp_seed')} |",
+            f"| Simulator seed | {target_config.get('simulator_seed')} |",
+            f"| Population | {target_config.get('population')} |",
+            f"| Generations | {target_config.get('generation_count')} |",
+            f"| Feature set | {target_config.get('feature_set')} |",
+            f"| Native | {target_config.get('native_variant')} |",
+            f"| Workers | {target_config.get('worker_count')} when using the same machine as this benchmark |",
+            f"| Rollout timeout | {target_config.get('rollout_timeout_seconds'):,} seconds |",
+            f"| Checkpoint | {target_config.get('checkpoint_frequency')} |",
+            f"| Dataset | {target_config.get('dataset_partition')} |",
+            "",
+            "The per-individual checkpoint frequency is recorded as the requested target; it was not exercised or validated by saved-tree replay.",
+            "",
+        ])
+    (exp / "final_report.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
     print(json.dumps(summary, separators=(",", ":")), flush=True)
     return 0
 

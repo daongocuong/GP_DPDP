@@ -55,6 +55,8 @@ After the I49 slow-case set completed, the same F4_BLOCKING release build replay
 - `result_integrity.json` validates case/tree hashes, Train75 partitions, native binary hashes, objective values, audit status, and worker/timeout settings.
 - Rebuild the report artifacts without running rollouts: `python -B research/optimization/i49_f4_blocking/scripts/summarize_cross_instance.py --experiment-dir research/optimization/i49_f4_blocking --historical-root D:\LA\opt49\research\optimization\i49_native_e1_e2\benchmark\full_rollout`.
 
+The requested future full-seed I49 configuration is recorded in `target_training_config.json` and rendered in `final_report.md`. It is a target specification, not a training run; checkpoint-per-individual behavior is not validated by these replay benchmarks.
+
 Historical E0 runtime ratios are contextual only. The old benchmark used a 16-worker pool and concurrent load; no official full-rollout speedup is claimed. The targeted cases are not a representative sample for estimating a full seed or Pop100 x Gen10.
 
 ## Completed run notes
