@@ -8,6 +8,7 @@ import faulthandler
 import json
 import math
 import os
+import sys
 import threading
 import time
 from datetime import datetime, timezone
@@ -177,9 +178,11 @@ def _candidate_monitor(runner, source_factory):
             stop_counts = [len(plan.future) for plan in plans.values()]
             route = _route_summary(snapshot, plans)
             possible = _possible_insertions(plans, snapshot.fleet)
+            fallback_decision_index = len(getattr(snapshot.view, "decision_times", ())) + 1
             group_row = {
+                **_order_counts(snapshot),
                 "simulation_seconds": snapshot.now,
-                "decision_index": len(getattr(snapshot.view, "decision_times", ())) + 1,
+                "decision_index": int(state.get("decision_index", fallback_decision_index)) if state is not None else fallback_decision_index,
                 "groups_total": int(stats.get("groups_total", 0)),
                 "groups_processed": int(stats.get("groups_processed", 0)),
                 "groups_already_admitted": int(stats.get("groups_already_admitted", 0)),
@@ -220,6 +223,8 @@ def _candidate_monitor(runner, source_factory):
                 seq_after = int(job.get("seq_evaluations", seq_before))
                 route_after = int(job.get("routing_evaluations", route_before))
                 if state is not None:
+                    speed_module = sys.modules.get("speed")
+                    accelerated_reported = getattr(speed_module, "last_fast_count", None)
                     _update(
                         state,
                         native_batch_active=False,
@@ -230,6 +235,7 @@ def _candidate_monitor(runner, source_factory):
                         sequencing_evaluations=max(0, seq_after - seq_before),
                         routing_evaluations=max(0, route_after - route_before),
                         feature_extraction_seconds=max(0.0, float(job.get("feature_extraction_seconds", 0.0)) - feature_before),
+                        native_accelerated_reported_last_completed_group=accelerated_reported,
                         candidate_source_wall_seconds=elapsed,
                         rejected_capacity=int(stats.get("reasons", {}).get("CAPACITY", 0)),
                         rejected_lifo=int(stats.get("reasons", {}).get("LIFO", 0)),
@@ -271,12 +277,21 @@ def record_runtime(runner, limit):
         try:
             result = rollout(task)
             diagnostics = result["feature_diagnostics"]
+            accelerated = state.get("native_accelerated_reported_last_completed_group")
+            candidate_count = int(diagnostics.get("candidate_count", 0))
             record = dict(
                 status="PASS",
                 candidates=diagnostics["candidate_count"],
                 sequencing=diagnostics["sequencing_evaluations"],
                 routing=diagnostics["routing_evaluations"],
             )
+            if accelerated is not None:
+                record.update(
+                    native_accelerated_reported=int(accelerated),
+                    native_candidate_total_for_comparison=candidate_count,
+                    native_counter_within_candidate_total=(0 <= int(accelerated) <= candidate_count),
+                    native_fallback_reason_counts="not exposed by the F4_BLOCKING native ABI",
+                )
             with _LOCK:
                 state.update(record)
             return result
