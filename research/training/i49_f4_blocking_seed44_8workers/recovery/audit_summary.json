@@ -1,0 +1,180 @@
+{
+  "experiment": "I49 Train75 F4_BLOCKING",
+  "gp_seed": 44,
+  "simulator_seed": 0,
+  "population": 100,
+  "generations": "G0-G9",
+  "training_workers": 8,
+  "config_hash_current": "ad83e475ba5319d620733855d39887fe84b18aa50f008b6472d83d2be18f748d",
+  "config_hash_before_timeout_migration": "d179e7676685fd527eadf7172c13a8e24277e0afb05fec2b6d3dd43d5e82f599",
+  "context_hash": "3b3cd0fb17895eb0f1b987aeeb846920583fd86193fac88d2646bd2465271192",
+  "protocol_sha256_current": "a423cdd8fbbe043f700670c2e24b81ab5c119326c51262733d7dfca778566807",
+  "partition_orders_sha256": "4e44efad92718d080146e4464695c8b5999f3905b82911e8c4e633ba0d0baefc",
+  "rng_state_sha256_preserved": "f1a6ba4b481f8abce3d9c2b755c4a7bbaf90a9fbbd4bee6ef6b290e49396c26e",
+  "native_binary_sha256": {
+    "f4batch.cp313-win_amd64.pyd": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+    "fast_forecast.cp313-win_amd64.pyd": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212"
+  },
+  "sqlite_integrity_check": "ok",
+  "backup": {
+    "backup_manifest_status": "PASS",
+    "source_file_count": 135,
+    "backup_file_count": 137,
+    "sqlite_backup_sha256": "01500f1b2075002ccfa3f5bdc29bb2f8d5996e3b42a2dd369af279f80eaeb6f4",
+    "checkpoint_sha256": "947487521767c576c9c89df65749b6e4d4948cfb8baa3b7f78eb45f0506c0290",
+    "checkpoint_next_generation_before_migration": 1
+  },
+  "fitness_preservation": {
+    "unique_rows_before_migration": 177,
+    "unique_rows_current": 204,
+    "original_eval_keys_preserved": true,
+    "original_eval_keys_preserved_count": 177,
+    "recovery_diagnostic_eval_keys": [
+      "c89f9dd2e3b067bec9be263fc53e77bff7f596ceaa5c6098bc35cb454c442ad1",
+      "da19829566f90727fd4c943939e79d4df0df7d3830c124737abcf4070eb89142"
+    ],
+    "recovery_diagnostic_keys_present": true,
+    "new_g2_eval_key_count": 25,
+    "total_new_keys_since_backup": 27,
+    "no_old_eval_key_overwritten": true
+  },
+  "run_state": {
+    "status": "RUNNING",
+    "next_generation": 2,
+    "run_started_utc": "2027-01-01T14:52:38.216507+00:00",
+    "run_completed_utc": null,
+    "current_unique_evaluations": 204,
+    "g2_pass_eval_keys": 25,
+    "latest_g2_progress_line": "2027-01-02T15:30:54.584068+00:00 stage=train config=F4 seed=44 G=2 done=25/79 queue=54 workers=8 active=17 cache=21 speed=0.036/s longest=699.4s CPU(machine/python)=73.57/65.32% RAMpeak=862.81MB ETA=1510.8s",
+    "latest_g2_progress_parsed": {
+      "done": [
+        25,
+        79
+      ],
+      "queue": 54,
+      "workers": 8,
+      "active": 17,
+      "cache": 21,
+      "speed": 0.0357,
+      "longest_s": 699.424,
+      "ram_peak_mb": 862.81,
+      "eta_s": 1510.8
+    },
+    "report_snapshot_utc": "2027-01-02T15:31:04.117205+00:00"
+  },
+  "rollout_calls_by_generation_status": [
+    {
+      "generation": 0,
+      "status": "PASS",
+      "count": 100
+    },
+    {
+      "generation": 1,
+      "status": "FAIL",
+      "count": 6
+    },
+    {
+      "generation": 1,
+      "status": "PASS",
+      "count": 79
+    },
+    {
+      "generation": 2,
+      "status": "PASS",
+      "count": 25
+    }
+  ],
+  "diagnostic_evaluations": [
+    {
+      "position": 38,
+      "label": "P38",
+      "eval_key": "da19829566f90727fd4c943939e79d4df0df7d3830c124737abcf4070eb89142",
+      "pair_hash": "ad6ecdb59dd14d959f5834d28a4460207be84a490dae7756af0a12eade7ea244",
+      "context_hash": "3b3cd0fb17895eb0f1b987aeeb846920583fd86193fac88d2646bd2465271192",
+      "feature_set": "F4",
+      "gp_seed": 44,
+      "source_kind": "train",
+      "created_utc": "2027-01-02T15:15:52.225792+00:00",
+      "audit_status": "PASS",
+      "audit_decisions": 3326,
+      "J_reported": "2253626465.394111111111111111",
+      "J_recalculated": "2253626465.394111111111111111",
+      "J_error": "0E-18",
+      "total_distance_km": "35428.3",
+      "total_delay_seconds": "811305400.0",
+      "late_original_orders": 2080,
+      "candidate_count": 111115730,
+      "sequencing_evaluations": 111115730,
+      "routing_evaluations": 228300,
+      "feature_extraction_seconds": 15414.414,
+      "wall_seconds": 15457.894281,
+      "native_backend": {
+        "f4batch_sha256": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+        "fast_forecast_sha256": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212",
+        "hold_protocol": "experimental-fixed-tail-v1"
+      }
+    },
+    {
+      "position": 86,
+      "label": "P86",
+      "eval_key": "c89f9dd2e3b067bec9be263fc53e77bff7f596ceaa5c6098bc35cb454c442ad1",
+      "pair_hash": "d4bf7b2f94124baa7efd90978ded8543f5f76a8dc7cd6eddefd0e61590f7ce20",
+      "context_hash": "3b3cd0fb17895eb0f1b987aeeb846920583fd86193fac88d2646bd2465271192",
+      "feature_set": "F4",
+      "gp_seed": 44,
+      "source_kind": "train",
+      "created_utc": "2027-01-02T13:23:14.684938+00:00",
+      "audit_status": "PASS",
+      "audit_decisions": 4402,
+      "J_reported": "3487904943.301",
+      "J_recalculated": "3487904943.301",
+      "J_error": "0.000",
+      "total_distance_km": "36830.1",
+      "total_delay_seconds": "1255645647.0",
+      "late_original_orders": 1940,
+      "candidate_count": 109212417,
+      "sequencing_evaluations": 109212417,
+      "routing_evaluations": 228300,
+      "feature_extraction_seconds": 8651.421,
+      "wall_seconds": 8700.388278,
+      "native_backend": {
+        "f4batch_sha256": "1ce4c957b9f926cd0f82cfab3d0a5c579240416e4d659b8e5ac4c56df4466bbe",
+        "fast_forecast_sha256": "5f4ad75989a1d4c1f8ac7d9141f347af78770dbab7fdb605180acb1b5ee67212",
+        "hold_protocol": "experimental-fixed-tail-v1"
+      }
+    }
+  ],
+  "exact_trees": {
+    "P38": {
+      "eval_key": "da19829566f90727fd4c943939e79d4df0df7d3830c124737abcf4070eb89142",
+      "pair_hash": "ad6ecdb59dd14d959f5834d28a4460207be84a490dae7756af0a12eade7ea244",
+      "context_hash": "3b3cd0fb17895eb0f1b987aeeb846920583fd86193fac88d2646bd2465271192",
+      "trees": {
+        "S": {
+          "tree_hash": "93a3ff269655cc719cf408dbddea0f306681d0a49dcaae8ac2ff110a4a1a15f8",
+          "ast": "(+ (+ delta_waiting_seconds 0.375) (- (/ 0.764 1.962) buffer_loss_slots))"
+        },
+        "R": {
+          "tree_hash": "3bafdcc2fc01b63d68778a12567af0c863c90a18deb40eb113010ea57026d5b5",
+          "ast": "(- new_pickup_load_fraction delta_waiting_seconds)"
+        }
+      }
+    },
+    "P86": {
+      "eval_key": "c89f9dd2e3b067bec9be263fc53e77bff7f596ceaa5c6098bc35cb454c442ad1",
+      "pair_hash": "d4bf7b2f94124baa7efd90978ded8543f5f76a8dc7cd6eddefd0e61590f7ce20",
+      "context_hash": "3b3cd0fb17895eb0f1b987aeeb846920583fd86193fac88d2646bd2465271192",
+      "trees": {
+        "S": {
+          "tree_hash": "37737abb13861f68546a2bdcdc2e8afcadb5c171abb534fc5e345c7d9cd30236",
+          "ast": "(* (* min_residual_capacity old_late_order_count) (+ max_old_push_slots min_residual_capacity))"
+        },
+        "R": {
+          "tree_hash": "7b7fba065b2363f0b2231672fb7e935958d75c8fc55e0f2c0868194d24e7767e",
+          "ast": "(* (* (/ (- route_remaining_distance_km delta_waiting_seconds) (/ current_load_fraction -0.46)) (- (/ min_residual_capacity delta_tardiness_seconds) (* -0.228 min_residual_capacity))) (/ (/ (+ new_order_slack_seconds route_stop_count) (- 1.559 min_residual_capacity)) (- (/ delta_tardiness_seconds 0.518) (+ min_residual_capacity delta_waiting_seconds))))"
+        }
+      }
+    }
+  }
+}
+
